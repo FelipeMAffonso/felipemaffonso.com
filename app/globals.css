@@ -1109,8 +1109,10 @@ img.pub-link-icon { stroke: none; }
 .cv-page .textLayer.selecting .endOfContent {
   top: 0;
 }
+/* above the words of the text layer (z-index 1), or a click on a link lands on its words and does nothing */
 .cv-page-link {
   position: absolute;
+  z-index: 2;
   border-radius: 2px;
 }
 @media (hover: hover) {
@@ -1352,6 +1354,10 @@ img.pub-link-icon { stroke: none; }
      real width itself or it collapses to zero in centered grids
      (the mobile missing-photo bug, fixed 2026-07-19) */
   width: 100%;
+}
+.pixel-portrait:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 4px;
 }
 .pixel-portrait-inner {
   position: relative;
