@@ -26,8 +26,10 @@ export const SHORT = 6;
 export type TypeKey = "all" | Kind;
 export type FilterState = { kind: TypeKey; venues: string[]; lo: number; hi: number; incF: boolean };
 
-const FIRST = 2019;
-const LAST_YEAR = 2026;
+/* the axis runs from the oldest to the newest paper, so a paper of a new year is in the list from the day it is written into META */
+const DATED = ITEMS.map((i) => i.year).filter((y): y is number => y !== "F");
+const FIRST = Math.min(...DATED);
+const LAST_YEAR = Math.max(...DATED);
 
 /** the slider's stops for a forthcoming rule */
 export function stops(forth: Forth): (number | "F")[] {
