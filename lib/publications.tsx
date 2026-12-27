@@ -156,11 +156,16 @@ export const journals: Pub[] = [
   },
   {
     /* Accepted at JCP, 2026-11-13 (JCP-25-0500, David B. Wooten). Third, below the JMR paper and above the
-       JEP:General paper (Felipe 2026-11-13). No DOI yet, so no buttons. Abstract verbatim from the R3 manuscript
-       submitted 2026-10-20 (research-consumer-sickness-behavior, v3_revision/submission/CSB_Manuscript_R3.docx,
-       read with pandoc). Cover: the current JCP issue cover (Volume 36, Issue 4, October 2026), which Felipe
-       supplied; it is replaced when the paper's own issue cover exists. */
+       JEP:General paper (Felipe 2026-11-13). Online since 2026-11-24, in no issue yet (Crossref, read
+       2026-12-27): only the Journal website button, as Felipe asked on 2026-11-15 (issue #6). Abstract verbatim
+       from the R3 manuscript submitted 2026-10-20 (research-consumer-sickness-behavior,
+       v3_revision/submission/CSB_Manuscript_R3.docx, read with pandoc). Cover: the current JCP issue cover
+       (Volume 36, Issue 4, October 2026), which Felipe supplied; it is replaced when the paper's own issue cover
+       exists. */
     id: "consumer-sickness-behavior",
+    links: [
+      { kind: "journal", href: "https://doi.org/10.1002/jcpy.70048", label: "Journal website", desc: "Full text" },
+    ],
     cover: { src: "/images/covers/consumer-sickness-behavior.webp", alt: "Journal of Consumer Psychology", w: 595, h: 782 },
     citation: (
       <>
