@@ -389,7 +389,8 @@ export const books: Pub[] = [];
 export const chapters: Pub[] = [
   {
     id: "complexity-visual-design",
-    /* No cover until the book exists (Felipe 2026-10-20: "the book chapters will not have anything"); issue #4 adds it. */
+    /* The book's own cover, from Routledge's page for ISBN 9781041084327, taken 2026-12-27 (issue #4). */
+    cover: { src: "/images/covers/book-advertising-theory.jpg", alt: "Advertising Theory, 3rd edition", w: 700, h: 1005 },
     citation: (
       <>
         Ryu, Soo Yon, <strong>Felipe M. Affonso</strong>, and Aner Sela (forthcoming, 2027), &quot;Complexity in Visual Design: Psychological Mechanisms and Practical Implications,&quot; in: <em>Advertising Theory</em>, 3rd edition, eds. Shelly Rodgers and Esther Thorson (New York and London: Routledge, Taylor &amp; Francis Group).
