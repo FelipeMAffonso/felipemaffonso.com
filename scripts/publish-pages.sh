@@ -94,7 +94,8 @@ fi
 
 echo "Waiting for $SITE to serve build $build_id ..."
 for i in $(seq 1 60); do
-  if curl -s "$SITE/?publish=$sha-$i" | grep -q -F "$build_id"; then
+  # never the silent flag: the office computer (SSB) does not allow it
+  if curl "$SITE/?publish=$sha-$i" 2>/dev/null | grep -q -F "$build_id"; then
     echo "LIVE: $SITE serves master $sha."
     exit 0
   fi
