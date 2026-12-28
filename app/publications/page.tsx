@@ -55,6 +55,7 @@ const collectionLd = {
         author: "Felipe M. Affonso",
         isPartOf: { "@type": "Periodical", name: "Journal of Consumer Research" },
         sameAs: "https://doi.org/10.1093/jcr/ucag006",
+        encoding: { "@type": "MediaObject", contentUrl: "/files/papers/cognitive-traps.md", encodingFormat: "text/markdown" },
       },
       {
         "@type": "ScholarlyArticle",
@@ -71,6 +72,7 @@ const collectionLd = {
         datePublished: "2026",
         isPartOf: { "@type": "Periodical", name: "Research Policy" },
         sameAs: "https://doi.org/10.1016/j.respol.2026.105511",
+        encoding: { "@type": "MediaObject", contentUrl: "/files/papers/behavioral-governance.md", encodingFormat: "text/markdown" },
       },
       {
         "@type": "ScholarlyArticle",
