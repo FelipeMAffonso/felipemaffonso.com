@@ -57,6 +57,7 @@ export function CvPdf() {
 
           const figure = document.createElement("figure");
           figure.className = "cv-page";
+          figure.translate = false; // a browser that translates the page leaves the document as it is
           figure.style.width = `${sheetWidth}px`;
           figure.style.aspectRatio = `${sheetWidth} / ${viewport.height + 2}`;
 
