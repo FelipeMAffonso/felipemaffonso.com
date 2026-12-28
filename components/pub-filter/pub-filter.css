@@ -6,6 +6,12 @@
 
 /* ---------- the row ---------- */
 .fo-row.pub-filter { margin-bottom: 14px; }
+/* the page as it comes, before the script knows that this is a phone (Controls.tsx, useIsPhone): the same button, so that nothing jumps when it knows */
+@media (max-width: 640px) {
+  .fo-line .pub-filter-action:not(.fo-icon-only) { justify-content: center; min-width: 38px; padding-left: 10px; padding-right: 10px; }
+  .fo-line .pub-filter-action:not(.fo-icon-only) :is(.fb-bar-label, .fo-chev) { display: none; }
+  .fo-line .pub-filter-action:not(.fo-icon-only) > svg { width: 16px; height: 16px; }
+}
 .fo-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .fo-chev { color: var(--text-dim); margin-left: -1px; }
 /* on a phone Journal and Year are their icons alone, square, with a coral badge on the corner when a
@@ -153,3 +159,6 @@
 .fo-result { display: flex; align-items: center; gap: 8px; margin: 0 0 22px; font-size: 13.5px; color: var(--text-dim); }
 .fo-empty { padding: 48px 0; text-align: center; color: var(--text-secondary); }
 .fo-empty p { margin-bottom: 14px; }
+
+/* the row of tabs as it comes, before the script knows that this is a phone: as high as it will be */
+@media (max-width: 640px) { .pub-filter-seg.section-tabs { height: 36px; } }

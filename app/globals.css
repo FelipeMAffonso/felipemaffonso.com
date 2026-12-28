@@ -596,6 +596,10 @@ a:hover { color: var(--coral-text-hover); }
   padding-bottom: 80px;
   overflow: hidden;
 }
+/* a low window, such as a small laptop at 150 percent: the name begins under the menu and not behind it */
+@media (min-width: 769px) and (max-height: 679px) {
+  .hero-full { align-items: flex-start; padding-top: 80px; padding-bottom: 24px; }
+}
 .hero-full canvas {
   position: absolute;
   inset: 0;
