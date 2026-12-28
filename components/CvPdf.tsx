@@ -28,7 +28,9 @@ export function CvPdf() {
     const buildAll = async () => {
       const seq = ++renderSeq;
       try {
-        const pdfjs = await import("pdfjs-dist");
+        // the build for older browsers: the newest one calls functions that Chrome, Safari and
+        // Firefox got only in 2025 and 2026, and without them the CV does not appear
+        const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
         if (!docPromise) {
           const task = pdfjs.getDocument({
