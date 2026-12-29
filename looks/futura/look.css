@@ -1,0 +1,335 @@
+/* Futura: one typeface, very large beside very small. Every rule begins with html[data-look="futura"], so it does nothing in another look.
+   The giant letters are drawn by components/look/futura/Ground.tsx, which reads the four --fu colors of this sheet. */
+@font-face { font-family: "Jost"; src: url("jost.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("jost-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+@property --fu-x { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --fu-y { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --fu-dx { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --fu-s { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --fu-r { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* ---------- colors: paper, ink, one strong color. Palette 1 is green, 2 orange, 3 violet ---------- */
+html[data-look="futura"] {
+  --fu-paper: #e9eae4; --fu-ink: #0e1a14; --fu-strong: #1fc06a; --fu-ghost: #d8dad2; --fu-words: #066b36; --fu-soft: #4f5a53;
+}
+html[data-look="futura"][data-palette="2"] { --fu-paper: #e4e5e3; --fu-ink: #111111; --fu-strong: #ff5a1f; --fu-ghost: #d3d5d2; --fu-words: #b03500; --fu-soft: #55574f; }
+html[data-look="futura"][data-palette="3"] { --fu-paper: #f4f3f6; --fu-ink: #14101f; --fu-strong: #8f5bff; --fu-ghost: #e2dfe8; --fu-words: #5a27c4; --fu-soft: #5a5666; }
+html[data-look="futura"].dark { --fu-paper: #0a100d; --fu-ink: #eaf0ea; --fu-ghost: #17201b; --fu-words: #38d381; --fu-soft: #9fb0a5; }
+html[data-look="futura"][data-palette="2"].dark { --fu-paper: #0c0c0c; --fu-ink: #eeeeea; --fu-ghost: #1d1d1c; --fu-words: #ff7a47; --fu-soft: #a9aaa4; }
+html[data-look="futura"][data-palette="3"].dark { --fu-paper: #0d0b14; --fu-ink: #efecf6; --fu-ghost: #1c1928; --fu-words: #ab84ff; --fu-soft: #aca6bd; }
+html[data-look="futura"] {
+  --focus-ring: var(--fu-strong);
+  --bg: var(--fu-paper); --surface: var(--fu-paper); --surface-1: var(--fu-paper); --surface-2: var(--fu-ghost); --surface-3: var(--fu-paper); --surface-4: var(--fu-paper);
+  --surface-5: var(--fu-paper); --surface-6: var(--fu-paper);
+  --text: var(--fu-ink); --text-secondary: var(--fu-ink); --text-dim: var(--fu-soft);
+  --coral: var(--fu-strong); --coral-dark: var(--fu-words); --coral-text: var(--fu-words); --coral-text-hover: var(--fu-ink);
+  --coral-tint: transparent; --coral-tint-strong: transparent; --coral-ring: var(--fu-strong);
+  --border: var(--fu-ink); --border-light: var(--fu-ghost); --border-strong: var(--fu-ink);
+  --shadow-card: none; --shadow-panel: none; --shadow-cover: none; --shadow-nav: none; --hover-wash: transparent;
+  --font-geist-sans: "Jost", Arial, sans-serif;
+  --radius-btn: 0px; --radius-card: 0px; --radius-pill: 0px;
+  --fu-snap: cubic-bezier(0.65, 0, 0.15, 1);
+  --fu-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-look="futura"] body { font-family: "Jost", Arial, sans-serif; font-feature-settings: "ss01"; background: var(--fu-paper); color: var(--fu-ink); }
+html[data-look="futura"] ::selection { background: var(--fu-strong); color: #111; }
+html[data-look="futura"] :focus-visible { outline: 3px solid var(--fu-strong); outline-offset: 4px; border-radius: 0; box-shadow: none; }
+html[data-look="futura"] .fu-ground { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+html[data-look="futura"] .page-strip, html[data-look="futura"] .footer-led { display: none; }
+
+/* ---------- the menu: words, the open page in black ---------- */
+html[data-look="futura"] .nav-bar, html[data-look="futura"] .nav-bar.scrolled { background: var(--fu-paper); backdrop-filter: none; border: 0; box-shadow: none; }
+html[data-look="futura"] .nav { padding: 0 40px; }
+html[data-look="futura"] .nav-name { white-space: nowrap; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+html[data-look="futura"] .nav-links { gap: 34px; }
+html[data-look="futura"] .nav-links a { padding: 10px 0; font-size: 19px; font-weight: 300; letter-spacing: -0.005em; color: var(--fu-ink); transition: font-weight 0.25s var(--fu-out), color 0.2s; }
+html[data-look="futura"] .nav-links a::after, html[data-look="futura"] .nav-glyph { display: none; }
+html[data-look="futura"] .nav-links a:hover { font-weight: 700; }
+html[data-look="futura"] .nav-links a.active { font-weight: 900; }
+html[data-look="futura"] .nav-links a:active { font-weight: 900; color: var(--fu-words); }
+html[data-look="futura"] .icon-btn { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--fu-ink); transition: background 0.25s, color 0.25s; }
+html[data-look="futura"] .icon-btn:hover { background: var(--fu-ink); color: var(--fu-paper); }
+html[data-look="futura"] .icon-btn .theme-icon-face, html[data-look="futura"] .theme-toggle:hover .theme-icon-face { color: inherit; }
+html[data-look="futura"] .look-window { border: 0; border-radius: 0; background: var(--fu-paper); box-shadow: 0 0 0 3px var(--fu-ink); }
+html[data-look="futura"] .look-piece { border-radius: 0; }
+
+/* ---------- Home ---------- */
+html[data-look="futura"] .hero-full { min-height: 100svh; padding: 64px 0 0; display: flex; align-items: center; overflow: visible; overflow-x: clip; }
+html[data-look="futura"] .hero-inner {
+  z-index: auto; max-width: 1520px; margin: 0 auto; padding: 20px 40px 40px; display: grid; align-items: center; text-align: left;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 46%); column-gap: 24px;
+}
+html[data-look="futura"] .hero-header { grid-column: 1; grid-row: 1; margin: 0; text-align: left; align-self: end; }
+html[data-look="futura"] .hero-name {
+  margin: 0 0 0 -0.045em; max-width: 5em; font-size: clamp(84px, 12.4vw, 206px); line-height: 1.02; font-weight: 900; letter-spacing: -0.045em; color: var(--fu-ink);
+}
+html[data-look="futura"] .hero-name::first-line { font-weight: 200; letter-spacing: -0.055em; }
+html[data-look="futura"] .hero-title { margin: 34px 0 0; font-size: 21px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; color: var(--fu-ink); }
+html[data-look="futura"] .hero-grid { display: contents; }
+html[data-look="futura"] .hero-bio { grid-column: 1; grid-row: 2; margin-top: 18px; align-self: start; }
+html[data-look="futura"] .hero-bio p { max-width: 640px; font-size: 18.5px; line-height: 1.46; font-weight: 400; color: var(--fu-ink); text-align: left; }
+html[data-look="futura"] .hero-bio em, html[data-look="futura"] .pub-citation em { font-style: italic; color: inherit; }
+html[data-look="futura"] .fu-portrait {
+  grid-column: 2; grid-row: 1 / span 2; justify-self: center; width: min(30.5vw, 54svh, 520px); max-width: none; aspect-ratio: 1; margin: 0 0 4svh; border: 0; border-radius: 50%; background: none; box-shadow: none;
+}
+html[data-look="futura"] .fu-portrait img { opacity: 0; }
+
+/* ---------- the head of a page ---------- */
+html[data-look="futura"] .page-banner { margin: 0; padding: calc(64px + 5vh) 40px 0 var(--fu-side); --fu-side: max(38vw, 420px); }
+html[data-look="futura"] .page-banner-title { max-width: none; margin: 0; padding: 0; z-index: auto; }
+html[data-look="futura"] .page-banner-title h1 { transform-origin: 0 72%; margin-left: -0.05em; font-size: clamp(76px, 12vw, 212px); line-height: 0.9; font-weight: 200; letter-spacing: -0.055em; color: var(--fu-ink); }
+html[data-look="futura"] .fu-hole { position: fixed; z-index: -1; left: calc(17.4vw - 9.6vw); top: calc(64px + 17vw - 9.6vw); width: 19.2vw; height: 19.2vw; pointer-events: none; }
+html[data-look="futura"] .page, html[data-look="futura"] .page-banner { overflow-x: clip; }
+html[data-look="futura"] .page { max-width: none; margin: 0; padding: 26px 40px 110px max(38vw, 420px); }
+
+/* ---------- the row of filters: words on paper ---------- */
+html[data-look="futura"] .pub-filter { margin: 0 0 14px -26px; padding: 12px 0 12px 26px; background: var(--fu-paper); border: 0; }
+html[data-look="futura"] .pub-filter-static { padding: 0; margin: 0; position: static; }
+html[data-look="futura"] .fo-line { gap: 26px; }
+html[data-look="futura"] .pub-filter-seg { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html[data-look="futura"] .pub-filter-btn { height: 44px; padding: 0; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 0; background: none; color: var(--fu-ink); font-size: 19px; font-weight: 400; transition: font-weight 0.25s var(--fu-out); }
+html[data-look="futura"] .pub-filter-btn:hover, html[data-look="futura"] .pub-filter-btn.on { font-weight: 800; color: var(--fu-ink); }
+html[data-look="futura"] .fo-chev { color: inherit; }
+html[data-look="futura"] .section-tabs [role="tab"] { min-height: 44px; }
+html[data-look="futura"] .section-tabs [role="tab"], html[data-look="futura"] .section-tabs [role="tab"] span { font-size: 19px; border-radius: 0; }
+html[data-look="futura"] .section-tabs .bg-active { background: none; border-radius: 0; }
+html[data-look="futura"] .section-tabs [role="tab"][aria-selected="true"] span { font-weight: 800; }
+html[data-look="futura"] .fo-pop { border-radius: 0; background: var(--fu-paper); box-shadow: 0 0 0 3px var(--fu-ink); }
+html[data-look="futura"] .fo-foot { border-top: 0; }
+
+/* ---------- a list of papers ---------- */
+html[data-look="futura"] .section { margin: 0 0 76px; }
+html[data-look="futura"] .section-title { margin: 0 0 30px; padding: 0; border: 0; font-size: clamp(34px, 3.6vw, 58px); line-height: 1; font-weight: 900; letter-spacing: -0.04em; text-transform: none; color: var(--fu-ink); }
+html[data-look="futura"] .pub-list { gap: 34px; --pw: 128px; --ph: 160px; }
+html[data-look="futura"] .pub-entry { position: relative; scroll-margin-top: 146px; font-size: 19px; line-height: 1.42; }
+html[data-look="futura"] .pub-citation {
+  min-height: var(--ph); margin: 0; padding: 0 44px 0 calc(var(--pw) + 30px); border-radius: 0; background: none; color: var(--fu-ink); font-weight: 400;
+}
+html[data-look="futura"] .pub-citation::before {
+  content: counter(pub); display: block; margin: -0.14em 0 0.06em -0.04em; font-size: 60px; line-height: 1; font-weight: 100; letter-spacing: -0.05em; color: var(--fu-ink);
+}
+html[data-look="futura"] .pub-citation:hover::before { font-weight: 900; }
+html[data-look="futura"] .pub-entry.open .pub-citation::before { font-weight: 900; color: var(--fu-strong); }
+html[data-look="futura"] .pub-citation strong { font-weight: 800; }
+html[data-look="futura"] .pub-chevron, html[data-look="futura"] .pub-citation:hover .pub-chevron { right: 4px; top: 12px; width: 26px; height: 26px; stroke: var(--fu-ink); stroke-width: 2.4; stroke-linecap: butt; stroke-linejoin: miter; opacity: 1; }
+/* open: the tile goes into the ring of the p, and the number takes its place */
+html[data-look="futura"] .pub-citation::before { transform-origin: 0 0; transition: color 0.3s, transform 0.34s var(--fu-snap); }
+html[data-look="futura"] .pub-citation { transition: padding-left 0.3s var(--fu-snap); }
+html[data-look="futura"] .pub-entry.open:has(.fu-paper) .pub-citation { padding-left: 0; }
+html[data-look="futura"] .pub-entry.open:has(.fu-paper) .pub-citation::before { margin-bottom: 60px; transform: scale(1.9); }
+html[data-look="futura"] .pub-chevron { transition: transform 0.28s var(--fu-snap); }
+html[data-look="futura"] .pub-detail { transition: grid-template-rows 0.28s var(--fu-snap); }
+html[data-look="futura"] .pub-entry.open .pub-detail { transition-duration: 0.36s; }
+html[data-look="futura"] .pub-detail-inner { transition: visibility 0s linear 0.28s; }
+html[data-look="futura"] .pub-entry.open .pub-detail-inner { transition-delay: 0s; }
+html[data-look="futura"] .pub-detail-pad { margin: 0; padding: 26px 0 30px; border: 0; background: none; }
+
+/* a row without a tile (the awards) */
+html[data-look="futura"] .pub-entry:not(:has(.fu-poster)) { --pw: -30px; --ph: 0px; }
+
+/* the links of an open paper: large words */
+html[data-look="futura"] .pub-links { gap: 0 34px; margin: 0 0 26px; }
+html[data-look="futura"] .pub-link { min-height: 64px; padding: 8px 0; border: 0; background: none; transition: background 0.2s, box-shadow 0.2s; }
+html[data-look="futura"] .pub-link-icon, html[data-look="futura"] .pub-link > svg, html[data-look="futura"] .pub-link > img { display: none; }
+html[data-look="futura"] .pub-link .pub-link-label { font-size: 27px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: var(--fu-ink); }
+html[data-look="futura"] .pub-link .pub-link-desc { font-size: 15px; color: var(--fu-soft); }
+@media (hover: hover) {
+html[data-look="futura"] .pub-link:hover { background: var(--fu-ink); box-shadow: -14px 0 0 var(--fu-ink), 14px 0 0 var(--fu-ink); }
+html[data-look="futura"] .pub-link:hover .pub-link-label, html[data-look="futura"] .pub-link:hover .pub-link-desc { color: var(--fu-paper); }
+}
+html[data-look="futura"] .pub-link:active { transform: none; background: var(--fu-strong); box-shadow: -14px 0 0 var(--fu-strong), 14px 0 0 var(--fu-strong); }
+html[data-look="futura"] .pub-cover { border: 0; border-radius: 0; width: 150px; margin-right: 26px; }
+html[data-look="futura"] .pub-abstract p { max-width: 34em; font-size: clamp(18px, 1.2vw, 23px); line-height: 1.5; color: var(--fu-ink); }
+
+/* ---------- the tiles: the disc of the paper as a small poster (discs.ts, Paper.tsx) ---------- */
+html[data-look="futura"] .fu-paper { position: absolute; z-index: 1; left: 0; top: 0; width: var(--pw); height: var(--ph); pointer-events: none; }
+html[data-look="futura"] .fu-poster { display: block; width: 100%; height: 100%; font: 900 100px/1 "Jost", Arial, sans-serif; font-feature-settings: "ss01"; transition: transform 0.24s var(--fu-snap), opacity 0.1s; }
+html[data-look="futura"] .fu-paper.is-open .fu-poster { transform: translateX(-240px) scale(0.2); opacity: 0; transition: transform 0.24s var(--fu-snap), opacity 0.08s 0.16s; }
+html[data-look="futura"] { --fu-edge: calc(max(38vw, 420px) - 34px); }
+html[data-look="futura"] .fu-on-paper { background: #fbfbf9; --p-ink: #111; --p-paper: #d9dad6; --p-strong: var(--fu-strong); }
+html[data-look="futura"] .fu-on-ink { background: #111; --p-ink: #eeeeea; --p-paper: #eeeeea; --p-strong: var(--fu-strong); }
+html[data-look="futura"] .fu-on-strong { background: var(--fu-strong); --p-ink: #111; --p-paper: #fbfbf9; --p-strong: #111; }
+html[data-look="futura"] [data-tone="ink"] { fill: var(--p-ink); }
+html[data-look="futura"] [data-tone="paper"] { fill: var(--p-paper); }
+html[data-look="futura"] [data-tone="strong"] { fill: var(--p-strong); }
+html[data-look="futura"].dark .fu-on-ink { background: #262624; }
+
+/* ---------- Teaching, CV, Contact: letters, colors and ground for now ---------- */
+html[data-look="futura"] .subsection-title { font-size: 30px; font-weight: 300; letter-spacing: -0.03em; }
+html[data-look="futura"] .institution-name { font-size: 20px; font-weight: 800; }
+html[data-look="futura"] .course-list li { padding-left: 0; font-size: 19px; }
+html[data-look="futura"] .course-list li::before { display: none; }
+html[data-look="futura"] .cv-intro { text-align: left; font-size: 21px; }
+html[data-look="futura"] .cv-download-link { text-align: left; }
+html[data-look="futura"] .cv-download { min-height: 56px; padding: 0 26px; border: 0; background: var(--fu-ink); color: var(--fu-paper); font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+html[data-look="futura"] .cv-download:hover { background: var(--fu-strong); color: #111; }
+html[data-look="futura"] .cv-download svg { display: none; }
+/* the number is drawn in the ground: this is the place that is pressed. The building stands above the foot of the page. */
+html[data-look="futura"] .fu-number { position: absolute; z-index: 2; left: 24px; top: calc(64px + (100vh - 64px - var(--fu-n) * 1.27) / 2); width: var(--fu-n); height: calc(var(--fu-n) * 1.27); --fu-n: min(var(--fu-edge) - 46px, (100vh - 64px) / 1.5); }
+html[data-look="futura"] .fu-spears { appearance: none; display: block; width: min(100% - 80px, 1900px); margin: 0 auto; aspect-ratio: 3.02; padding: 0; border: 0; background: none; cursor: pointer; }
+html[data-look="futura"] .fu-spears:focus-visible { outline-offset: -6px; }
+html[data-look="futura"] .dither-card { display: none; }
+html[data-look="futura"] .contact-grid { margin-top: 20px; gap: 56px 40px; }
+html[data-look="futura"] .contact-block h3 { font-size: 40px; line-height: 1; font-weight: 900; letter-spacing: -0.04em; text-transform: none; color: var(--fu-ink); }
+html[data-look="futura"] .contact-block p, html[data-look="futura"] .social-links a { font-size: 19px; line-height: 1.45; max-width: 66ch; }
+html[data-look="futura"] :is(.contact-block, .social-links) a:hover { color: var(--fu-words); border-bottom-color: currentColor; }
+html[data-look="futura"] .social-links a { min-height: 44px; }
+
+/* ---------- the foot: the alphabet, larger than the page, always walking ---------- */
+html[data-look="futura"] .footer-line { position: relative; padding: 0; overflow: hidden; background: none; }
+html[data-look="futura"] .fu-foot { display: flex; width: max-content; background: var(--fu-ink); color: var(--fu-paper); font-size: clamp(110px, 17vw, 270px); line-height: 1; font-weight: 900; letter-spacing: -0.05em; animation: fu-walk 90s linear infinite; }
+html[data-look="futura"] .fu-foot span { display: block; margin: -0.13em 0 -0.05em; padding-right: 0.1em; }
+@keyframes fu-walk { to { transform: translateX(-50%); } }
+
+/* ---------- a page goes and the next one comes ---------- */
+/* twice the class, so that it is stronger than the coming of the same words */
+html[data-look="futura"] .fu-go.fu-go { animation: fu-go 0.12s cubic-bezier(0.1, 0.8, 0.3, 1) both; }
+@keyframes fu-go { to { opacity: 0; transform: translateX(-48px); } }
+html[data-look="futura"] .enter, html[data-look="futura"] .hero-bio { animation: fu-come 0.45s var(--fu-out) backwards; animation-delay: calc(var(--fu-wait) + min(var(--enter-i, 0), 6) * 0.045s); }
+html[data-look="futura"] { --fu-wait: 0s; }
+html[data-look="futura"][data-fu-turn] { --fu-wait: 0.02s; }
+@keyframes fu-come { from { opacity: 0; transform: translateX(56px); } to { opacity: 1; transform: none; } }
+html[data-look="futura"] .page-banner-title h1.enter { animation: fu-set 0.8s var(--fu-snap) var(--fu-wait) both; }
+@keyframes fu-set { from { opacity: 0; font-weight: 900; letter-spacing: -0.04em; transform: scale(0.72); } 14% { opacity: 1; } to { opacity: 1; font-weight: 200; letter-spacing: -0.055em; transform: none; } }
+
+/* ---------- small windows and cards have the corners of a page ---------- */
+html[data-look="futura"] .pub-filter-btn, html[data-look="futura"] .pub-filter-btn[data-state="open"], html[data-look="futura"] .pub-filter-btn[aria-expanded="true"] { background: none; box-shadow: none; }
+html[data-look="futura"] .pub-filter-btn[aria-expanded="true"] { font-weight: 800; }
+/* the filters of the comments: every choice has air around it, and the chosen one is heavy, as everywhere in this theme */
+html[data-look="futura"] .fb-sort-row { gap: 8px 24px; }
+html[data-look="futura"] .pub-filter-seg.pub-filter-wrap { gap: 0 24px; }
+html[data-look="futura"] .fb-filters .pub-filter-thumb { display: none; }
+html[data-look="futura"] .fb-filters .pub-filter-btn { display: inline-block; height: auto; min-height: 44px; padding-block: 8px; line-height: 1.3; font-weight: 400; }
+html[data-look="futura"] .fb-filters .pub-filter-btn[aria-pressed="true"] { font-weight: 800; }
+html[data-look="futura"] .fb-filters .pub-filter-btn:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+html[data-look="futura"] .fb-filters .pub-filter-n { display: inline-block; }
+html[data-look="futura"] .fb-sort-row .pub-filter-n { margin-left: 0; }
+html[data-look="futura"] [role="tab"]:focus-visible { outline-offset: -3px; }
+html[data-look="futura"] .fo-dialog, html[data-look="futura"] .fo-foot button, html[data-look="futura"] .fo-pop [data-slot] { border-radius: 0; }
+/* the students' comments: words under a bar, no box */
+html[data-look="futura"] .fb-grid { gap: 26px 28px; }
+html[data-look="futura"] .fb-grid > * { border: 0; border-radius: 0; box-shadow: none; }
+html[data-look="futura"] .fb-grid > .fb-click { background: none; box-shadow: inset 0 4px 0 var(--text); transition: box-shadow 0.25s, opacity 0.24s; }
+html[data-look="futura"] .fb-grid > .fb-open { box-shadow: inset 0 12px 0 var(--coral); }
+@media (hover: hover) { html[data-look="futura"] .fb-grid > .fb-click:not(.fb-open):hover { background: none; box-shadow: inset 0 12px 0 var(--text); } }
+html[data-look="futura"] .fb-body { padding: 24px 0 6px; }
+html[data-look="futura"] .fb-mark { height: 30px; font: 900 64px/0.9 var(--font-geist-sans); }
+html[data-look="futura"] :is(.fb-by-who, .fb-by-meta, .fb-context) { font-size: 14px; }
+html[data-look="futura"] :is(.fb-photo-avatar, .fb-photo-avatar::after, .fb-photo-avatar img, .fb-card-photo, .fb-hit) { border-radius: 0; box-shadow: none; }
+
+/* day and night: the stems of the other time grow from hairlines until they touch (Ground.tsx, ruled) */
+html[data-look="futura"].fu-ruled::view-transition-group(root) { animation: none; }
+html[data-look="futura"].fu-ruled::view-transition-old(root), html[data-look="futura"].fu-ruled::view-transition-new(root) { animation: none; mix-blend-mode: normal; opacity: 1; }
+html[data-look="futura"].fu-ruled[data-to="night"]::view-transition-old(root) { z-index: 2; }
+
+/* the theme arrives as a slash that goes from thin to so bold that it is the page */
+html.look-changing[data-look="futura"]::view-transition-new(root) { animation: fu-slash 0.8s cubic-bezier(0.7, 0, 0.2, 1) both; }
+@keyframes fu-slash {
+  from { clip-path: polygon(calc(50% + 100vmax) calc(50% - 100vmax), calc(50% + 100vmax) calc(50% - 100vmax), calc(50% - 100vmax) calc(50% + 100vmax), calc(50% - 100vmax) calc(50% + 100vmax)); }
+  30% { clip-path: polygon(calc(50% + 104vmax) calc(50% - 96vmax), calc(50% + 96vmax) calc(50% - 104vmax), calc(50% - 104vmax) calc(50% + 96vmax), calc(50% - 96vmax) calc(50% + 104vmax)); }
+  to { clip-path: polygon(calc(50% + 200vmax) 50%, 50% calc(50% - 200vmax), calc(50% - 200vmax) 50%, 50% calc(50% + 200vmax)); }
+}
+
+/* while the CV's own pages are still on their way the foot stays below the window */
+html[data-look="futura"] .page-wide { min-height: 100svh; }
+
+/* ---------- smaller windows ---------- */
+@media (max-width: 1080px) {
+  html[data-look="futura"] .nav { padding: 0 24px; }
+  html[data-look="futura"] .nav-links { gap: 20px; }
+  html[data-look="futura"] .nav-links a { font-size: 17px; }
+}
+html[data-look="futura"] { --fu-u: 1px; }
+@media (max-width: 1000px) {
+  html[data-look="futura"] .nav { padding: 0 18px; }
+  html[data-look="futura"] .nav-right { gap: 2px; }
+  html[data-look="futura"] .nav-links.open { padding: 12px 18px 24px; gap: 0; background: var(--fu-paper); border: 0; box-shadow: none; }
+  html[data-look="futura"] .nav-links.open a { width: 100%; padding: 4px 0; font-size: 46px; line-height: 1.1; letter-spacing: -0.04em; }
+  html[data-look="futura"] .hero-full { min-height: 0; }
+  html[data-look="futura"] .hero-inner { display: flex; flex-direction: column; align-items: stretch; padding: 34px calc(18 * var(--fu-u)) 60px; }
+  html[data-look="futura"] .hero-name { font-size: 24.6vw; }
+  html[data-look="futura"] .hero-title { margin-top: 22px; font-size: 19px; }
+  html[data-look="futura"] .fu-portrait { align-self: flex-end; width: 56vw; margin: 17vw 2vw 34vw 0; }
+  html[data-look="futura"] .hero-bio { margin-top: 0; }
+  html[data-look="futura"] .hero-bio p { font-size: 18px; }
+  html[data-look="futura"] .page-banner { padding: calc(64px + 208 * var(--fu-u)) calc(18 * var(--fu-u)) 0; }
+  html[data-look="futura"] .page-banner-title h1 { margin-left: 0; font-size: 17vw; }
+  html[data-look="futura"] .fu-hole { position: absolute; left: calc(39 * var(--fu-u)); top: calc(64px + 38 * var(--fu-u)); width: calc(124 * var(--fu-u)); height: calc(124 * var(--fu-u)); }
+  html[data-look="futura"] .fu-number { left: calc(18 * var(--fu-u)); top: calc(64px + 9 * var(--fu-u)); --fu-n: calc(224 * var(--fu-u)); }
+  html[data-look="futura"] .page-banner:has(.fu-number) { padding-top: calc(64px + 302 * var(--fu-u)); }
+  html[data-look="futura"] .fu-spears { width: calc(100% - 16px); aspect-ratio: 2.4; margin: 0 auto; }
+  html[data-look="futura"] .page { padding: max(10px, 4vw - 6px) calc(18 * var(--fu-u)) 70px; }
+  html[data-look="futura"] .fo-line { gap: 10px; }
+  html[data-look="futura"] .pub-filter { margin-left: -14px; padding-left: 14px; }
+  html[data-look="futura"] .pub-filter-static { margin: 0; padding: 0; }
+  html[data-look="futura"] .section { margin-bottom: 54px; }
+  html[data-look="futura"] .pub-list { --pw: 84px; --ph: 105px; gap: 30px; }
+  html[data-look="futura"] .pub-entry { font-size: 17.5px; line-height: 1.38; --open: calc(196 * var(--fu-u)); }
+  html[data-look="futura"] .fu-paper { transition: width 0.2s var(--fu-snap), height 0.2s var(--fu-snap); }
+  html[data-look="futura"] .pub-entry.open .fu-paper { width: 100%; height: var(--open); transition: width 0.34s var(--fu-snap) 0.06s, height 0.3s var(--fu-snap); }
+  html[data-look="futura"] .fu-paper.is-open .fu-poster { transform: none; opacity: 1; }
+  html[data-look="futura"] .pub-citation { transition: padding-top 0.3s var(--fu-snap), padding-left 0s; }
+  html[data-look="futura"] .pub-entry.open:has(.fu-paper) .pub-citation { padding-top: calc(var(--open) + 18px); padding-left: 0; }
+  html[data-look="futura"] .pub-entry.open:has(.fu-paper) .pub-citation::before { margin-bottom: 0.06em; transform: none; }
+  html[data-look="futura"] .pub-citation { padding-left: calc(var(--pw) + 16px); padding-right: 26px; }
+  html[data-look="futura"] .pub-citation::before { font-size: 44px; }
+  html[data-look="futura"] .pub-chevron, html[data-look="futura"] .pub-citation:hover .pub-chevron { right: 0; top: 8px; width: 22px; height: 22px; }
+  html[data-look="futura"] .pub-entry.open:has(.fu-paper) .pub-chevron { top: calc(var(--open) + 26px); }
+  html[data-look="futura"] .pub-link .pub-link-label { font-size: 24px; }
+  html[data-look="futura"] .pub-links { gap: 0 26px; }
+  html[data-look="futura"] .pub-cover { width: 96px; }
+  html[data-look="futura"] .pub-abstract p { font-size: 17px; }
+}
+/* an upright tablet: the same layout with larger parts (letters.ts, unit) */
+@media (min-width: 761px) and (max-width: 1000px) {
+  html[data-look="futura"] { --fu-u: min(0.22vw, 2px); }
+  html[data-look="futura"] .hero-title { font-size: 3.2vw; }
+  html[data-look="futura"] .hero-bio p { max-width: 34em; font-size: 23px; }
+  html[data-look="futura"] .pub-list { --pw: 128px; --ph: 160px; gap: 38px; }
+  html[data-look="futura"] .pub-entry { font-size: 21px; line-height: 1.42; }
+  html[data-look="futura"] .pub-citation { padding-left: calc(var(--pw) + 28px); padding-right: 44px; }
+  html[data-look="futura"] .pub-citation::before { font-size: 60px; }
+  html[data-look="futura"] .pub-cover { width: 150px; }
+  html[data-look="futura"] .pub-link .pub-link-label { font-size: 29px; }
+  html[data-look="futura"] .pub-abstract p { font-size: 20px; }
+  html[data-look="futura"] .fb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 1001px) and (max-width: 1200px) {
+  html[data-look="futura"] .fb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+/* a phone that is held sideways, and any narrow window that is low: every part gets its size from the height, so that the first window has the title too (letters.ts, unit) */
+@media (max-width: 1000px) and (max-height: 520px) {
+  html[data-look="futura"] { --fu-u: 0.2svh; }
+  html[data-look="futura"] .hero-inner { width: 100%; max-width: none; margin: 0; padding: 24px 24px 40px; }
+  html[data-look="futura"] .hero-name { font-size: min(17vw, 34svh); }
+  html[data-look="futura"] .hero-title { font-size: 19px; }
+  html[data-look="futura"] .hero-header { align-self: flex-start; }
+  html[data-look="futura"] .fu-portrait { width: min(25vw, 54svh); margin: -57svh 4vw 21svh 0; } /* beside the name */
+  html[data-look="futura"] .hero-bio p { font-size: 18px; }
+  html[data-look="futura"] .page-banner { padding-left: 24px; }
+  html[data-look="futura"] .page-banner-title h1 { font-size: min(17vw, 25svh); }
+  html[data-look="futura"] .page { padding-left: 24px; padding-right: 24px; }
+  html[data-look="futura"] .pub-list { --pw: 84px; --ph: 105px; gap: 28px; }
+  html[data-look="futura"] .pub-entry { font-size: 17.5px; }
+  html[data-look="futura"] .pub-citation::before { font-size: 44px; }
+  html[data-look="futura"] .pub-entry.open .fu-paper { width: var(--pw); height: var(--ph); }
+  html[data-look="futura"] .pub-entry.open:has(.fu-paper) .pub-citation { padding-top: 0; padding-left: calc(var(--pw) + 20px); }
+  html[data-look="futura"] .pub-entry.open:has(.fu-paper) .pub-chevron { top: 8px; }
+  html[data-look="futura"] .pub-citation { padding-left: calc(var(--pw) + 20px); }
+  html[data-look="futura"] .pub-link .pub-link-label { font-size: 24px; }
+}
+/* a low window of a computer: the row of letters at the foot leaves the last paper in sight */
+@media (min-width: 1001px) and (max-height: 620px) { html[data-look="futura"] .hero-name { font-size: min(12.4vw, 28svh); } html[data-look="futura"] .hero-title { margin-top: 20px; } }
+@media (max-height: 620px) { html[data-look="futura"] .fu-foot { font-size: min(clamp(110px, 17vw, 270px), 30svh); } html[data-look="futura"] .page { padding-bottom: 40px; } }
+
+/* the computer asks for less motion: everything goes on, slower */
+@media (prefers-reduced-motion: reduce) {
+  html[data-look="futura"] .fu-foot { animation-duration: 220s !important; animation-iteration-count: infinite !important; }
+  html[data-look="futura"] .fu-go.fu-go { animation-duration: 0.18s !important; animation-name: fu-fade !important; }
+  html[data-look="futura"] .fu-poster, html[data-look="futura"] .fu-paper, html[data-look="futura"] .pub-citation, html[data-look="futura"] .pub-chevron, html[data-look="futura"] .pub-detail { transition-duration: 0.8s !important; transition-delay: 0s !important; }
+}
+@keyframes fu-fade { to { opacity: 0; } }
+
+/* the name leaves room for the menu button on narrow phones */
+@media (max-width: 345px) { html[data-look="futura"] .nav-name { font-size: 18px; } html[data-look="futura"] .nav { padding: 0 12px; } html[data-look="futura"] .nav .icon-btn { width: 36px; } }

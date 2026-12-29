@@ -1,0 +1,457 @@
+/* Brutalism (docs/themes/brutalism/sheet.md). Every rule begins with html[data-look="brutalism"], so it does nothing in another look.
+   One color, square capitals, straight edges; pale fog by day, black by night. The city behind the page is drawn by components/look/brutalism/city.ts. */
+@font-face { font-family: "Tektur Black"; src: url("tektur-black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Barlow Semi"; src: url("barlow-500.woff2") format("woff2"); font-weight: 400 599; font-display: swap; }
+@font-face { font-family: "Barlow Semi"; src: url("barlow-700.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
+
+/* what both have: one color, straight edges, no soft corners */
+html[data-look="brutalism"], html[data-look="brutalism"].dark {
+  --bt-lamp: #ff6a13;
+  --bt-side: 48px;
+  --bt-high: min(17svh, 12vw);
+  --bt-stop: linear(0, 0.03 9%, 0.14 21%, 0.34 37%, 0.62 56%, 1 80%, 0.984 87%, 1 94%, 0.997 97%, 1);
+  --bg: var(--bt-ground);
+  --text: var(--bt-ink);
+  --coral: var(--bt-lamp);
+  --coral-ring: var(--bt-lamp);
+  --coral-tint: rgb(255 106 19 / 0.12);
+  --coral-tint-strong: rgb(255 106 19 / 0.2);
+  --coral-particle: 255, 106, 19;
+  --hover-wash: transparent;
+  --primary-foreground: #0b0b0a;
+  --radius: 0px; --radius-btn: 0px; --radius-card: 0px; --radius-pill: 0px;
+  --shadow-card: none; --shadow-panel: none; --shadow-cover: none; --shadow-nav: none;
+  --shadow-1: 0 0 0 1px var(--border); --shadow-2: 0 0 0 1px var(--border); --shadow-3: 0 0 0 1px var(--border); --shadow-4: 0 0 0 1px var(--border-strong); --shadow-5: 0 0 0 1px var(--border-strong);
+  --shadow-6: 0 0 0 1px var(--border-strong); --shadow-7: 0 0 0 1px var(--border-strong); --shadow-8: 0 0 0 1px var(--border-strong);
+  --font-geist-sans: "Barlow Semi", "Arial Narrow", Arial, sans-serif;
+  overflow-x: clip;
+  background: var(--bt-ground);
+}
+/* the day: thick pale fog is the ground, the letters are black, the concrete is light and throws long soft shadows. --bt-ground is FOG in shaders.ts */
+html[data-look="brutalism"] {
+  --bt-ground: #dad8d4; --bt-ground-of: 218 216 212;
+  --bt-ink: #0f0f0e;
+  --bt-line: rgb(15 15 14 / 0.34);
+  --bt-lamp-ink: #8a2f00;
+  --bt-off: #b3b0a8;
+  --bt-key: #f1efeb;
+  --bt-grain: 0.2;
+  --surface: #f1efeb;
+  --surface-1: #f1efeb; --surface-2: #e6e4df; --surface-3: #ebe9e4; --surface-4: #e2dfd9; --surface-5: #f4f2ee; --surface-6: #dedbd5; --surface-7: #d6d3cc; --surface-8: #cfccc4;
+  --text-secondary: #262522;
+  --text-dim: #45433e;
+  --coral-dark: #8a2f00;
+  --coral-text: #8a2f00;
+  --coral-text-hover: #5e2000;
+  --border: #aba8a0;
+  --border-light: #c6c3bc;
+  --border-strong: #75726a;
+  --hover: rgb(15 15 14 / 0.07);
+  --active: rgb(15 15 14 / 0.14);
+  --selected: #c4c0b7;
+  --overlay: 0 0 0;
+  --tint: rgb(15 15 14 / 0.2);
+  --tint-hover: rgb(15 15 14 / 0.16);
+  --focus-ring: #0f0f0e;
+  --bt-him: url("/looks/brutalism/portrait-day.webp");
+  --slab: #f1efeb; --slab-text: #0f0f0e; --slab-link: #8a2f00; --slab-shadow: 30px 42px 60px -6px rgb(48 44 36 / 0.42), 6px 9px 14px rgb(48 44 36 / 0.16);
+  color-scheme: light;
+}
+/* the night: black ground, pale letters, dark concrete, lamps */
+html[data-look="brutalism"].dark {
+  --bt-ground: #0b0b0a; --bt-ground-of: 11 11 10;
+  --bt-ink: #f3f1ec;
+  --bt-line: rgb(243 241 236 / 0.26);
+  --bt-lamp-ink: #ff6a13;
+  --bt-off: #3a3936;
+  --bt-key: #262624;
+  --bt-grain: 0.3;
+  --surface: #171716;
+  --surface-1: #171716; --surface-2: #232321; --surface-3: #1d1d1b; --surface-4: #232321; --surface-5: #262624; --surface-6: #2b2b29; --surface-7: #2f2f2c; --surface-8: #343431;
+  --text-secondary: #dedbd3;
+  --text-dim: #b3b0a8;
+  --coral-dark: #ff8a45;
+  --coral-text: #ff7f33;
+  --coral-text-hover: #ffa36c;
+  --border: #3b3b37;
+  --border-light: #2b2b28;
+  --border-strong: #6b6962;
+  --hover: rgb(255 255 255 / 0.08);
+  --active: rgb(255 255 255 / 0.14);
+  --selected: #4a4945;
+  --overlay: 255 255 255;
+  --tint: rgb(255 255 255 / 0.25);
+  --tint-hover: rgb(255 255 255 / 0.2);
+  --focus-ring: #ff6a13;
+  --bt-him: url("/looks/brutalism/portrait.webp");
+  --slab: #262624; --slab-text: #f3f1ec; --slab-link: #ff8a45; --slab-shadow: none;
+  color-scheme: dark;
+}
+
+html[data-look="brutalism"] body { font-family: "Barlow Semi", "Arial Narrow", Arial, sans-serif; font-weight: 500; background: none; color: var(--text); letter-spacing: 0; transition: none; overflow-x: clip; }
+html[data-look="brutalism"] ::selection { background: var(--bt-lamp); color: #0b0b0a; }
+html[data-look="brutalism"] :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; box-shadow: none; border-radius: 0; }
+html[data-look="brutalism"] .page-strip, html[data-look="brutalism"] .footer-led { display: none; }
+
+/* ---------- behind and over the page ---------- */
+html[data-look="brutalism"] .look-ground { background: var(--bt-ground); }
+html[data-look="brutalism"] .bt-city-place { width: 100%; height: 100%; }
+html[data-look="brutalism"] .bt-city { display: block; width: 100%; height: 100%; }
+html[data-look="brutalism"] .bt-grain { position: absolute; inset: -180px; background: url("grain.webp") 0 0 / 180px; opacity: var(--bt-grain); animation: bt-grain 0.7s steps(1) infinite; will-change: transform; }
+@keyframes bt-grain { 0% { transform: translate(0, 0); } 14% { transform: translate(-90px, 40px); } 28% { transform: translate(60px, -110px); } 42% { transform: translate(-40px, -70px); } 57% { transform: translate(110px, 90px); } 71% { transform: translate(-120px, -20px); } 85% { transform: translate(30px, 120px); } }
+html[data-look="brutalism"] .bt-blocks { position: absolute; right: var(--bt-side); bottom: 26px; display: flex; gap: 5px; width: min(46vw, 620px); height: 30px; visibility: hidden; }
+html[data-look="brutalism"] .bt-blocks.live { visibility: visible; }
+html[data-look="brutalism"] .bt-blocks i { flex: 1; background: var(--bt-off); }
+html[data-look="brutalism"] .bt-blocks i.on { background: var(--bt-lamp); }
+
+/* ---------- the menu ---------- */
+html[data-look="brutalism"] .nav-bar { background: linear-gradient(rgb(var(--bt-ground-of) / 0.94), rgb(var(--bt-ground-of) / 0.6) 70%, transparent); border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; transition: none; }
+html[data-look="brutalism"] .nav-bar.scrolled { background: var(--bt-ground); border-bottom: 1px solid var(--bt-line); box-shadow: none; }
+html[data-look="brutalism"] .nav { padding: 0 var(--bt-side); }
+html[data-look="brutalism"] .nav-name { font: 900 17px/1 "Tektur Black", sans-serif; text-transform: uppercase; letter-spacing: 0; color: var(--bt-ink); }
+html[data-look="brutalism"] .nav-name:hover { color: var(--bt-lamp-ink); }
+html[data-look="brutalism"] .nav-links { gap: 8px; }
+html[data-look="brutalism"] .nav-links a { height: 44px; padding: 0 16px; font-size: 17px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: var(--bt-ink); transition: none; }
+html[data-look="brutalism"] .nav-glyph { display: none; }
+html[data-look="brutalism"] .nav-links a::before,
+html[data-look="brutalism"] .nav-links a::after,
+html[data-look="brutalism"] .nav-links a:not(.active):hover::after {
+  content: ""; position: absolute; top: 13px; bottom: 13px; left: 4px; right: auto; width: 6px; height: auto; border: 3px solid var(--bt-lamp); border-right: 0; border-radius: 0;
+  background: none; opacity: 0; transform: translateX(-10px); animation: none; transition: transform 0.12s linear, opacity 0s;
+}
+html[data-look="brutalism"] .nav-links a::after,
+html[data-look="brutalism"] .nav-links a:not(.active):hover::after { left: auto; right: 4px; border: 3px solid var(--bt-lamp); border-left: 0; transform: translateX(10px); }
+html[data-look="brutalism"] .nav-links a:is(.active, :hover)::before,
+html[data-look="brutalism"] .nav-links a:is(.active, :hover)::after,
+html[data-look="brutalism"] .nav-links a:not(.active):hover::after { opacity: 1; transform: none; }
+html[data-look="brutalism"] .nav-links:has(a:not(.active):hover) a.active::after { opacity: 1; }
+html[data-look="brutalism"] .icon-btn { width: 40px; height: 40px; border: 0; border-radius: 0; background: var(--bt-key); color: var(--bt-ink); transition: none; }
+html[data-look="brutalism"] .icon-btn:hover { background: var(--bt-lamp); color: #0b0b0a; }
+html[data-look="brutalism"] .icon-btn .theme-icon-face, html[data-look="brutalism"] .theme-toggle:hover .theme-icon-face { color: inherit; }
+html[data-look="brutalism"] .icon-btn:active { transform: translateY(3px); }
+html[data-look="brutalism"] .nav-hamburger span { height: 4px; width: 24px; border-radius: 0; background: var(--bt-ink); }
+
+/* the window of the themes */
+html[data-look="brutalism"] .look-window { border: 0; border-radius: 0; background: var(--surface-3); box-shadow: 0 0 0 1px var(--border-strong); transition: display 0.2s allow-discrete, overlay 0.2s allow-discrete, transform 0.2s cubic-bezier(0.4, 0, 0.9, 0.7), opacity 0s; }
+html[data-look="brutalism"] .look-window legend { font: 900 20px/1 "Tektur Black", sans-serif; text-transform: uppercase; }
+html[data-look="brutalism"] .look-piece { border-radius: 0; transition: none; }
+
+/* ---------- a title breaks up like a bad television signal: two torn copies lie over it and show for a quarter of a second ---------- */
+@keyframes bt-tear {
+  0%, 96.4% { visibility: hidden; }
+  96.5% { visibility: visible; transform: translateX(-14px); clip-path: inset(12% 0 68% 0); }
+  97.2% { visibility: visible; transform: translateX(22px); clip-path: inset(58% 0 16% 0); }
+  97.9% { visibility: visible; transform: translateX(-30px); clip-path: inset(36% 0 44% 0); }
+  98.6% { visibility: visible; transform: translateX(9px); clip-path: inset(74% 0 6% 0); }
+  99.3%, 100% { visibility: hidden; }
+}
+
+/* ---------- Home ---------- */
+/* the first screen: the name above, the photo and the bio on its lower edge, the tower between them. They stand still while one scrolls, and the
+   tower climbs behind them to its roof: no screen is without words. --bt-hold is how far the block goes up first when it is higher than the window (parts.tsx) */
+html[data-look="brutalism"] .hero-full { display: block; min-height: 0; padding: 0; overflow: visible; }
+html[data-look="brutalism"] .hero-full::after { content: ""; display: block; height: 78svh; }
+/* the strip of squares slides in under the photo at the end, and does not push his name under the bar: its height is taken back here */
+@media (min-width: 769px) { html[data-look="brutalism"] .hero-full { margin-bottom: -106px; } }
+@media (min-width: 769px) and (max-height: 560px) { html[data-look="brutalism"] .hero-full { margin-bottom: -66px; } }
+html[data-look="brutalism"] .hero-inner { position: sticky; top: var(--bt-hold, 0px); display: flex; flex-direction: column; box-sizing: border-box; min-height: 100svh; max-width: none; margin: 0; padding: 104px var(--bt-side) 82px; }
+html[data-look="brutalism"] .hero-header { margin: 0; text-align: left; }
+html[data-look="brutalism"] .hero-name {
+  position: relative; margin: 0; font: 900 calc((100vw - 2 * var(--bt-side)) / 9.36)/0.86 "Tektur Black", Impact, sans-serif; letter-spacing: 0; text-transform: uppercase; white-space: nowrap; color: var(--bt-ink);
+}
+html[data-look="brutalism"] .hero-name::before,
+html[data-look="brutalism"] .hero-name::after { content: "Felipe M. Affonso" / ""; position: absolute; inset: 0; visibility: hidden; animation: bt-tear 8.6s steps(1) infinite; background: var(--bt-ground); }
+html[data-look="brutalism"] .hero-name::before { color: var(--bt-lamp); animation-delay: -0.06s; }
+html[data-look="brutalism"] .hero-title { margin: 20px 0 0; padding: 14px 0 0; border-top: 1px solid var(--bt-line); font-size: 21px; line-height: 1.3; font-weight: 600; color: var(--bt-ink); letter-spacing: 0; }
+html[data-look="brutalism"] .hero-grid { grid-template-columns: clamp(260px, 48svh - 86px, 380px) minmax(0, 500px); gap: 28px; margin: auto 0 0; padding-top: 44px; align-items: end; }
+html[data-look="brutalism"] .hero-bio { padding: 24px 26px 26px; background: var(--slab); box-shadow: var(--slab-shadow); }
+html[data-look="brutalism"] .hero-bio p { font-size: 18px; line-height: 1.48; max-width: none; color: var(--slab-text); text-wrap: pretty; }
+html[data-look="brutalism"] .hero-bio em { font-style: normal; font-weight: 700; color: var(--slab-link); }
+
+/* the portrait, cut into three slabs */
+html[data-look="brutalism"] .hero-photo { border: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible; }
+html[data-look="brutalism"] .bt-face { position: relative; width: 100%; aspect-ratio: 720 / 944; cursor: pointer; }
+html[data-look="brutalism"]:not(.dark) .bt-face { filter: drop-shadow(24px 30px 26px rgb(48 44 36 / 0.36)); }
+html[data-look="brutalism"] .bt-face i { position: absolute; inset: 0; background: var(--bt-him) 0 0 / 100% 100%; transition: transform 0.35s var(--bt-stop); }
+/* the cuts lie in the hair and in the shirt: at rest his face is always one piece */
+html[data-look="brutalism"] .bt-face i:nth-child(1) { clip-path: inset(0 0 78.9% 0); transform: translateX(16px); }
+html[data-look="brutalism"] .bt-face i:nth-child(2) { clip-path: inset(21% 0 12.4% 0); }
+html[data-look="brutalism"] .bt-face i:nth-child(3) { clip-path: inset(87.5% 0 0 0); transform: translateX(-14px); }
+html[data-look="brutalism"] .bt-face:not(.in-line) i:nth-child(1) { animation: bt-slab-1 18s infinite; }
+html[data-look="brutalism"] .bt-face:not(.in-line) i:nth-child(3) { animation: bt-slab-3 18s infinite; }
+html[data-look="brutalism"] .bt-face.in-line i { transform: none; }
+@keyframes bt-slab-1 { 0%, 15% { transform: translateX(16px); animation-timing-function: var(--bt-stop); } 17%, 65% { transform: translateX(-12px); animation-timing-function: var(--bt-stop); } 67%, 100% { transform: translateX(16px); } }
+@keyframes bt-slab-3 { 0%, 40% { transform: translateX(-14px); animation-timing-function: var(--bt-stop); } 42%, 90% { transform: translateX(18px); animation-timing-function: var(--bt-stop); } 92%, 100% { transform: translateX(-14px); } }
+/* and for a quarter of a second in nine the whole picture tears, like the titles */
+html[data-look="brutalism"] .bt-face::before, html[data-look="brutalism"] .bt-face::after { content: ""; position: absolute; z-index: 1; inset: 0; background: var(--bt-him) 0 0 / 100% 100%; visibility: hidden; animation: bt-tear 9s steps(1) -2s infinite; }
+html[data-look="brutalism"] .bt-face::before { animation-delay: -2.07s; }
+
+/* ---------- the title of a page ---------- */
+html[data-look="brutalism"] .page-banner { position: relative; margin: 0; padding: 128px var(--bt-side) 0; }
+html[data-look="brutalism"] .page-banner-title { max-width: none; margin: 0; padding: 0 0 24px; border-bottom: 1px solid var(--bt-line); }
+html[data-look="brutalism"] .page-banner-title h1 { margin: 0; height: var(--bt-high); overflow: hidden; font: 900 clamp(34px, 6vw, 96px)/1 "Tektur Black", Impact, sans-serif; letter-spacing: 0; text-transform: uppercase; color: var(--bt-ink); white-space: nowrap; }
+html[data-look="brutalism"] .page-banner:has(.bt-title) h1 { color: transparent; }
+html[data-look="brutalism"] .bt-title { position: absolute; left: var(--bt-side); right: var(--bt-side); top: 128px; height: var(--bt-high); pointer-events: none; user-select: none; }
+html[data-look="brutalism"] .bt-letters { display: block; width: 100%; height: 100%; overflow: visible; font: 900 100px/1 "Tektur Black", Impact, sans-serif; fill: var(--bt-ink); }
+html[data-look="brutalism"] .bt-torn { position: absolute; inset: 0; visibility: hidden; background: var(--bt-ground); fill: var(--bt-lamp); animation: bt-tear 7.4s steps(1) -0.06s infinite; }
+html[data-look="brutalism"] .bt-torn-2 { fill: var(--bt-ink); animation-delay: 0s; }
+
+/* ---------- a page ---------- */
+html[data-look="brutalism"] .page { max-width: none; margin: 0; padding: 40px var(--bt-side) 110px; }
+html[data-look="brutalism"] .page > * { max-width: min(700px, 50vw); }
+html[data-look="brutalism"] .page-wide > * { max-width: min(880px, 58vw); }
+html[data-look="brutalism"] .section { margin: 0 0 88px; }
+html[data-look="brutalism"] .section-title { margin: 0; padding: 0 0 18px; border-bottom: 1px solid var(--bt-line); font: 900 34px/1 "Tektur Black", sans-serif; letter-spacing: 0; text-transform: uppercase; color: var(--coral-text); }
+
+/* the row of filters: one dark slab with hard divisions */
+html[data-look="brutalism"] .pub-filter { margin: 0 0 34px; padding: 10px 0; background: none; border: 0; }
+html[data-look="brutalism"] .pub-filter-static { margin: 0; padding: 0; }
+/* when the row stays under the menu, it stands on black over the whole width, so no line of text runs through it */
+html[data-look="brutalism"] .pub-filter.stuck { background: none; }
+html[data-look="brutalism"] .pub-filter.stuck::before { content: ""; position: absolute; z-index: -1; inset: -14px -100vw 0; background: var(--bt-ground); border-bottom: 1px solid var(--bt-line); }
+html[data-look="brutalism"] .pub-filter-seg { padding: 0; border: 0; border-radius: 0; background: var(--bt-key); }
+html[data-look="brutalism"] .pub-filter-btn { height: 48px; padding: 0 18px; border-radius: 0; font-size: 17px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: var(--bt-ink); transition: none; }
+html[data-look="brutalism"] .pub-filter-btn:hover, html[data-look="brutalism"] .pub-filter-btn[aria-expanded="true"] { background: var(--bt-lamp); color: #0b0b0a; }
+html[data-look="brutalism"] .pub-filter-btn:hover .fo-chev, html[data-look="brutalism"] .pub-filter-btn[aria-expanded="true"] .fo-chev { color: inherit; }
+/* the count stands in the color of its button on the lamp's orange */
+html[data-look="brutalism"] .pub-filter-btn:is(:hover, [aria-expanded="true"]) .pub-filter-n { color: inherit; }
+/* a long name of a course takes two lines on a phone, and its button grows with it */
+html[data-look="brutalism"] .fb-filters .pub-filter-btn { height: auto; min-height: 46px; padding-block: 8px; line-height: 1.25; }
+/* Filter, Shuffle and Search stand in one row on a phone, with a count in Filter too */
+@media (max-width: 440px) {
+  html[data-look="brutalism"] .fb-sort-row { gap: 6px; }
+  html[data-look="brutalism"] .fb-sort-row .pub-filter-btn { min-width: 44px; padding: 0 10px; justify-content: center; }
+  html[data-look="brutalism"] .fb-sort-row .pub-filter-n { margin-left: 0; }
+}
+html[data-look="brutalism"] .fo-line { gap: 3px; }
+html[data-look="brutalism"] .section-tabs [role="tab"] { min-height: 48px; border-radius: 0; font-size: 17px; text-transform: uppercase; }
+html[data-look="brutalism"] .section-tabs * { border-radius: 0 !important; }
+html[data-look="brutalism"] .fo-badge { border-radius: 0; color: #0b0b0a; box-shadow: none; }
+html[data-look="brutalism"] .fo-pop { border-radius: 0; animation: bt-drop 0.16s cubic-bezier(0.4, 0, 0.9, 0.7); }
+html[data-look="brutalism"] .fo-pop * { border-radius: 0 !important; }
+html[data-look="brutalism"] .fo-rs-thumb { border-radius: 0; background: var(--bt-lamp); border: 0; }
+html[data-look="brutalism"] .fo-rs-track, html[data-look="brutalism"] .fo-rs-range, html[data-look="brutalism"] .fo-dot { border-radius: 0; }
+@keyframes bt-drop { from { transform: translateY(-26px); clip-path: inset(26px 0 0 0); } to { transform: none; clip-path: inset(0); } }
+
+/* ---------- the papers: each is a floor ---------- */
+html[data-look="brutalism"] .pub-list { gap: 0; margin: 0; padding: 0; }
+html[data-look="brutalism"] .pub-entry { position: relative; padding: 0; border-bottom: 1px solid var(--bt-line); scroll-margin-top: 148px; --w: 186px; --h: 124px; }
+/* the paper whose building stands at the side */
+html[data-look="brutalism"] .pub-entry::before { content: ""; position: absolute; left: calc(var(--bt-side) / -2 - 4px); top: 22px; width: 8px; height: var(--h); background: var(--bt-lamp); transform: scaleY(0); transform-origin: 0 0; transition: transform 0.16s var(--bt-stop); }
+html[data-look="brutalism"] .pub-entry[data-bt-now]::before { transform: none; }
+html[data-look="brutalism"] .bt-house { position: absolute; z-index: 1; left: 0; top: 22px; width: var(--w); height: var(--h); overflow: hidden; pointer-events: none; background: var(--bt-ground); transition: width 0.2s var(--bt-stop); }
+html[data-look="brutalism"] .bt-house img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+html[data-look="brutalism"].dark .bt-by-night { filter: brightness(0.66); }
+html[data-look="brutalism"].dark .bt-by-day, html[data-look="brutalism"]:not(.dark) .bt-by-night { display: none; }
+/* two pictures of one paper take turns, five seconds each */
+html[data-look="brutalism"] .bt-two-turns > span { position: absolute; inset: 0; animation: bt-turns 10s linear infinite; }
+html[data-look="brutalism"] .bt-two-turns > span:first-child { z-index: 1; }
+html[data-look="brutalism"] .bt-two-turns > span + span { animation: none; }
+html[data-look="brutalism"] .bt-two-lamps > span .bt-lights { animation: bt-turns 10s linear infinite; }
+html[data-look="brutalism"] .bt-two-lamps > span + span .bt-lights { animation-delay: -5s; }
+@keyframes bt-turns { 0%, 48% { opacity: 1; } 51%, 97% { opacity: 0; } 100% { opacity: 1; } }
+html[data-look="brutalism"].bt-lamps-out .bt-lights { animation: bt-out 0.48s steps(1) both; }
+@keyframes bt-out { 0% { clip-path: inset(0 0 0 0); } 20% { clip-path: inset(0 24% 0 0); } 40% { clip-path: inset(0 24% 38% 0); } 60% { clip-path: inset(0 52% 38% 0); } 80% { clip-path: inset(0 52% 70% 0); } 100% { clip-path: inset(0 100% 0 0); } }
+html[data-look="brutalism"] .pub-citation {
+  min-height: calc(var(--h) + 44px); margin: 0; padding: 20px 44px 24px calc(var(--w) + 28px); border-radius: 0; font-size: 19px; line-height: 1.42; color: var(--bt-ink); background: none;
+  transition: padding 0.2s var(--bt-stop), min-height 0.2s var(--bt-stop);
+}
+html[data-look="brutalism"] .pub-citation::before { content: counter(pub); display: block; margin-bottom: 8px; font: 900 34px/1 "Tektur Black", sans-serif; color: var(--bt-ink); }
+html[data-look="brutalism"] .pub-citation strong { font-weight: 700; color: var(--bt-ink); }
+html[data-look="brutalism"] .pub-citation em { font-style: normal; font-weight: 700; color: var(--coral-text); }
+html[data-look="brutalism"] .pub-citation:hover::before, html[data-look="brutalism"] .pub-entry.open .pub-citation::before { color: var(--bt-lamp-ink); }
+html[data-look="brutalism"] .pub-chevron, html[data-look="brutalism"] .pub-citation:hover .pub-chevron { top: 26px; right: 0; width: 26px; height: 26px; stroke: var(--bt-ink); stroke-width: 3; stroke-linecap: butt; stroke-linejoin: miter; opacity: 1; transition: transform 0.2s var(--bt-stop); }
+html[data-look="brutalism"] .pub-citation:hover .pub-chevron, html[data-look="brutalism"] .pub-entry.open .pub-chevron { stroke: var(--bt-lamp-ink); }
+/* an entry without a building (Teaching) begins at the edge */
+html[data-look="brutalism"] .pub-entry:not(:has(.bt-house)) .pub-citation { min-height: 0; padding: 20px 44px 24px 0; }
+html[data-look="brutalism"] .pub-entry:not(:has(.bt-house)) .pub-chevron { top: 26px !important; }
+/* open: its picture slides shut, because its monument now stands at the side; the text has the whole width */
+html[data-look="brutalism"] .pub-entry.open { --w: 0px; }
+html[data-look="brutalism"] .pub-entry.open .bt-house { visibility: hidden; transition: width 0.2s var(--bt-stop), visibility 0s 0.2s; }
+html[data-look="brutalism"] .pub-entry.open .pub-citation { min-height: 0; padding-left: 0; }
+html[data-look="brutalism"] .pub-entry.open::before { height: calc(100% - 44px); }
+html[data-look="brutalism"] .pub-detail { transition-timing-function: var(--bt-stop); transition-duration: 0.22s; }
+html[data-look="brutalism"] .pub-detail-pad { margin: 0 0 40px; padding: 26px 28px 30px; border: 0; border-radius: 0; background: var(--slab); box-shadow: var(--slab-shadow); color: var(--slab-text); opacity: 1; transform: none; transition: none; }
+html[data-look="brutalism"] .pub-entry.open .pub-detail-pad > * { animation: none; }
+html[data-look="brutalism"] .pub-links { gap: 12px; margin-bottom: 28px; }
+html[data-look="brutalism"] .pub-link {
+  min-height: 56px; padding: 8px 16px 8px 12px; border: 0; border-radius: 0; background: var(--bt-lamp); box-shadow: 0 6px 0 #a03c00; color: #0b0b0a; transition: transform 0.07s linear, box-shadow 0.07s linear;
+}
+html[data-look="brutalism"] .pub-link:hover { background: #ff8a45; }
+html[data-look="brutalism"] .pub-link:active { transform: translateY(6px); box-shadow: 0 0 0 #a03c00; }
+html[data-look="brutalism"] .pub-link .pub-link-label, html[data-look="brutalism"] .pub-link:hover .pub-link-label { font-size: 17px; line-height: 1.15; font-weight: 700; color: #0b0b0a; }
+html[data-look="brutalism"] .pub-link .pub-link-desc { font-size: 14px; font-weight: 500; color: #0b0b0a; }
+html[data-look="brutalism"] .pub-link .pub-link-icon { width: 20px; height: 20px; filter: brightness(0); }
+/* four blocks do not fit beside one another here: two rows of two */
+@media (min-width: 980px) { html[data-look="brutalism"] .pub-links:has(> :nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; } }
+
+/* 60 to 85 letters in a line */
+html[data-look="brutalism"] .pub-abstract p { max-width: 610px; font-size: 19px; line-height: 1.5; color: var(--slab-text); }
+html[data-look="brutalism"] .fb-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)) !important; }
+/* beside an open comment the others step back, and can still be read */
+html[data-look="brutalism"] .fb-grid[data-open] > :not(.fb-open):not(:hover) { opacity: 0.78; }
+html[data-look="brutalism"] .pub-abstract p strong { color: var(--slab-text); }
+html[data-look="brutalism"] .pub-abstract a { color: var(--slab-link); text-decoration: underline; }
+html[data-look="brutalism"] .fo-result { font-size: 17px; color: var(--text-dim); }
+
+/* ---------- Teaching, CV, Contact: their pictures are the city beside the text (city.ts: halls, rows, columns) ---------- */
+html[data-look="brutalism"] .subsection-title { margin: 40px 0 10px; font: 900 24px/1.1 "Tektur Black", sans-serif; text-transform: uppercase; color: var(--bt-ink); }
+html[data-look="brutalism"] .institution-name { margin: 22px 0 4px; font-size: 18px; font-weight: 700; color: var(--coral-text); }
+html[data-look="brutalism"] .course-list li { padding: 12px 0; border-bottom: 1px solid var(--bt-line); font-size: 18px; line-height: 1.4; color: var(--bt-ink); }
+html[data-look="brutalism"] .course-list li::before { display: none; }
+html[data-look="brutalism"] .cv-intro { text-align: left; font-size: 19px; color: var(--bt-ink); }
+html[data-look="brutalism"] .cv-download-link { text-align: left; }
+html[data-look="brutalism"] .cv-download, html[data-look="brutalism"] .cv-download:hover { min-height: 56px; padding: 0 20px; border: 0; border-radius: 0; background: var(--bt-lamp); color: #0b0b0a; font-size: 18px; font-weight: 700; box-shadow: 0 6px 0 #a03c00; transition: transform 0.07s linear, box-shadow 0.07s linear; }
+html[data-look="brutalism"] .cv-download:active { transform: translateY(6px); box-shadow: 0 0 0 #a03c00; }
+html[data-look="brutalism"] .cv-download svg { stroke: #0b0b0a; }
+html[data-look="brutalism"] .contact-grid { gap: 56px; margin-top: 20px; }
+html[data-look="brutalism"] .contact-block h3 { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--bt-line); font: 900 26px/1.1 "Tektur Black", sans-serif; letter-spacing: 0; text-transform: uppercase; color: var(--coral-text); }
+html[data-look="brutalism"] .contact-block p, html[data-look="brutalism"] .social-links a { font-size: 19px; line-height: 1.5; color: var(--bt-ink); }
+html[data-look="brutalism"] .social-icon { fill: var(--bt-ink); }
+/* the business building stands in the city, in concrete */
+html[data-look="brutalism"] .dither-card { display: none; }
+
+/* ---------- the foot: the row of blocks, lit one after another ---------- */
+html[data-look="brutalism"] .footer-line { padding: 40px var(--bt-side) 40px; }
+@media (min-width: 769px) and (max-height: 560px) { html[data-look="brutalism"] .page { padding-bottom: 24px; } html[data-look="brutalism"] .footer-line { padding: 16px var(--bt-side) 24px; } } /* a low window: the last paper stays in view at the end */
+html[data-look="brutalism"] .bt-foot { display: flex; gap: 6px; height: 26px; }
+html[data-look="brutalism"] .bt-foot i { flex: 1; background: var(--bt-off); animation: bt-foot 6s steps(1) calc(var(--i) * 0.075s) infinite; }
+@keyframes bt-foot { 0% { background: var(--bt-lamp); } 9% { background: var(--bt-off); } }
+
+/* ---------- a change of page ---------- */
+html[data-look="brutalism"].bt-out .page-banner, html[data-look="brutalism"].bt-out .hero-header { animation: bt-away-left 0.11s cubic-bezier(0.6, 0, 0.9, 0.5) both; }
+html[data-look="brutalism"].bt-out .page, html[data-look="brutalism"].bt-out .hero-grid { animation: bt-away-right 0.11s cubic-bezier(0.6, 0, 0.9, 0.5) both; }
+html[data-look="brutalism"].bt-out .footer-line { visibility: hidden; }
+@keyframes bt-away-left { to { transform: translateX(-60vw); opacity: 0; } }
+@keyframes bt-away-right { to { transform: translateX(-60vw); opacity: 0; } }
+html[data-look="brutalism"].bt-in .page-banner, html[data-look="brutalism"].bt-in .hero-header { animation: bt-from-left 0.2s cubic-bezier(0.1, 0.7, 0.3, 1) both; }
+html[data-look="brutalism"].bt-in .page, html[data-look="brutalism"].bt-in .hero-grid { animation: bt-from-right 0.24s cubic-bezier(0.1, 0.7, 0.3, 1) 0.06s both; }
+@keyframes bt-from-left { from { transform: translateX(-38vw); } to { transform: none; } }
+@keyframes bt-from-right { from { transform: translateX(-38vw); } to { transform: none; } }
+html[data-look="brutalism"] .enter { animation: none; }
+
+/* ---------- day and night: a bank of fog rises from the ground over the whole page, or sinks back into it (parts.tsx, `watchTheSun`) ---------- */
+/* the bank itself, written by scripts/themes/brutalism/fog.py; it is in this file so that it is there in the first picture of the change */
+html[data-look="brutalism"] { --bt-bank: url("data:image/webp;base64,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"); }
+html[data-look="brutalism"]:is(.bt-fog-up, .bt-fog-down)::view-transition { pointer-events: none; }
+html[data-look="brutalism"]:is(.bt-fog-up, .bt-fog-down)::view-transition-image-pair(root) { isolation: auto; }
+html[data-look="brutalism"]:is(.bt-fog-up, .bt-fog-down)::view-transition-old(root), html[data-look="brutalism"]:is(.bt-fog-up, .bt-fog-down)::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-look="brutalism"].bt-fog-up::view-transition-new(root) { mask: var(--bt-bank) 50% 0 / 100% 240% no-repeat; animation: bt-fog 0.9s cubic-bezier(0.35, 0, 0.6, 1) both; }
+html[data-look="brutalism"].bt-fog-down::view-transition-old(root) { z-index: 1; mask: var(--bt-bank) 50% 0 / 100% 240% no-repeat; animation: bt-fog 0.9s cubic-bezier(0.4, 0, 0.65, 1) reverse both; }
+@keyframes bt-fog { from { mask-position: 50% 0; } to { mask-position: 50% 100%; } }
+
+/* ---------- the theme arrives: seven slabs fall over the old page ---------- */
+html.look-changing[data-look="brutalism"]::view-transition-new(root) { animation: bt-slabs 0.75s linear both; }
+
+/* ---------- the phone ---------- */
+/* a very wide window: the words grow with it */
+@media (min-width: 1900px) {
+  html[data-look="brutalism"] .page > * { max-width: 840px; }
+  html[data-look="brutalism"] .page-wide > * { max-width: 1040px; }
+  html[data-look="brutalism"] .page { font-size: 20px; }
+  html[data-look="brutalism"] .pub-abstract p { max-width: 720px; font-size: 22px; }
+  html[data-look="brutalism"] .pub-citation { font-size: 21px; }
+}
+@media (max-width: 768px) {
+  html[data-look="brutalism"], html[data-look="brutalism"].dark { --bt-side: 16px; --bt-high: 15vw; }
+  html[data-look="brutalism"] .nav-links { padding: 10px 16px 20px; gap: 0; background: var(--bt-ground); border-bottom: 6px solid var(--bt-lamp); }
+  html[data-look="brutalism"] .nav-links a { width: 100%; height: 58px; font: 900 26px/1 "Tektur Black", sans-serif; }
+  html[data-look="brutalism"] .nav-links a::before, html[data-look="brutalism"] .nav-links a::after { top: 16px; bottom: 16px; }
+  html[data-look="brutalism"] .nav-links a::after, html[data-look="brutalism"] .nav-links a:not(.active):hover::after { right: 4px; }
+  html[data-look="brutalism"] .hero-inner { padding: 92px 16px 0; }
+  html[data-look="brutalism"] .hero-name { font-size: calc((100vw - 32px) / 4.66); line-height: 0.88; white-space: normal; }
+  html[data-look="brutalism"] .hero-title { margin-top: 16px; font-size: 18px; }
+  html[data-look="brutalism"] .hero-grid { display: block; max-width: none; margin: auto 0 0; padding-top: 120px; text-align: left; }
+  html[data-look="brutalism"] .hero-photo { max-width: none; width: min(74vw, 42svh); margin: 0 0 0 14px; }
+  html[data-look="brutalism"] .hero-bio { margin: 0 -16px; padding: 24px 16px 28px; background: var(--slab); }
+  html[data-look="brutalism"] .hero-bio p { font-size: 18px; color: var(--slab-text); }
+  html[data-look="brutalism"] .hero-bio em { color: var(--slab-link); }
+  html[data-look="brutalism"] .page-banner { padding-top: 92px; }
+  html[data-look="brutalism"] .bt-title { top: 92px; }
+  html[data-look="brutalism"] .page-banner-title { padding-bottom: 16px; }
+
+  html[data-look="brutalism"] .page { margin-top: 190px; padding: 18px 16px 80px; background: rgb(var(--bt-ground-of) / 0.9); }
+  html[data-look="brutalism"] .page:has(.contact-grid, .section-tabs):not(:has(.pub-filter-btn)) { background: rgb(var(--bt-ground-of)); }
+  html[data-look="brutalism"] .page > * { max-width: none; }
+  html[data-look="brutalism"] .section { margin: 0 0 64px; }
+  html[data-look="brutalism"] .section-title { font-size: 25px; }
+  html[data-look="brutalism"] .pub-filter-btn, html[data-look="brutalism"] .section-tabs [role="tab"] { height: 46px; min-height: 46px; font-size: 16px; }
+  html[data-look="brutalism"] .pub-entry { --w: 100%; --h: 58vw; padding-bottom: 12px; }
+  html[data-look="brutalism"] .bt-house { top: 18px; }
+  html[data-look="brutalism"] .pub-citation, html[data-look="brutalism"] .pub-entry.open .pub-citation { min-height: 0; padding: calc(var(--h) + 36px) 40px 16px 0; font-size: 18px; transition: none; }
+  /* open: through this room one sees the city itself (city.ts, `opening`) */
+  html[data-look="brutalism"] .pub-entry.open { --w: 100%; --h: 84vw; }
+  html[data-look="brutalism"] .pub-entry.open .bt-house { visibility: visible; left: -16px; width: calc(100% + 32px); top: 0; background: none; transition: none; }
+  html[data-look="brutalism"] .pub-entry.open .bt-house img { display: none !important; }
+  html[data-look="brutalism"] .pub-entry::before { display: none; }
+  html[data-look="brutalism"] .pub-chevron, html[data-look="brutalism"] .pub-citation:hover .pub-chevron, html[data-look="brutalism"] .pub-entry.open .pub-chevron { top: calc(var(--h) + 38px); }
+  html[data-look="brutalism"] .pub-detail { margin: 0 -16px; }
+  html[data-look="brutalism"] .pub-detail-pad { margin: 0 0 24px; padding: 20px 16px 26px; }
+  html[data-look="brutalism"] .pub-link { flex: 1 1 100%; }
+  html[data-look="brutalism"] .bt-blocks { left: 16px; right: 16px; width: auto; height: 22px; gap: 3px; bottom: 18px; }
+  html[data-look="brutalism"] .bt-foot { gap: 3px; }
+}
+
+/* a tablet held upright: the picture stands beside the citation, an open paper has a lower room, and its buttons stand in a row */
+@media (min-width: 600px) and (max-width: 768px) {
+  html[data-look="brutalism"] .pub-entry { --w: 186px; --h: 124px; padding-bottom: 0; }
+  html[data-look="brutalism"] .bt-house { top: 22px; }
+  html[data-look="brutalism"] .pub-citation { min-height: calc(var(--h) + 44px); padding: 20px 44px 24px calc(var(--w) + 28px); }
+  html[data-look="brutalism"] .pub-entry:not(.open) .pub-chevron, html[data-look="brutalism"] .pub-entry:not(.open) .pub-citation:hover .pub-chevron { top: 26px; }
+  html[data-look="brutalism"] .pub-entry.open { --h: 54vw; padding-bottom: 12px; }
+  html[data-look="brutalism"] .pub-link { flex: 0 1 auto; }
+}
+
+/* between a tablet and a computer: the column of words is wider and the small picture smaller, so that a citation has at least forty letters in a line */
+@media (min-width: 769px) and (max-width: 1100px) {
+  html[data-look="brutalism"] .page > * { max-width: 61vw; }
+  html[data-look="brutalism"] .page-wide > * { max-width: 64vw; }
+  html[data-look="brutalism"] .pub-entry { --w: 129px; --h: 86px; }
+  html[data-look="brutalism"] .pub-entry:not(.open):has(.bt-house) .pub-citation { padding-left: calc(var(--w) + 20px); padding-right: 40px; }
+}
+
+/* ---------- less motion: calmer, never still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-look="brutalism"] .bt-grain { animation: bt-grain 1.4s steps(1) infinite !important; }
+  html[data-look="brutalism"] .bt-two-turns > span:first-child, html[data-look="brutalism"] .bt-two-lamps .bt-lights { animation-duration: 20s !important; animation-iteration-count: infinite !important; }
+  html[data-look="brutalism"] .bt-foot i { animation: bt-foot 12s steps(1) calc(var(--i) * 0.15s) infinite !important; }
+  html[data-look="brutalism"] .hero-name::before, html[data-look="brutalism"] .hero-name::after, html[data-look="brutalism"] .bt-face::before, html[data-look="brutalism"] .bt-face::after, html[data-look="brutalism"] .bt-torn { display: none; }
+}
+
+/* bt-slabs: made by scripts/themes/brutalism/arrival_css.py */
+@keyframes bt-slabs {
+  0.00% { clip-path: polygon(0 0, 0% 0.0%, 11% 0.0%, 11% 0.0%, 30% 0.0%, 30% 0.0%, 43% 0.0%, 43% 0.0%, 60% 0.0%, 60% 0.0%, 70% 0.0%, 70% 0.0%, 88% 0.0%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  4.17% { clip-path: polygon(0 0, 0% 0.0%, 11% 0.0%, 11% 0.8%, 30% 0.8%, 30% 0.0%, 43% 0.0%, 43% 0.0%, 60% 0.0%, 60% 0.0%, 70% 0.0%, 70% 0.0%, 88% 0.0%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  8.33% { clip-path: polygon(0 0, 0% 0.0%, 11% 0.0%, 11% 3.3%, 30% 3.3%, 30% 0.0%, 43% 0.0%, 43% 0.0%, 60% 0.0%, 60% 0.0%, 70% 0.0%, 70% 0.0%, 88% 0.0%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  12.50% { clip-path: polygon(0 0, 0% 0.0%, 11% 0.0%, 11% 7.8%, 30% 7.8%, 30% 0.0%, 43% 0.0%, 43% 0.0%, 60% 0.0%, 60% 0.0%, 70% 0.0%, 70% 0.0%, 88% 0.0%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  16.67% { clip-path: polygon(0 0, 0% 0.0%, 11% 0.0%, 11% 14.4%, 30% 14.4%, 30% 0.0%, 43% 0.0%, 43% 1.0%, 60% 1.0%, 60% 0.0%, 70% 0.0%, 70% 0.0%, 88% 0.0%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  20.83% { clip-path: polygon(0 0, 0% 0.0%, 11% 0.0%, 11% 22.9%, 30% 22.9%, 30% 0.0%, 43% 0.0%, 43% 3.8%, 60% 3.8%, 60% 0.0%, 70% 0.0%, 70% 0.0%, 88% 0.0%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  25.00% { clip-path: polygon(0 0, 0% 1.1%, 11% 1.1%, 11% 33.6%, 30% 33.6%, 30% 0.0%, 43% 0.0%, 43% 8.5%, 60% 8.5%, 60% 0.0%, 70% 0.0%, 70% 0.0%, 88% 0.0%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  29.17% { clip-path: polygon(0 0, 0% 4.1%, 11% 4.1%, 11% 46.5%, 30% 46.5%, 30% 0.0%, 43% 0.0%, 43% 15.3%, 60% 15.3%, 60% 0.0%, 70% 0.0%, 70% 0.0%, 88% 0.0%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  33.33% { clip-path: polygon(0 0, 0% 9.0%, 11% 9.0%, 11% 61.5%, 30% 61.5%, 30% 0.0%, 43% 0.0%, 43% 24.1%, 60% 24.1%, 60% 0.0%, 70% 0.0%, 70% 0.5%, 88% 0.5%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  37.50% { clip-path: polygon(0 0, 0% 15.9%, 11% 15.9%, 11% 78.8%, 30% 78.8%, 30% 0.0%, 43% 0.0%, 43% 35.1%, 60% 35.1%, 60% 0.0%, 70% 0.0%, 70% 2.7%, 88% 2.7%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  41.67% { clip-path: polygon(0 0, 0% 24.9%, 11% 24.9%, 11% 98.3%, 30% 98.3%, 30% 0.0%, 43% 0.0%, 43% 48.2%, 60% 48.2%, 60% 0.0%, 70% 0.0%, 70% 6.8%, 88% 6.8%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  45.83% { clip-path: polygon(0 0, 0% 36.0%, 11% 36.0%, 11% 98.4%, 30% 98.4%, 30% 0.7%, 43% 0.7%, 43% 63.5%, 60% 63.5%, 60% 0.0%, 70% 0.0%, 70% 12.9%, 88% 12.9%, 88% 0.0%, 100% 0.0%, 100% 0); }
+  50.00% { clip-path: polygon(0 0, 0% 49.3%, 11% 49.3%, 11% 100.0%, 30% 100.0%, 30% 3.1%, 43% 3.1%, 43% 81.0%, 60% 81.0%, 60% 0.0%, 70% 0.0%, 70% 21.1%, 88% 21.1%, 88% 0.2%, 100% 0.2%, 100% 0); }
+  54.17% { clip-path: polygon(0 0, 0% 64.8%, 11% 64.8%, 11% 100.0%, 30% 100.0%, 30% 7.4%, 43% 7.4%, 43% 98.4%, 60% 98.4%, 60% 0.0%, 70% 0.0%, 70% 31.3%, 88% 31.3%, 88% 1.8%, 100% 1.8%, 100% 0); }
+  58.33% { clip-path: polygon(0 0, 0% 82.5%, 11% 82.5%, 11% 100.0%, 30% 100.0%, 30% 13.8%, 43% 13.8%, 43% 98.4%, 60% 98.4%, 60% 0.5%, 70% 0.5%, 70% 43.8%, 88% 43.8%, 88% 5.3%, 100% 5.3%, 100% 0); }
+  62.50% { clip-path: polygon(0 0, 0% 98.4%, 11% 98.4%, 11% 100.0%, 30% 100.0%, 30% 22.2%, 43% 22.2%, 43% 100.0%, 60% 100.0%, 60% 2.7%, 70% 2.7%, 70% 58.4%, 88% 58.4%, 88% 10.7%, 100% 10.7%, 100% 0); }
+  66.67% { clip-path: polygon(0 0, 0% 100.0%, 11% 100.0%, 11% 100.0%, 30% 100.0%, 30% 32.7%, 43% 32.7%, 43% 100.0%, 60% 100.0%, 60% 6.8%, 70% 6.8%, 70% 75.2%, 88% 75.2%, 88% 18.2%, 100% 18.2%, 100% 0); }
+  70.83% { clip-path: polygon(0 0, 0% 100.0%, 11% 100.0%, 11% 100.0%, 30% 100.0%, 30% 45.4%, 43% 45.4%, 43% 100.0%, 60% 100.0%, 60% 12.9%, 70% 12.9%, 70% 94.3%, 88% 94.3%, 88% 27.8%, 100% 27.8%, 100% 0); }
+  75.00% { clip-path: polygon(0 0, 0% 100.0%, 11% 100.0%, 11% 100.0%, 30% 100.0%, 30% 60.3%, 43% 60.3%, 43% 100.0%, 60% 100.0%, 60% 21.1%, 70% 21.1%, 70% 98.4%, 88% 98.4%, 88% 39.5%, 100% 39.5%, 100% 0); }
+  79.17% { clip-path: polygon(0 0, 0% 100.0%, 11% 100.0%, 11% 100.0%, 30% 100.0%, 30% 77.4%, 43% 77.4%, 43% 100.0%, 60% 100.0%, 60% 31.3%, 70% 31.3%, 70% 100.0%, 88% 100.0%, 88% 53.4%, 100% 53.4%, 100% 0); }
+  83.33% { clip-path: polygon(0 0, 0% 100.0%, 11% 100.0%, 11% 100.0%, 30% 100.0%, 30% 96.7%, 43% 96.7%, 43% 100.0%, 60% 100.0%, 60% 43.8%, 70% 43.8%, 70% 100.0%, 88% 100.0%, 88% 69.6%, 100% 69.6%, 100% 0); }
+  87.50% { clip-path: polygon(0 0, 0% 100.0%, 11% 100.0%, 11% 100.0%, 30% 100.0%, 30% 98.4%, 43% 98.4%, 43% 100.0%, 60% 100.0%, 60% 58.4%, 70% 58.4%, 70% 100.0%, 88% 100.0%, 88% 87.9%, 100% 87.9%, 100% 0); }
+  91.67% { clip-path: polygon(0 0, 0% 100.0%, 11% 100.0%, 11% 100.0%, 30% 100.0%, 30% 100.0%, 43% 100.0%, 43% 100.0%, 60% 100.0%, 60% 75.2%, 70% 75.2%, 70% 100.0%, 88% 100.0%, 88% 98.4%, 100% 98.4%, 100% 0); }
+  95.83% { clip-path: polygon(0 0, 0% 100.0%, 11% 100.0%, 11% 100.0%, 30% 100.0%, 30% 100.0%, 43% 100.0%, 43% 100.0%, 60% 100.0%, 60% 94.3%, 70% 94.3%, 70% 100.0%, 88% 100.0%, 88% 100.0%, 100% 100.0%, 100% 0); }
+  100.00% { clip-path: polygon(0 0, 0% 100.0%, 11% 100.0%, 11% 100.0%, 30% 100.0%, 30% 100.0%, 43% 100.0%, 43% 100.0%, 60% 100.0%, 60% 100.0%, 70% 100.0%, 70% 100.0%, 88% 100.0%, 88% 100.0%, 100% 100.0%, 100% 0); }
+}
+/* end of bt-slabs */
+
+/* the narrowest phones: the menu button stays in the window (narrow.py) */
+@media (max-width: 379.98px) { html[data-look="brutalism"] .nav-name { font-size: 15.5px; } }
+@media (max-width: 339.98px) {
+  html[data-look="brutalism"] .nav { padding: 0 12px; }
+  html[data-look="brutalism"] .nav-name { font-size: 13.5px; }
+  html[data-look="brutalism"] .icon-btn { width: 36px; }
+}

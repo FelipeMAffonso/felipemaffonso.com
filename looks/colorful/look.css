@@ -1,0 +1,581 @@
+/* MADE by scripts/themes/build-colorful.mjs from the kit's values and looks/colorful/look.css. Change those, not this. */
+html[data-look="colorful"] {
+  --look-font: "Google Sans", Arial, sans-serif;
+  --look-coral: #FF7F63;
+  --look-coral-tint: #FFF1EC;
+  --look-coral-ground: #FFE4DB;
+  --look-blue: #5B9BFF;
+  --look-blue-tint: #EEF4FF;
+  --look-blue-ground: #DEEAFF;
+  --look-yellow: #FFC93C;
+  --look-yellow-tint: #FFF8E3;
+  --look-yellow-ground: #FFF1C9;
+  --look-green: #4CE3A0;
+  --look-green-tint: #ECFCF4;
+  --look-green-ground: #D9F9E8;
+  --look-pink: #FFB3EC;
+  --look-pink-tint: #FFF2FC;
+  --look-pink-ground: #FFE6F9;
+  --look-violet: #A996FF;
+  --look-violet-tint: #F3F0FF;
+  --look-violet-ground: #E9E4FF;
+  --look-ink: #222325;
+  --look-soft: #53545A;
+  --look-coral-words: #E0583B;
+  --look-coral-deep: #B8553A;
+  --look-coral-pale: #F7E9E4;
+  --look-rule: #E5E4E7;
+  --look-ground-beige: #F5EFE8;
+  --look-ground-white: #FFFFFF;
+  --look-ground-ink: #17181A;
+  --look-ground-coral: #FF7F63;
+  --look-type-title: clamp(52px, 8.2vw, 120px);
+  --look-type-title-line: .96;
+  --look-type-title-weight: 600;
+  --look-type-title-spacing: -.048em;
+  --look-type-title-small: clamp(34px, 4.6vw, 64px);
+  --look-type-title-small-line: 1;
+  --look-type-title-small-weight: 600;
+  --look-type-title-small-spacing: -.042em;
+  --look-type-name-large: 28px;
+  --look-type-name-large-line: 1.12;
+  --look-type-name-large-weight: 600;
+  --look-type-name-large-spacing: -.032em;
+  --look-type-name: 24px;
+  --look-type-name-line: 1.2;
+  --look-type-name-weight: 600;
+  --look-type-name-spacing: -.022em;
+  --look-type-name-open: 25px;
+  --look-type-name-open-line: 1.2;
+  --look-type-name-open-weight: 500;
+  --look-type-name-open-spacing: -.024em;
+  --look-type-name-end: 26px;
+  --look-type-name-end-line: normal;
+  --look-type-name-end-weight: 500;
+  --look-type-name-end-spacing: -.026em;
+  --look-type-lead: 24px;
+  --look-type-lead-line: 1.35;
+  --look-type-lead-weight: 400;
+  --look-type-lead-spacing: -.01em;
+  --look-type-text: 18px;
+  --look-type-text-line: 1.42;
+  --look-type-text-weight: 400;
+  --look-type-text-spacing: 0;
+  --look-type-text-row: 17px;
+  --look-type-text-row-line: 1.35;
+  --look-type-text-row-weight: 400;
+  --look-type-text-row-spacing: -.005em;
+  --look-type-button-large: 18px;
+  --look-type-button-large-line: normal;
+  --look-type-button-large-weight: 500;
+  --look-type-button-large-spacing: -.01em;
+  --look-type-button: 16px;
+  --look-type-button-line: normal;
+  --look-type-button-weight: 500;
+  --look-type-button-spacing: -.01em;
+  --look-space-part: 128px;
+  --look-space-side: 64px;
+  --look-space-under-title: 76px;
+  --look-space-under-title-cards: 68px;
+  --look-space-cards: 28px;
+  --look-space-rows: 16px;
+  --look-space-column: 1312px;
+  --look-radius-field: 11px;
+  --look-radius-option: 14px;
+  --look-radius-picture: 17px;
+  --look-radius-row: 24px;
+  --look-radius-screen: 26px;
+  --look-radius-arc: 28px;
+  --look-radius-card: 30px;
+  --look-radius-end: 34px;
+  --look-radius-panel: 40px;
+  --look-radius-stage: 44px;
+  --look-size-button: 44px;
+  --look-size-button-large: 56px;
+  --look-size-arrow: 56px;
+  --look-size-switch: 48px;
+  --look-size-field: 48px;
+  --look-size-option: 64px;
+  --look-size-icon: 68px;
+  --look-size-stage: 640px;
+  --look-size-stage-shape: 820px;
+  --look-spring-shape-stiffness: 190;
+  --look-spring-shape-damping: 17;
+  --look-spring-turn-stiffness: 60;
+  --look-spring-turn-damping: 13;
+  --look-seconds-screen: 0.72s;
+  --look-ease-screen: linear(0, .29 9%, .74 20%, .98 30%, 1.05 38%, 1.055 45%, 1.02 60%, .998 76%, 1);
+  --look-seconds-panel: 0.76s;
+  --look-ease-panel: linear(0, .29 9%, .74 20%, .98 30%, 1.05 38%, 1.055 45%, 1.02 60%, .998 76%, 1);
+  --look-seconds-arc: 0.7s;
+  --look-ease-arc: cubic-bezier(.2, 1.05, .3, 1);
+  --look-seconds-travel: 0.56s;
+  --look-ease-travel: cubic-bezier(.2, .85, .2, 1);
+  --look-seconds-count: 0.6s;
+  --look-seconds-open: 0.45s;
+  --look-ease-open: cubic-bezier(.2, .9, .2, 1);
+  --look-seconds-press: 0.3s;
+  --look-ease-press: ease;
+  --look-seconds-page: 0.45s;
+  --look-ease-page: cubic-bezier(.32, .86, .24, 1);
+  --look-seconds-pointer: 0.72s;
+  --look-ease-pointer: ease;
+  --look-shape-circle: polygon(97.0% 50.0%, 96.9% 52.5%, 96.7% 54.9%, 96.4% 57.4%, 96.0% 59.8%, 95.4% 62.2%, 94.7% 64.5%, 93.9% 66.8%, 92.9% 69.1%, 91.9% 71.3%, 90.7% 73.5%, 89.4% 75.6%, 88.0% 77.6%, 86.5% 79.6%, 84.9% 81.4%, 83.2% 83.2%, 81.4% 84.9%, 79.6% 86.5%, 77.6% 88.0%, 75.6% 89.4%, 73.5% 90.7%, 71.3% 91.9%, 69.1% 92.9%, 66.8% 93.9%, 64.5% 94.7%, 62.2% 95.4%, 59.8% 96.0%, 57.4% 96.4%, 54.9% 96.7%, 52.5% 96.9%, 50.0% 97.0%, 47.5% 96.9%, 45.1% 96.7%, 42.6% 96.4%, 40.2% 96.0%, 37.8% 95.4%, 35.5% 94.7%, 33.2% 93.9%, 30.9% 92.9%, 28.7% 91.9%, 26.5% 90.7%, 24.4% 89.4%, 22.4% 88.0%, 20.4% 86.5%, 18.6% 84.9%, 16.8% 83.2%, 15.1% 81.4%, 13.5% 79.6%, 12.0% 77.6%, 10.6% 75.6%, 9.3% 73.5%, 8.1% 71.3%, 7.1% 69.1%, 6.1% 66.8%, 5.3% 64.5%, 4.6% 62.2%, 4.0% 59.8%, 3.6% 57.4%, 3.3% 54.9%, 3.1% 52.5%, 3.0% 50.0%, 3.1% 47.5%, 3.3% 45.1%, 3.6% 42.6%, 4.0% 40.2%, 4.6% 37.8%, 5.3% 35.5%, 6.1% 33.2%, 7.1% 30.9%, 8.1% 28.7%, 9.3% 26.5%, 10.6% 24.4%, 12.0% 22.4%, 13.5% 20.4%, 15.1% 18.6%, 16.8% 16.8%, 18.6% 15.1%, 20.4% 13.5%, 22.4% 12.0%, 24.4% 10.6%, 26.5% 9.3%, 28.7% 8.1%, 30.9% 7.1%, 33.2% 6.1%, 35.5% 5.3%, 37.8% 4.6%, 40.2% 4.0%, 42.6% 3.6%, 45.1% 3.3%, 47.5% 3.1%, 50.0% 3.0%, 52.5% 3.1%, 54.9% 3.3%, 57.4% 3.6%, 59.8% 4.0%, 62.2% 4.6%, 64.5% 5.3%, 66.8% 6.1%, 69.1% 7.1%, 71.3% 8.1%, 73.5% 9.3%, 75.6% 10.6%, 77.6% 12.0%, 79.6% 13.5%, 81.4% 15.1%, 83.2% 16.8%, 84.9% 18.6%, 86.5% 20.4%, 88.0% 22.4%, 89.4% 24.4%, 90.7% 26.5%, 91.9% 28.7%, 92.9% 30.9%, 93.9% 33.2%, 94.7% 35.5%, 95.4% 37.8%, 96.0% 40.2%, 96.4% 42.6%, 96.7% 45.1%, 96.9% 47.5%);
+  --look-shape-square: polygon(92.0% 50.0%, 92.0% 52.2%, 92.0% 54.4%, 92.0% 56.7%, 92.0% 58.9%, 92.0% 61.3%, 92.0% 63.6%, 91.9% 66.1%, 91.9% 68.6%, 91.8% 71.3%, 91.6% 74.0%, 91.2% 76.8%, 90.6% 79.5%, 89.7% 82.2%, 88.5% 84.6%, 86.8% 86.8%, 84.6% 88.5%, 82.2% 89.7%, 79.5% 90.6%, 76.8% 91.2%, 74.0% 91.6%, 71.3% 91.8%, 68.6% 91.9%, 66.1% 91.9%, 63.6% 92.0%, 61.3% 92.0%, 58.9% 92.0%, 56.7% 92.0%, 54.4% 92.0%, 52.2% 92.0%, 50.0% 92.0%, 47.8% 92.0%, 45.6% 92.0%, 43.3% 92.0%, 41.1% 92.0%, 38.7% 92.0%, 36.4% 92.0%, 33.9% 91.9%, 31.4% 91.9%, 28.7% 91.8%, 26.0% 91.6%, 23.2% 91.2%, 20.5% 90.6%, 17.8% 89.7%, 15.4% 88.5%, 13.2% 86.8%, 11.5% 84.6%, 10.3% 82.2%, 9.4% 79.5%, 8.8% 76.8%, 8.4% 74.0%, 8.2% 71.3%, 8.1% 68.6%, 8.1% 66.1%, 8.0% 63.6%, 8.0% 61.3%, 8.0% 58.9%, 8.0% 56.7%, 8.0% 54.4%, 8.0% 52.2%, 8.0% 50.0%, 8.0% 47.8%, 8.0% 45.6%, 8.0% 43.3%, 8.0% 41.1%, 8.0% 38.7%, 8.0% 36.4%, 8.1% 33.9%, 8.1% 31.4%, 8.2% 28.7%, 8.4% 26.0%, 8.8% 23.2%, 9.4% 20.5%, 10.3% 17.8%, 11.5% 15.4%, 13.2% 13.2%, 15.4% 11.5%, 17.8% 10.3%, 20.5% 9.4%, 23.2% 8.8%, 26.0% 8.4%, 28.7% 8.2%, 31.4% 8.1%, 33.9% 8.1%, 36.4% 8.0%, 38.7% 8.0%, 41.1% 8.0%, 43.3% 8.0%, 45.6% 8.0%, 47.8% 8.0%, 50.0% 8.0%, 52.2% 8.0%, 54.4% 8.0%, 56.7% 8.0%, 58.9% 8.0%, 61.3% 8.0%, 63.6% 8.0%, 66.1% 8.1%, 68.6% 8.1%, 71.3% 8.2%, 74.0% 8.4%, 76.8% 8.8%, 79.5% 9.4%, 82.2% 10.3%, 84.6% 11.5%, 86.8% 13.2%, 88.5% 15.4%, 89.7% 17.8%, 90.6% 20.5%, 91.2% 23.2%, 91.6% 26.0%, 91.8% 28.7%, 91.9% 31.4%, 91.9% 33.9%, 92.0% 36.4%, 92.0% 38.7%, 92.0% 41.1%, 92.0% 43.3%, 92.0% 45.6%, 92.0% 47.8%);
+  --look-shape-clover: polygon(98.9% 50.0%, 98.8% 52.6%, 98.4% 55.1%, 97.7% 57.6%, 96.8% 59.9%, 95.6% 62.2%, 94.2% 64.4%, 92.6% 66.4%, 90.8% 68.2%, 88.8% 69.8%, 86.7% 71.2%, 84.4% 72.3%, 82.0% 73.2%, 79.5% 73.9%, 77.2% 74.5%, 75.5% 75.5%, 74.5% 77.2%, 73.9% 79.5%, 73.2% 82.0%, 72.3% 84.4%, 71.2% 86.7%, 69.8% 88.8%, 68.2% 90.8%, 66.4% 92.6%, 64.4% 94.2%, 62.2% 95.6%, 59.9% 96.8%, 57.6% 97.7%, 55.1% 98.4%, 52.6% 98.8%, 50.0% 98.9%, 47.4% 98.8%, 44.9% 98.4%, 42.4% 97.7%, 40.1% 96.8%, 37.8% 95.6%, 35.6% 94.2%, 33.6% 92.6%, 31.8% 90.8%, 30.2% 88.8%, 28.8% 86.7%, 27.7% 84.4%, 26.8% 82.0%, 26.1% 79.5%, 25.5% 77.2%, 24.5% 75.5%, 22.8% 74.5%, 20.5% 73.9%, 18.0% 73.2%, 15.6% 72.3%, 13.3% 71.2%, 11.2% 69.8%, 9.2% 68.2%, 7.4% 66.4%, 5.8% 64.4%, 4.4% 62.2%, 3.2% 59.9%, 2.3% 57.6%, 1.6% 55.1%, 1.2% 52.6%, 1.1% 50.0%, 1.2% 47.4%, 1.6% 44.9%, 2.3% 42.4%, 3.2% 40.1%, 4.4% 37.8%, 5.8% 35.6%, 7.4% 33.6%, 9.2% 31.8%, 11.2% 30.2%, 13.3% 28.8%, 15.6% 27.7%, 18.0% 26.8%, 20.5% 26.1%, 22.8% 25.5%, 24.5% 24.5%, 25.5% 22.8%, 26.1% 20.5%, 26.8% 18.0%, 27.7% 15.6%, 28.8% 13.3%, 30.2% 11.2%, 31.8% 9.2%, 33.6% 7.4%, 35.6% 5.8%, 37.8% 4.4%, 40.1% 3.2%, 42.4% 2.3%, 44.9% 1.6%, 47.4% 1.2%, 50.0% 1.1%, 52.6% 1.2%, 55.1% 1.6%, 57.6% 2.3%, 59.9% 3.2%, 62.2% 4.4%, 64.4% 5.8%, 66.4% 7.4%, 68.2% 9.2%, 69.8% 11.2%, 71.2% 13.3%, 72.3% 15.6%, 73.2% 18.0%, 73.9% 20.5%, 74.5% 22.8%, 75.5% 24.5%, 77.2% 25.5%, 79.5% 26.1%, 82.0% 26.8%, 84.4% 27.7%, 86.7% 28.8%, 88.8% 30.2%, 90.8% 31.8%, 92.6% 33.6%, 94.2% 35.6%, 95.6% 37.8%, 96.8% 40.1%, 97.7% 42.4%, 98.4% 44.9%, 98.8% 47.4%);
+  --look-shape-hexagon: polygon(96.7% 50.0%, 96.5% 52.4%, 96.0% 54.8%, 95.2% 57.2%, 94.0% 59.3%, 92.7% 61.5%, 91.6% 63.5%, 90.4% 65.5%, 89.2% 67.5%, 88.1% 69.4%, 87.0% 71.4%, 85.9% 73.3%, 84.7% 75.2%, 83.6% 77.2%, 82.5% 79.2%, 81.3% 81.3%, 80.1% 83.4%, 78.8% 85.5%, 77.2% 87.4%, 75.4% 89.1%, 73.4% 90.4%, 71.2% 91.5%, 68.8% 92.3%, 66.4% 92.7%, 63.9% 92.8%, 61.5% 92.7%, 59.1% 92.7%, 56.8% 92.7%, 54.5% 92.7%, 52.2% 92.7%, 50.0% 92.7%, 47.8% 92.7%, 45.5% 92.7%, 43.2% 92.7%, 40.9% 92.7%, 38.5% 92.7%, 36.1% 92.8%, 33.6% 92.7%, 31.2% 92.3%, 28.8% 91.5%, 26.6% 90.4%, 24.6% 89.1%, 22.8% 87.4%, 21.2% 85.5%, 19.9% 83.4%, 18.7% 81.3%, 17.5% 79.2%, 16.4% 77.2%, 15.3% 75.2%, 14.1% 73.3%, 13.0% 71.4%, 11.9% 69.4%, 10.8% 67.5%, 9.6% 65.5%, 8.4% 63.5%, 7.3% 61.5%, 6.0% 59.3%, 4.8% 57.2%, 4.0% 54.8%, 3.5% 52.4%, 3.3% 50.0%, 3.5% 47.6%, 4.0% 45.2%, 4.8% 42.8%, 6.0% 40.7%, 7.3% 38.5%, 8.4% 36.5%, 9.6% 34.5%, 10.8% 32.5%, 11.9% 30.6%, 13.0% 28.6%, 14.1% 26.7%, 15.3% 24.8%, 16.4% 22.8%, 17.5% 20.8%, 18.7% 18.7%, 19.9% 16.6%, 21.2% 14.5%, 22.8% 12.6%, 24.6% 10.9%, 26.6% 9.6%, 28.8% 8.5%, 31.2% 7.7%, 33.6% 7.3%, 36.1% 7.2%, 38.5% 7.3%, 40.9% 7.3%, 43.2% 7.3%, 45.5% 7.3%, 47.8% 7.3%, 50.0% 7.3%, 52.2% 7.3%, 54.5% 7.3%, 56.8% 7.3%, 59.1% 7.3%, 61.5% 7.3%, 63.9% 7.2%, 66.4% 7.3%, 68.8% 7.7%, 71.2% 8.5%, 73.4% 9.6%, 75.4% 10.9%, 77.2% 12.6%, 78.8% 14.5%, 80.1% 16.6%, 81.3% 18.7%, 82.5% 20.8%, 83.6% 22.8%, 84.7% 24.8%, 85.9% 26.7%, 87.0% 28.6%, 88.1% 30.6%, 89.2% 32.5%, 90.4% 34.5%, 91.6% 36.5%, 92.7% 38.5%, 94.0% 40.7%, 95.2% 42.8%, 96.0% 45.2%, 96.5% 47.6%);
+  --look-shape-flower: polygon(97.9% 50.0%, 97.6% 52.5%, 97.0% 54.9%, 95.9% 57.3%, 94.4% 59.4%, 92.5% 61.4%, 90.1% 63.0%, 88.3% 64.7%, 87.5% 66.7%, 87.5% 69.1%, 88.1% 72.0%, 88.1% 74.7%, 87.6% 77.3%, 86.7% 79.7%, 85.5% 81.9%, 83.8% 83.8%, 81.9% 85.5%, 79.7% 86.7%, 77.3% 87.6%, 74.7% 88.1%, 72.0% 88.1%, 69.1% 87.5%, 66.7% 87.5%, 64.7% 88.3%, 63.0% 90.1%, 61.4% 92.5%, 59.4% 94.4%, 57.3% 95.9%, 54.9% 97.0%, 52.5% 97.6%, 50.0% 97.9%, 47.5% 97.6%, 45.1% 97.0%, 42.7% 95.9%, 40.6% 94.4%, 38.6% 92.5%, 37.0% 90.1%, 35.3% 88.3%, 33.3% 87.5%, 30.9% 87.5%, 28.0% 88.1%, 25.3% 88.1%, 22.7% 87.6%, 20.3% 86.7%, 18.1% 85.5%, 16.2% 83.8%, 14.5% 81.9%, 13.3% 79.7%, 12.4% 77.3%, 11.9% 74.7%, 11.9% 72.0%, 12.5% 69.1%, 12.5% 66.7%, 11.7% 64.7%, 9.9% 63.0%, 7.5% 61.4%, 5.6% 59.4%, 4.1% 57.3%, 3.0% 54.9%, 2.4% 52.5%, 2.1% 50.0%, 2.4% 47.5%, 3.0% 45.1%, 4.1% 42.7%, 5.6% 40.6%, 7.5% 38.6%, 9.9% 37.0%, 11.7% 35.3%, 12.5% 33.3%, 12.5% 30.9%, 11.9% 28.0%, 11.9% 25.3%, 12.4% 22.7%, 13.3% 20.3%, 14.5% 18.1%, 16.2% 16.2%, 18.1% 14.5%, 20.3% 13.3%, 22.7% 12.4%, 25.3% 11.9%, 28.0% 11.9%, 30.9% 12.5%, 33.3% 12.5%, 35.3% 11.7%, 37.0% 9.9%, 38.6% 7.5%, 40.6% 5.6%, 42.7% 4.1%, 45.1% 3.0%, 47.5% 2.4%, 50.0% 2.1%, 52.5% 2.4%, 54.9% 3.0%, 57.3% 4.1%, 59.4% 5.6%, 61.4% 7.5%, 63.0% 9.9%, 64.7% 11.7%, 66.7% 12.5%, 69.1% 12.5%, 72.0% 11.9%, 74.7% 11.9%, 77.3% 12.4%, 79.7% 13.3%, 81.9% 14.5%, 83.8% 16.2%, 85.5% 18.1%, 86.7% 20.3%, 87.6% 22.7%, 88.1% 25.3%, 88.1% 28.0%, 87.5% 30.9%, 87.5% 33.3%, 88.3% 35.3%, 90.1% 37.0%, 92.5% 38.6%, 94.4% 40.6%, 95.9% 42.7%, 97.0% 45.1%, 97.6% 47.5%);
+  --look-shape-cookie: polygon(97.5% 50.0%, 97.1% 52.5%, 95.8% 54.8%, 94.0% 57.0%, 92.0% 58.9%, 90.1% 60.7%, 88.7% 62.6%, 87.9% 64.5%, 87.6% 66.7%, 87.8% 69.3%, 88.1% 72.0%, 88.2% 74.8%, 87.9% 77.5%, 86.9% 79.9%, 85.2% 81.7%, 82.9% 82.9%, 80.2% 83.5%, 77.3% 83.8%, 74.7% 83.9%, 72.3% 84.3%, 70.3% 85.1%, 68.6% 86.4%, 67.1% 88.3%, 65.6% 90.6%, 63.9% 92.9%, 62.0% 94.9%, 59.8% 96.3%, 57.4% 96.9%, 54.9% 96.6%, 52.4% 95.5%, 50.0% 94.0%, 47.8% 92.4%, 45.7% 90.9%, 43.7% 90.0%, 41.5% 89.8%, 39.3% 90.1%, 36.7% 90.8%, 34.0% 91.6%, 31.3% 92.1%, 28.6% 92.0%, 26.3% 91.1%, 24.3% 89.5%, 22.9% 87.3%, 22.0% 84.6%, 21.3% 81.9%, 20.6% 79.4%, 19.8% 77.2%, 18.5% 75.5%, 16.7% 74.2%, 14.4% 73.1%, 11.9% 72.0%, 9.4% 70.7%, 7.2% 69.0%, 5.7% 67.0%, 5.0% 64.6%, 5.1% 62.0%, 5.9% 59.4%, 7.1% 56.8%, 8.3% 54.4%, 9.2% 52.1%, 9.5% 50.0%, 9.2% 47.9%, 8.3% 45.6%, 7.1% 43.2%, 5.9% 40.6%, 5.1% 38.0%, 5.0% 35.4%, 5.7% 33.0%, 7.2% 31.0%, 9.4% 29.3%, 11.9% 28.0%, 14.4% 26.9%, 16.7% 25.8%, 18.5% 24.5%, 19.8% 22.8%, 20.6% 20.6%, 21.3% 18.1%, 22.0% 15.4%, 22.9% 12.7%, 24.3% 10.5%, 26.2% 8.9%, 28.6% 8.0%, 31.3% 7.9%, 34.0% 8.4%, 36.7% 9.2%, 39.3% 9.9%, 41.5% 10.2%, 43.7% 10.0%, 45.7% 9.1%, 47.8% 7.6%, 50.0% 6.0%, 52.4% 4.5%, 54.9% 3.4%, 57.4% 3.1%, 59.8% 3.7%, 62.0% 5.1%, 63.9% 7.1%, 65.6% 9.4%, 67.1% 11.7%, 68.6% 13.6%, 70.3% 14.9%, 72.3% 15.7%, 74.7% 16.1%, 77.3% 16.2%, 80.2% 16.5%, 82.9% 17.1%, 85.2% 18.3%, 86.9% 20.1%, 87.9% 22.5%, 88.2% 25.2%, 88.1% 28.0%, 87.8% 30.7%, 87.6% 33.3%, 87.9% 35.5%, 88.7% 37.4%, 90.1% 39.3%, 92.0% 41.1%, 94.0% 43.0%, 95.8% 45.2%, 97.1% 47.5%);
+  --look-shape-arch: polygon(93.0% 50.0%, 93.1% 52.3%, 93.1% 54.5%, 93.1% 56.8%, 93.1% 59.2%, 93.1% 61.5%, 93.1% 64.0%, 93.1% 66.5%, 93.1% 69.2%, 93.0% 71.9%, 92.9% 74.8%, 92.7% 77.7%, 92.3% 80.8%, 91.6% 83.7%, 90.4% 86.4%, 88.7% 88.7%, 86.4% 90.4%, 83.7% 91.6%, 80.8% 92.3%, 77.7% 92.7%, 74.8% 92.9%, 71.9% 93.0%, 69.2% 93.1%, 66.5% 93.1%, 64.0% 93.1%, 61.5% 93.1%, 59.2% 93.1%, 56.8% 93.1%, 54.5% 93.1%, 52.3% 93.1%, 50.0% 93.1%, 47.7% 93.1%, 45.5% 93.1%, 43.2% 93.1%, 40.8% 93.1%, 38.5% 93.1%, 36.0% 93.1%, 33.5% 93.1%, 30.8% 93.1%, 28.1% 93.0%, 25.2% 92.9%, 22.3% 92.7%, 19.2% 92.3%, 16.3% 91.6%, 13.6% 90.4%, 11.3% 88.7%, 9.6% 86.4%, 8.4% 83.7%, 7.7% 80.8%, 7.3% 77.7%, 7.1% 74.8%, 7.0% 71.9%, 6.9% 69.2%, 6.9% 66.5%, 6.9% 64.0%, 6.9% 61.5%, 6.9% 59.2%, 6.9% 56.8%, 6.9% 54.5%, 6.9% 52.3%, 7.0% 50.0%, 7.1% 47.7%, 7.2% 45.5%, 7.5% 43.3%, 7.9% 41.1%, 8.5% 38.9%, 9.1% 36.7%, 9.9% 34.6%, 10.7% 32.5%, 11.7% 30.5%, 12.8% 28.5%, 13.9% 26.6%, 15.2% 24.7%, 16.6% 22.9%, 18.0% 21.2%, 19.6% 19.6%, 21.2% 18.0%, 22.9% 16.6%, 24.7% 15.2%, 26.6% 13.9%, 28.5% 12.8%, 30.5% 11.7%, 32.5% 10.7%, 34.6% 9.9%, 36.7% 9.1%, 38.9% 8.5%, 41.1% 7.9%, 43.3% 7.5%, 45.5% 7.2%, 47.7% 7.1%, 50.0% 7.0%, 52.3% 7.1%, 54.5% 7.2%, 56.7% 7.5%, 58.9% 7.9%, 61.1% 8.5%, 63.3% 9.1%, 65.4% 9.9%, 67.5% 10.7%, 69.5% 11.7%, 71.5% 12.8%, 73.4% 13.9%, 75.3% 15.2%, 77.1% 16.6%, 78.8% 18.0%, 80.4% 19.6%, 82.0% 21.2%, 83.4% 22.9%, 84.8% 24.7%, 86.1% 26.6%, 87.2% 28.5%, 88.3% 30.5%, 89.3% 32.5%, 90.1% 34.6%, 90.9% 36.7%, 91.5% 38.9%, 92.1% 41.1%, 92.5% 43.3%, 92.8% 45.5%, 92.9% 47.7%);
+}
+@media (max-width: 700px) {
+  html[data-look="colorful"] {
+    --look-type-title: clamp(46px, 14.4vw, 64px);
+    --look-type-name-large: 24px;
+    --look-type-name: 17px;
+    --look-type-name-open: 21px;
+    --look-type-name-end: 21px;
+    --look-type-lead: 19px;
+    --look-type-text: 16.5px;
+    --look-space-part: 76px;
+    --look-space-side: 16px;
+    --look-space-under-title: 34px;
+    --look-space-under-title-cards: 38px;
+    --look-space-cards: 16px;
+    --look-space-rows: 10px;
+    --look-size-switch: 44px;
+    --look-size-option: 58px;
+    --look-size-icon: 40px;
+    --look-size-stage: 660px;
+    --look-size-stage-shape: 540px;
+  }
+}
+/* The Colorful look on felipemaffonso.com. Every rule begins with html[data-look="colorful"], so it does nothing in another look.
+   The values are the kit's (--look-*). */
+@font-face {
+  font-family: "Google Sans";
+  src: url("google-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+html[data-look="colorful"] {
+  --bg: var(--look-ground-beige);
+  --surface: #ffffff;
+  --surface-2: #f5efe8;
+  --text: var(--look-ink);
+  --text-secondary: #3c3d42;
+  --text-dim: var(--look-soft);
+  --coral: var(--look-coral);
+  --coral-dark: var(--look-coral-words);
+  --coral-text: #b8432a;
+  --coral-name: #c4452a;
+  --border: #e9e3dc;
+  --shadow-card: none;
+  --card: #ffffff;
+  --row-over: #faf6f1;
+  --font-geist-sans: "Google Sans", Arial, sans-serif;
+  --spring: linear(0, .29 9%, .74 20%, .98 30%, 1.05 38%, 1.055 45%, 1.02 60%, .998 76%, 1);
+  --flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='68'/%3E%3Ccircle cx='166.0' cy='100.0' r='30'/%3E%3Ccircle cx='146.7' cy='146.7' r='30'/%3E%3Ccircle cx='100.0' cy='166.0' r='30'/%3E%3Ccircle cx='53.3' cy='146.7' r='30'/%3E%3Ccircle cx='34.0' cy='100.0' r='30'/%3E%3Ccircle cx='53.3' cy='53.3' r='30'/%3E%3Ccircle cx='100.0' cy='34.0' r='30'/%3E%3Ccircle cx='146.7' cy='53.3' r='30'/%3E%3C/svg%3E");
+  /* the six: a bright form by day, a deep one by night, and what is written on it and on its pale (by night dark) ground */
+  --h-coral: var(--look-coral); --h-blue: var(--look-blue); --h-yellow: var(--look-yellow); --h-green: var(--look-green); --h-pink: var(--look-pink); --h-violet: var(--look-violet);
+  --on-hue: var(--look-ink); --on-ground: var(--look-ink); --on-ground-soft: #46474c; --on-ground-coral: #a83a22; --on-card: var(--look-ink); --on-card-soft: var(--look-soft);
+}
+html[data-look="colorful"].dark {
+  --bg: #17181a;
+  --surface: #232427;
+  --surface-2: #2d2e32;
+  --text: #f6f3ef;
+  --text-secondary: #d6d4d1;
+  --text-dim: #aeadb1;
+  --coral-text: #ff9a83;
+  --coral-name: #ff9a83;
+  --border: #35363a;
+  --card: #232427;
+  --row-over: #2b2c30;
+  --h-coral: #923228; --h-blue: #2046a4; --h-yellow: #8c5a0e; --h-green: #0e6852; --h-pink: #8c2e6e; --h-violet: #5038ae;
+  --look-coral-ground: #552019; --look-blue-ground: #1a3160; --look-yellow-ground: #4a3407; --look-green-ground: #0d4336; --look-pink-ground: #501d40; --look-violet-ground: #332566;
+  --on-hue: #ffffff; --on-ground: #fbf8f4; --on-ground-soft: #d9d3d0; --on-ground-coral: #ffb8a6; --on-card: #f6f3ef; --on-card-soft: #c3c1c4;
+}
+html[data-look="colorful"] body { font-family: "Google Sans", Arial, sans-serif; background: var(--bg); letter-spacing: -0.005em; position: relative; }
+html[data-look="colorful"] ::selection { background: var(--look-yellow); color: var(--look-ink); }
+html[data-look="colorful"] :focus-visible { outline: 3px solid var(--look-blue); outline-offset: 3px; }
+
+/* the six bright colors, on whatever takes one */
+html[data-look="colorful"] .pl-coral { --hue: var(--look-coral); --hue-ground: var(--look-coral-ground); }
+html[data-look="colorful"] .pl-blue { --hue: var(--look-blue); --hue-ground: var(--look-blue-ground); }
+html[data-look="colorful"] .pl-yellow { --hue: var(--look-yellow); --hue-ground: var(--look-yellow-ground); }
+html[data-look="colorful"] .pl-green { --hue: var(--look-green); --hue-ground: var(--look-green-ground); }
+html[data-look="colorful"] .pl-pink { --hue: var(--look-pink); --hue-ground: var(--look-pink-ground); }
+html[data-look="colorful"] .pl-violet { --hue: var(--look-violet); --hue-ground: var(--look-violet-ground); }
+
+/* ---------- the menu: ink, with the open page as a white pill ---------- */
+html[data-look="colorful"] .nav-bar,
+html[data-look="colorful"] .nav-bar.scrolled { background: var(--look-ground-ink); border-color: transparent; box-shadow: none; backdrop-filter: none; }
+html[data-look="colorful"] .nav-name { color: #fff; font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
+html[data-look="colorful"] .nav-name:hover { color: var(--look-coral); }
+html[data-look="colorful"] .nav-links { gap: 4px; }
+html[data-look="colorful"] .nav-links a {
+  height: 40px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px;
+  color: #f3f1ee; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; transition: background 0.25s, color 0.25s;
+}
+html[data-look="colorful"] .nav-links a::after { display: none; }
+html[data-look="colorful"] .nav-links a:hover { background: #303135; color: #fff; }
+html[data-look="colorful"] .nav-links a.active { background: #fff; color: var(--look-ink); font-weight: 500; }
+html[data-look="colorful"] .nav-links a.active .nav-glyph { color: var(--look-coral-words); }
+html[data-look="colorful"] .icon-btn {
+  width: 40px; height: 40px; border: 0; border-radius: 50%; background: #303135; color: #fff; box-shadow: none;
+  transition: background 0.25s, transform 0.5s var(--spring);
+}
+html[data-look="colorful"] .icon-btn:hover { background: var(--look-coral); color: var(--look-ink); transform: rotate(-8deg) scale(1.06); }
+html[data-look="colorful"] .icon-btn .theme-icon-face,
+html[data-look="colorful"] .theme-toggle:hover .theme-icon-face { color: inherit; }
+html[data-look="colorful"] .nav-hamburger span { background: #fff; }
+
+/* ---------- Home ---------- */
+html[data-look="colorful"] .hero-full { min-height: 0; padding: 0; display: block; overflow: visible; overflow-x: clip; }
+html[data-look="colorful"] .hero-inner {
+  max-width: max(1376px, 80vw); width: auto; min-height: 100svh; margin: 0 auto; padding: calc(64px + 36px) 32px 28px; display: grid; align-content: center;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, min(44vw, 68svh)); column-gap: 64px; align-items: start; text-align: left;
+}
+html[data-look="colorful"] .hero-header { grid-column: 1; margin: 0; text-align: left; }
+html[data-look="colorful"] .hero-name { font-size: clamp(58px, 9.4vw, max(142px, 7.3vw)); line-height: 0.96; font-weight: 600; letter-spacing: -0.048em; color: var(--coral-name); margin: 0; max-width: 5em; }
+/* the name breaks before the last word, and the first line is ink, so the last name is the word in coral; the page's own markup stays whole */
+html[data-look="colorful"] .hero-name::first-line { color: var(--text); }
+html[data-look="colorful"] .hero-title { margin: 26px 0 0; font-size: clamp(24px, 1.35vw, 36px); line-height: 1.35; font-weight: 400; letter-spacing: -0.01em; color: var(--text); }
+html[data-look="colorful"] .hero-grid { display: contents; }
+html[data-look="colorful"] .hero-bio { grid-column: 1; margin-top: 34px; }
+html[data-look="colorful"] .hero-bio p { font-size: clamp(19px, 1.02vw, 27px); line-height: 1.5; color: var(--text); text-align: left; max-width: 40em; }
+html[data-look="colorful"] .hero-bio em { font-style: normal; font-weight: 600; color: var(--text); }
+/* the photo is cut to the edge of the shape that travels (engine.ts writes the clip-path) */
+html[data-look="colorful"] .pl-face { grid-column: 2; grid-row: 1 / span 2; justify-self: center; position: relative; width: 100%; aspect-ratio: 1; margin: 0 -12px 0; align-self: center; }
+html[data-look="colorful"] .pl-face-cut { position: absolute; inset: 0; clip-path: circle(0); }
+html[data-look="colorful"] .hero-photo { position: absolute; inset: -2.7% auto auto 6%; width: 88%; max-width: none; height: 115%; aspect-ratio: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible; }
+html[data-look="colorful"] .pl-face:has(.hero-photo:focus-visible) { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 48px; } /* the shape cuts the photo, and with it a ring on the photo */
+html[data-look="colorful"] .hero-photo:focus-visible { outline: 0; }
+html[data-look="colorful"] .pixel-portrait-inner { height: 100%; }
+html[data-look="colorful"] .pixel-portrait-face { border: 0; border-radius: 0; box-shadow: none; }
+html[data-look="colorful"] .pixel-portrait-front img { border-radius: 0; object-position: 50% 50%; }
+
+
+/* ---------- where the page and its stage stand ----------
+   A wide window: the page is a column at the left, and the stage stands still in the whole of the rest. A narrow one: the stage is the picture
+   under the title of Teaching, CV and Contact; on Publications each paper has its own in its card. */
+html[data-look="colorful"] .page-strip, html[data-look="colorful"] .footer-led, html[data-look="colorful"] .dither-card { display: none; }
+html[data-look="colorful"] .page-banner { position: relative; z-index: 1; height: auto; background: none; border: 0; display: flex; align-items: flex-start; justify-content: flex-start; gap: 0.22em; font-size: var(--title); line-height: 0.96; }
+html[data-look="colorful"] .page-banner-title { position: relative; flex: none; max-width: none; margin: 0; padding: 0; width: auto; }
+html[data-look="colorful"] .page-banner-title h1 { font-size: var(--title); line-height: 0.96; font-weight: 600; letter-spacing: -0.048em; color: var(--text); white-space: nowrap; }
+html[data-look="colorful"] main.page { position: relative; z-index: 1; }
+html[data-look="colorful"] .footer-line { border: 0; }
+/* on Home the ground itself is the end of the page. An attribute and no body:has(): that one would style the whole page anew for each word of the CV */
+html[data-look="colorful"][data-at="home"] .footer-line { display: none; }
+
+html[data-look="colorful"] .pl-theater { z-index: 0; pointer-events: none; }
+html[data-look="colorful"] .pl-theater-box { position: relative; aspect-ratio: 1; pointer-events: auto; cursor: pointer; }
+html[data-look="colorful"].pl-home .pl-theater-box { transform: translateY(12%) scale(0.5); opacity: 0; transition: transform 0.2s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.2s; }
+
+/* how many papers the list shows: the number rolls */
+html[data-look="colorful"] .pl-count { position: relative; flex: none; color: var(--coral-name); letter-spacing: -0.048em; animation: pl-rise 0.42s var(--spring) both; }
+html[data-look="colorful"] .pl-roll { display: inline-flex; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+html[data-look="colorful"] .pl-digit { display: block; height: 1em; overflow: hidden; }
+html[data-look="colorful"] .pl-digit i { display: block; font-style: normal; transition: transform 0.7s cubic-bezier(0.2, 1.15, 0.35, 1); }
+html[data-look="colorful"] .pl-digit b { display: block; height: 1em; font-weight: inherit; }
+html[data-look="colorful"] .pl-digit-out { opacity: 0; transition: opacity 0.3s; }
+
+@media (min-width: 1000px) {
+  html[data-look="colorful"] { --m: clamp(32px, 3.4vw, 110px); --col: min(54vw, 1260px); --title: clamp(58px, 6.6vw, 138px); --pad: clamp(24px, 2.6vw, 52px); }
+  html[data-look="colorful"][data-at="cv"] { --col: min(54vw, 880px); } /* the sheets of the CV are no wider */
+  html[data-look="colorful"] :is(.page-banner, main.page, .footer-line) { width: var(--col); max-width: none; margin: 0 0 0 var(--m); }
+  html[data-look="colorful"] .page-banner { padding: calc(64px + clamp(28px, 4.4vh, 64px)) 0 0; }
+  html[data-look="colorful"] main.page { padding: clamp(20px, 3vh, 40px) 0 72px; }
+  html[data-look="colorful"] .footer-line { padding: 0 0 48px; }
+  html[data-look="colorful"] .pl-theater { position: fixed; top: 64px; bottom: 0; left: calc(var(--m) + var(--col) + 2vw); right: calc(var(--m) * 0.6); display: grid; place-items: center; container-type: size; }
+  html[data-look="colorful"] .pl-theater-box { width: min(100cqw, 100cqh - 72px); }
+  html[data-look="colorful"].pl-fixed .pl-way { position: fixed; }
+}
+@media (max-width: 999.98px) {
+  html[data-look="colorful"] { --m: 24px; --pad: 32px; --title: clamp(38px, 10.6vw, 88px); --box: min(100vw - 24px, 560px); }
+  html[data-look="colorful"] .page-banner { max-width: none; margin: 0; padding: calc(64px + 24px) var(--m) calc(var(--box) + 22px); }
+  html[data-look="colorful"] main.page { max-width: 860px; margin: 0 auto; padding: 0 var(--m) 56px; }
+  html[data-look="colorful"] .footer-line { padding: 16px 16px 40px; }
+  html[data-look="colorful"] .pl-theater { position: absolute; top: calc(64px + 24px + var(--title) + 6px); left: 0; right: 0; display: grid; justify-items: center; }
+  html[data-look="colorful"] .pl-theater-box { width: var(--box); }
+  /* Publications: the shape is the whole head, and the number stands in it */
+  html[data-look="colorful"] .pl-theater[data-page="publications"] { display: none; }
+  html[data-look="colorful"] .page-banner:has(.pl-count) { min-height: 226px; padding: calc(64px + 26px) var(--m) 0; margin-bottom: 40px; justify-content: space-between; }
+  html[data-look="colorful"] .page-banner .pl-count { position: absolute; right: var(--m); bottom: 8px; font-size: min(calc(var(--title) * 2.3), 150px); color: var(--look-ink); }
+  html[data-look="colorful"] .page-banner:has(.pl-count) h1 { color: var(--look-ink); }
+  html[data-look="colorful"].dark .page-banner:has(.pl-count) :is(h1, .pl-count) { color: #fff; }
+}
+
+/* ---------- a page and its parts ---------- */
+html[data-look="colorful"] .section { margin: 0 0 clamp(36px, 4vw, 72px); padding: var(--pad) var(--pad) calc(var(--pad) * 0.9); background: var(--card); border: 0; border-radius: 40px; }
+html[data-look="colorful"] .section-title { margin: 0 0 18px; padding: 0; border: 0; font-size: clamp(28px, 2.6vw, 50px); line-height: 1.04; font-weight: 600; letter-spacing: -0.04em; text-transform: none; color: var(--text); }
+
+/* the row of filters: pills on the ground of the page */
+html[data-look="colorful"] .pub-filter { margin: 0 -20px 14px; padding: 12px 20px 14px; background: transparent; border: 0; box-shadow: none; border-radius: 0 0 34px 34px; transition: background 0.2s; }
+/* the Journal and Year buttons each stand in a box of the same class: only the row itself has the wide padding and the ground */
+html[data-look="colorful"] .pub-filter-static { margin: 0; padding: 0; background: none; }
+html[data-look="colorful"] .pub-entry { scroll-margin-top: 154px; }
+/* under the menu the row becomes a part of it, so that no citation shows between the pills */
+html[data-look="colorful"] .pub-filter.stuck { background: var(--look-ground-ink); }
+html[data-look="colorful"] .pub-filter-seg { padding: 4px; border: 0; border-radius: 999px; background: var(--card); box-shadow: none; }
+html[data-look="colorful"] .pub-filter-seg .pub-filter-btn { height: 40px; background: none; }
+html[data-look="colorful"] .pub-filter-seg [role="tab"], html[data-look="colorful"] .pub-filter-seg [data-slot="tabs-item"] { border-radius: 999px; }
+/* the tools of the comments stand on a white card, so theirs are a step darker, and one row, not a box in a box */
+html[data-look="colorful"] .student-feedback .pub-filter-seg { background: var(--row-over); }
+html[data-look="colorful"] .student-feedback .pub-filter-static { background: none; padding: 0; margin: 0; }
+html[data-look="colorful"] .pub-filter-btn { height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--card); color: var(--text); font-size: 16px; font-weight: 500; box-shadow: none; }
+html[data-look="colorful"] .pub-filter-btn:hover { background: var(--look-coral-ground); color: var(--on-ground); }
+html[data-look="colorful"] .pub-filter-btn[aria-pressed="true"],
+html[data-look="colorful"] .pub-filter-btn[aria-expanded="true"] { background: var(--look-ink); color: #fff; }
+html[data-look="colorful"].dark .pub-filter-btn[aria-pressed="true"],
+html[data-look="colorful"].dark .pub-filter-btn[aria-expanded="true"] { background: #fff; color: var(--look-ink); }
+html[data-look="colorful"] .pub-filter-btn[aria-expanded="true"] .fo-chev { color: inherit; opacity: 1; }
+html[data-look="colorful"] .pub-filter-btn:is([aria-pressed="true"], [aria-expanded="true"]) .pub-filter-n { color: inherit; }
+/* the choices of an opened Filter take several rows, so no pill lies under them */
+html[data-look="colorful"] .fb-filters .pub-filter-seg.pub-filter-wrap { padding: 0; border-radius: 0; background: none; }
+html[data-look="colorful"] .fb-filters .pub-filter-thumb { display: none; }
+/* a long name of a course takes two lines on a phone, and its button grows with it */
+html[data-look="colorful"] .fb-filters .pub-filter-btn { height: auto; min-height: 40px; padding-block: 8px; line-height: 1.3; border-radius: 24px; }
+/* the line of the keyboard goes around the whole field, not through its magnifying glass */
+html[data-look="colorful"] .pub-filter-input:focus-visible { outline: 0; }
+html[data-look="colorful"] .pub-filter-search:has(.pub-filter-input:focus-visible) { outline: 3px solid var(--look-blue); outline-offset: 3px; }
+
+/* ---------- Publications ---------- */
+html[data-look="colorful"] .pub-list { margin: 0 calc(var(--pad) * -0.55); padding: 0; gap: 2px; }
+html[data-look="colorful"] .pub-entry { --hue: var(--h-coral); --hue-ground: var(--look-coral-ground); --form: var(--look-shape-circle); --form-open: var(--look-shape-flower); position: relative; border: 0; border-radius: 40px; transition: background 0.25s; }
+/* the awards on Teaching are rows of the same kind; they have the six colors in turn */
+html[data-look="colorful"] .pub-entry:nth-child(6n + 2) { --hue: var(--h-blue); --hue-ground: var(--look-blue-ground); --form: var(--look-shape-clover); --form-open: var(--look-shape-circle); }
+html[data-look="colorful"] .pub-entry:nth-child(6n + 3) { --hue: var(--h-yellow); --hue-ground: var(--look-yellow-ground); --form: var(--look-shape-hexagon); --form-open: var(--look-shape-clover); }
+html[data-look="colorful"] .pub-entry:nth-child(6n + 4) { --hue: var(--h-green); --hue-ground: var(--look-green-ground); --form: var(--look-shape-flower); --form-open: var(--look-shape-square); }
+html[data-look="colorful"] .pub-entry:nth-child(6n + 5) { --hue: var(--h-pink); --hue-ground: var(--look-pink-ground); --form: var(--look-shape-square); --form-open: var(--look-shape-cookie); }
+html[data-look="colorful"] .pub-entry:nth-child(6n) { --hue: var(--h-violet); --hue-ground: var(--look-violet-ground); --form: var(--look-shape-cookie); --form-open: var(--look-shape-hexagon); }
+/* a paper wears the color and the form of its stage (things/index.ts) */
+html[data-look="colorful"] .pub-entry[data-hue="coral"] { --hue: var(--h-coral); --hue-ground: var(--look-coral-ground); }
+html[data-look="colorful"] .pub-entry[data-hue="blue"] { --hue: var(--h-blue); --hue-ground: var(--look-blue-ground); }
+html[data-look="colorful"] .pub-entry[data-hue="yellow"] { --hue: var(--h-yellow); --hue-ground: var(--look-yellow-ground); }
+html[data-look="colorful"] .pub-entry[data-hue="green"] { --hue: var(--h-green); --hue-ground: var(--look-green-ground); }
+html[data-look="colorful"] .pub-entry[data-hue="pink"] { --hue: var(--h-pink); --hue-ground: var(--look-pink-ground); }
+html[data-look="colorful"] .pub-entry[data-hue="violet"] { --hue: var(--h-violet); --hue-ground: var(--look-violet-ground); }
+html[data-look="colorful"] .pub-entry[data-shape="circle"] { --form: var(--look-shape-circle); --form-open: var(--look-shape-flower); }
+html[data-look="colorful"] .pub-entry[data-shape="square"] { --form: var(--look-shape-square); --form-open: var(--look-shape-cookie); }
+html[data-look="colorful"] .pub-entry[data-shape="clover"] { --form: var(--look-shape-clover); --form-open: var(--look-shape-circle); }
+html[data-look="colorful"] .pub-entry[data-shape="hexagon"] { --form: var(--look-shape-hexagon); --form-open: var(--look-shape-clover); }
+html[data-look="colorful"] .pub-entry[data-shape="flower"] { --form: var(--look-shape-flower); --form-open: var(--look-shape-circle); }
+html[data-look="colorful"] .pub-entry[data-shape="cookie"] { --form: var(--look-shape-cookie); --form-open: var(--look-shape-hexagon); }
+html[data-look="colorful"] .pub-entry:not(.open):hover { background: var(--row-over); }
+html[data-look="colorful"] .pub-entry.open { margin-top: 10px; margin-bottom: 16px; background: var(--hue-ground); color: var(--on-ground); --text: var(--on-ground); --text-secondary: var(--on-ground); --text-dim: var(--on-ground-soft); --coral-text: var(--on-ground-coral); }
+html[data-look="colorful"] .pub-citation { min-height: 84px; margin: 0; padding: 14px 60px 14px 148px; position: relative; display: flex; align-items: center; font-size: 18px; line-height: 1.42; color: var(--text-secondary); background: none; border: 0; border-radius: 40px; }
+html[data-look="colorful"] .pub-text { max-width: 46em; }
+html[data-look="colorful"] .pub-citation:hover { background: none; }
+html[data-look="colorful"] .pub-citation::before { content: counter(pub); position: absolute; left: 14px; top: 31px; width: 34px; margin: 0; text-align: right; font-size: 16px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+html[data-look="colorful"] .pub-entry:not(:has(.pl-paper)) .pub-citation { min-height: 64px; padding-left: 78px; }
+html[data-look="colorful"] .pub-entry:not(:has(.pl-paper)) .pub-citation::before { left: 22px; top: 50%; width: 40px; height: 40px; margin-top: -20px; line-height: 40px; text-align: center; background: var(--hue); color: var(--on-hue); clip-path: var(--form); transition: clip-path 0.6s var(--spring), transform 0.6s var(--spring); }
+html[data-look="colorful"] .pub-entry:not(:has(.pl-paper)) .pub-citation:hover::before { clip-path: var(--form-open); transform: scale(1.14); }
+html[data-look="colorful"] .pub-entry:not(:has(.pl-paper)) .pub-chevron, html[data-look="colorful"] .pub-entry:not(:has(.pl-paper)) .pub-citation:hover .pub-chevron { top: 50%; margin-top: -11px; }
+html[data-look="colorful"] .pub-entry:not(:has(.pl-paper)) .pub-detail-pad { min-height: 0; padding: 10px 44px 30px 78px; }
+html[data-look="colorful"] .pub-entry.open .pub-citation { font-size: 21px; line-height: 1.34; letter-spacing: -0.012em; padding-top: 24px; padding-bottom: 12px; }
+html[data-look="colorful"] .pub-citation strong, html[data-look="colorful"] .pub-citation b { color: var(--text); font-weight: 600; }
+html[data-look="colorful"] .pub-citation em { font-style: normal; font-weight: 600; color: var(--coral-text); }
+html[data-look="colorful"] .pub-chevron,
+html[data-look="colorful"] .pub-citation:hover .pub-chevron { right: 24px; top: 31px; width: 22px; height: 22px; stroke: var(--text); opacity: 1; transition: transform 0.4s var(--spring); }
+html[data-look="colorful"] .pub-citation:hover .pub-chevron { transform: translateX(4px); }
+html[data-look="colorful"] .pub-entry.open .pub-chevron { transform: rotate(90deg); }
+
+/* the picture of a paper in its row: x and y have their own timing, so it goes in an arc when it leaves */
+html[data-look="colorful"] .pl-paper { --big: 240px; --small: 0.267; --y: 10px; position: absolute; z-index: 2; inset: 0 0 auto 0; height: 0; overflow-x: clip; overflow-y: visible; pointer-events: none; }
+html[data-look="colorful"] .pl-paper-x { position: absolute; left: 0; top: 0; width: 100%; transform: translateX(62px); transition: transform 0.5s cubic-bezier(0.35, 0, 0.15, 1); }
+html[data-look="colorful"] .pl-paper-y { display: block; transform: translateY(var(--y)); transition: transform 0.5s cubic-bezier(0.3, -0.75, 0.35, 1.12); }
+html[data-look="colorful"] .pl-paper-s { display: grid; place-items: center; width: var(--big); height: var(--big); transform-origin: 0 0; transform: scale(var(--small)); transition: transform 0.5s var(--spring); }
+html[data-look="colorful"] .pl-paper-s > * { grid-area: 1 / 1; }
+html[data-look="colorful"] .pl-paper-s i { width: 100%; height: 100%; background: var(--hue); clip-path: var(--form); transition: clip-path 0.6s var(--spring), scale 0.5s var(--spring), width 0.5s var(--spring), height 0.5s var(--spring); animation: pl-turn 34s linear infinite; }
+html[data-look="colorful"] .pub-entry:nth-child(even) .pl-paper-s i { animation-duration: 42s; animation-direction: reverse; }
+html[data-look="colorful"] .pl-paper-s img { position: relative; width: 100%; height: auto; transition: transform 0.5s var(--spring); }
+html[data-look="colorful"] .pub-entry:not(.open):hover .pl-paper-s i { clip-path: var(--form-open); scale: 1.14; }
+html[data-look="colorful"] .pub-entry:not(.open):hover .pl-paper-s :is(img, .pl-stage) { transform: scale(1.14) rotate(-7deg); }
+html[data-look="colorful"] .pl-stage { position: relative; display: block; width: 100%; height: 100%; transition: transform 0.5s var(--spring); }
+html[data-look="colorful"] .pl-far .pl-paper-s i { animation-play-state: paused; }
+/* where it came from its shape stays, small and full of color, with the paper's number in it (an empty ring looked like a picture that never came) */
+html[data-look="colorful"] .pl-paper-hole { position: absolute; left: 62px; top: 24px; width: 64px; height: 64px; display: grid; place-items: center; background: var(--hue); clip-path: var(--form); opacity: 0; transform: scale(0.4) rotate(-40deg); transition: opacity 0.2s, transform 0.4s var(--spring); }
+html[data-look="colorful"] .pl-paper-hole::before { content: counter(pub); font-size: 19px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--on-hue); }
+
+html[data-look="colorful"] .pub-detail { transition: grid-template-rows 0.34s cubic-bezier(0.25, 1, 0.3, 1); }
+html[data-look="colorful"] .pub-detail-pad { min-height: 0; margin: 0; padding: 14px 44px 36px 62px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+html[data-look="colorful"] .pub-entry.open .pub-detail-pad > * { animation: pl-rise 0.4s var(--spring) both !important; }
+html[data-look="colorful"] .pub-entry.open .pub-detail-pad > *:nth-child(2) { animation-delay: 0.05s !important; }
+html[data-look="colorful"] .pub-links { gap: 10px; margin-bottom: 20px; }
+/* four buttons stand two by two, never three and one */
+@media (min-width: 600px) { html[data-look="colorful"] .pub-links:has(.pub-link:nth-child(4)) { display: grid; grid-template-columns: repeat(2, max-content); } }
+html[data-look="colorful"] .pub-link {
+  min-height: 60px; padding: 10px 18px 10px 14px; border: 0; border-radius: 22px; background: var(--card); box-shadow: none; color: var(--on-card);
+  transition: background 0.2s, color 0.2s, transform 0.4s var(--spring), border-radius 0.4s var(--spring);
+}
+html[data-look="colorful"] .pub-link:hover { background: var(--look-ink); transform: translateY(-3px); border-radius: 30px; }
+html[data-look="colorful"] .pub-link .pub-link-label { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: inherit; }
+html[data-look="colorful"] .pub-link .pub-link-desc { font-size: 14px; color: var(--on-card-soft); }
+html[data-look="colorful"] .pub-link:hover .pub-link-label { color: #fff; }
+html[data-look="colorful"] .pub-link:hover .pub-link-desc { color: #d0cfd3; }
+html[data-look="colorful"] .pub-abstract p { font-size: 17px; line-height: 1.52; max-width: 42em; color: var(--on-ground); }
+
+@media (min-width: 1000px) {
+  html[data-look="colorful"] .pub-citation { font-size: clamp(16.5px, 0.55vw + 9.4px, 23px); }
+  html[data-look="colorful"] .pub-entry:has(.pl-paper).open .pub-citation { font-size: clamp(18px, 0.62vw + 11.6px, 27px); padding-left: 62px; }
+  html[data-look="colorful"] .pub-abstract p { font-size: clamp(16px, 0.5vw + 8.8px, 21.5px); }
+  /* the open paper reaches out of the list to the stage, and its small picture goes over there */
+  html[data-look="colorful"] .pub-entry:has(.pl-paper).open { margin-right: calc(var(--pad) * -0.45 - 2vw); border-radius: 40px; }
+  html[data-look="colorful"] .pub-entry.open .pl-paper-x { transform: translateX(calc(100% - 30px)); }
+  html[data-look="colorful"] .pub-entry.open .pl-paper-s { transform: scale(0); }
+  /* back in the list it grows in its own place, so that it never flies over the words */
+  html[data-look="colorful"] .pub-entry:not(.open) :is(.pl-paper-x, .pl-paper-y) { transition: none; }
+}
+@media (min-width: 1000px) and (max-width: 1320px) {
+  html[data-look="colorful"] .pub-entry:has(.pl-paper).open { margin-right: calc(var(--pad) * -0.2); }
+  html[data-look="colorful"] .fb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 999.98px) {
+  /* the same picture gets large between the buttons and the abstract, and a press on it plays the story again */
+  html[data-look="colorful"] .pl-paper { --big: min(100vw - 48px, 560px); --small: calc(56 / 342); }
+  html[data-look="colorful"] .pub-entry.open .pl-paper-hole { opacity: 1; transform: none; transition-delay: 0.1s; }
+  html[data-look="colorful"] .pub-entry.open:has(.pl-paper) .pub-citation::before { visibility: hidden; } /* it stands in the small shape now */
+  html[data-look="colorful"] .pub-entry.open .pl-paper-x { transform: translateX(calc(50% - var(--big) / 2)); }
+  html[data-look="colorful"] .pub-entry.open .pl-paper-y { transform: translateY(calc(var(--cite, 90px) + 12px + var(--links, 196px) + 4px)); }
+  html[data-look="colorful"] .pub-entry.open .pl-paper-s { transform: none; }
+  html[data-look="colorful"] .pub-entry.open .pl-paper-s i { width: 86%; height: 86%; clip-path: var(--form); pointer-events: auto; cursor: pointer; }
+  html[data-look="colorful"] .pub-entry.open:has(.pl-paper) .pub-links { margin-bottom: calc(min(100vw - 48px, 560px) + 22px); }
+  /* a paper without buttons keeps the same place for its picture */
+  html[data-look="colorful"] .pub-entry.open:has(.pl-paper) .pub-detail-pad:not(:has(.pub-links)) .pub-abstract { margin-top: calc(min(100vw - 48px, 560px) + 22px); }
+}
+/* the small picture stays 56 to 64 px wide, however large its big form is */
+@media (min-width: 440px) and (max-width: 607.98px) { html[data-look="colorful"] .pl-paper { --small: 0.115; } }
+@media (min-width: 608px) and (max-width: 760px) { html[data-look="colorful"] .pl-paper { --small: 0.1; } }
+@media (min-width: 760.02px) and (max-width: 999.98px) { html[data-look="colorful"] .pl-paper { --small: 0.1143; } }
+
+/* ---------- Teaching ---------- */
+html[data-look="colorful"] .subsection-title { margin: 30px 0 4px; font-size: clamp(24px, 1.7vw, 34px); font-weight: 600; letter-spacing: -0.032em; color: var(--text); }
+html[data-look="colorful"] .institution-name { margin: 18px 0 8px; font-size: clamp(18px, 1.15vw, 23px); font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+html[data-look="colorful"] .course-list { display: grid; gap: 8px; margin: 0 -4px; }
+html[data-look="colorful"] .course-list li { padding: 12px 18px 12px 48px; border-radius: 18px; background: var(--row-over); font-size: clamp(16.5px, 1.05vw, 21px); line-height: 1.4; color: var(--text-secondary); position: relative; }
+html[data-look="colorful"] .course-list li::before { content: ""; position: absolute; left: 18px; top: calc(12px + 0.7em - 8.5px); width: 17px; height: 17px; background: var(--look-blue); clip-path: var(--look-shape-square); transition: clip-path 0.6s var(--spring), transform 0.6s var(--spring); }
+html[data-look="colorful"] .course-list li:hover::before { clip-path: var(--look-shape-flower); transform: scale(1.5) rotate(40deg); }
+html[data-look="colorful"] .course-list li:nth-child(3n + 2)::before { background: var(--look-coral); }
+html[data-look="colorful"] .course-list li:nth-child(3n)::before { background: var(--look-green); }
+html[data-look="colorful"] .fb-grid { gap: 16px; }
+html[data-look="colorful"] .fb-grid > * { border: 0; border-radius: 30px; background: var(--fb, var(--look-coral-ground)); box-shadow: none; color: var(--on-ground); --text: var(--on-ground); --text-secondary: var(--on-ground); --text-dim: var(--on-ground-soft); --border: transparent; }
+html[data-look="colorful"] .fb-grid > .fb-open.fb-click:hover { background: var(--fb, var(--look-coral-ground)); }
+html[data-look="colorful"] .fb-grid > *:nth-child(6n + 2) { --fb: var(--look-blue-ground); --mark: var(--look-blue); }
+html[data-look="colorful"] .fb-grid > *:nth-child(6n + 3) { --fb: var(--look-yellow-ground); --mark: var(--look-yellow); }
+html[data-look="colorful"] .fb-grid > *:nth-child(6n + 4) { --fb: var(--look-green-ground); --mark: var(--look-green); }
+html[data-look="colorful"] .fb-grid > *:nth-child(6n + 5) { --fb: var(--look-pink-ground); --mark: var(--look-pink); }
+html[data-look="colorful"] .fb-grid > *:nth-child(6n) { --fb: var(--look-violet-ground); --mark: var(--look-violet); }
+html[data-look="colorful"] .fb-mark { color: var(--mark, var(--look-coral)); font-family: "Google Sans", Arial, sans-serif; font-weight: 700; }
+html[data-look="colorful"] .fb-quote { font-size: clamp(16.5px, 1.02vw, 20px); line-height: 1.45; color: var(--on-ground); }
+html[data-look="colorful"] .fb-by-who { font-weight: 600; color: var(--on-ground); }
+
+/* ---------- CV ---------- */
+html[data-look="colorful"] .cv-intro { font-size: clamp(19px, 1.5vw, 28px); letter-spacing: -0.01em; color: var(--text); text-align: left; margin: 0 0 18px; }
+html[data-look="colorful"] .cv-download-link { text-align: left; margin-bottom: 32px; }
+html[data-look="colorful"] .cv-download { height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--look-ink); color: #fff; font-size: 18px; font-weight: 500; box-shadow: none; display: inline-flex; align-items: center; gap: 10px; transition: background 0.2s, color 0.2s, transform 0.4s var(--spring); }
+html[data-look="colorful"] .cv-download svg, html[data-look="colorful"] .cv-download:hover svg { color: inherit; stroke: currentColor; }
+html[data-look="colorful"] .cv-download:hover { background: var(--look-coral); color: var(--look-ink); transform: scale(1.04); }
+html[data-look="colorful"].dark .cv-download { background: #fff; color: var(--look-ink); }
+html[data-look="colorful"].dark .cv-download:hover { background: var(--look-coral); }
+html[data-look="colorful"] .cv-pages { max-width: 940px; }
+
+/* ---------- Contact ---------- */
+html[data-look="colorful"] .contact-grid { gap: clamp(14px, 1.4vw, 28px); }
+html[data-look="colorful"] .contact-block { padding: calc(var(--pad) * 0.86) var(--pad); border-radius: 40px; background: var(--card); }
+html[data-look="colorful"] .contact-block:nth-child(1) { background: var(--h-green); --text: var(--on-hue); --text-secondary: var(--on-hue); --coral-text: var(--on-hue); }
+html[data-look="colorful"] .contact-block h3 { margin: 0 0 16px; padding: 0; border: 0; font-size: clamp(25px, 1.9vw, 38px); line-height: 1.12; font-weight: 600; letter-spacing: -0.032em; text-transform: none; color: var(--text); }
+html[data-look="colorful"] .contact-block p { font-size: clamp(16.5px, 1.1vw, 22px); line-height: 1.5; color: var(--text-secondary); }
+html[data-look="colorful"] .contact-block a { font-weight: 600; }
+html[data-look="colorful"] .social-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin: 0 -8px; }
+html[data-look="colorful"] .social-links a { width: 100%; min-height: 50px; padding: 0 12px; border-radius: 18px; background: var(--row-over); color: var(--text); font-size: 16px; font-weight: 500; transition: background 0.2s, color 0.2s, transform 0.4s var(--spring); }
+html[data-look="colorful"] .social-links a:hover { background: var(--look-ink); color: #fff; transform: translateY(-2px); }
+html[data-look="colorful"] .social-links a:hover .social-icon { color: #fff; }
+
+/* ---------- the foot: six shapes that turn into one another, one after the other ---------- */
+html[data-look="colorful"] .pl-foot { content-visibility: auto; contain-intrinsic-height: 64px; display: flex; justify-content: center; gap: clamp(8px, 1.6vw, 20px); }
+html[data-look="colorful"] .pl-morph { width: clamp(36px, 4vw, 64px); aspect-ratio: 1; background: var(--hue); clip-path: var(--look-shape-circle); animation: pl-shapes 12s var(--spring) infinite; animation-delay: calc(var(--i) * -2s); }
+@keyframes pl-shapes {
+  0%, 14% { clip-path: var(--look-shape-circle); rotate: 0deg; }
+  20%, 34% { clip-path: var(--look-shape-clover); rotate: 45deg; }
+  40%, 54% { clip-path: var(--look-shape-flower); rotate: 90deg; }
+  60%, 74% { clip-path: var(--look-shape-hexagon); rotate: 180deg; }
+  80%, 94% { clip-path: var(--look-shape-square); rotate: 270deg; }
+  100% { clip-path: var(--look-shape-circle); rotate: 360deg; }
+}
+
+/* ---------- what lives behind the page (engine.ts) ---------- */
+html[data-look="colorful"] .pl-ground { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* as tall as the page, so that the shape scrolls with the words that stand on it; beside a page it stands still */
+html[data-look="colorful"] .pl-way { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+html[data-look="colorful"] .pl-way svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* ---------- how a page goes and comes ---------- */
+html[data-look="colorful"] .enter { animation: pl-rise 0.42s var(--spring) both !important; animation-delay: calc(min(var(--enter-i, 0), 6) * 0.03s) !important; }
+html[data-look="colorful"] .pub-sections .section { animation: pl-rise 0.42s var(--spring) 0.04s both; }
+html[data-look="colorful"].pl-going :is(.hero-header, .hero-bio, .page-banner-title, .pl-count, .pub-filter, .section, .cv-intro, .cv-download-link, .contact-block, .footer-line) { animation: pl-go 0.16s cubic-bezier(0.5, 0, 0.9, 0.5) both !important; }
+html[data-look="colorful"].pl-gone :is(.hero-header, .hero-bio, .page-banner-title, .pl-count, .pub-filter, .section, .cv-intro, .cv-download-link, .contact-block, .footer-line) { animation: none !important; opacity: 0 !important; }
+@keyframes pl-go { to { opacity: 0; transform: translateY(26px) scale(0.985); } }
+@keyframes pl-rise { from { opacity: 0; transform: translateY(34px); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes pl-turn { to { rotate: 360deg; } }
+/* a press is answered at once */
+html[data-look="colorful"] :is(.nav-links a, .icon-btn, .pub-filter-btn, .pub-link, .cv-download, .social-links a):active { transform: scale(0.95); transition-duration: 0.05s; }
+
+/* ---------- the theme arrives, and the night comes: a flower opens out of the button; by day it gets small and goes into it ---------- */
+html.look-changing[data-look="colorful"]::view-transition-new(root) { --x: var(--look-x); --y: var(--look-y); --d: calc(var(--look-r) * 2.65); mask: var(--flower) no-repeat; animation: pl-arrive 0.8s cubic-bezier(0.4, 0.12, 0.7, 0.8) both; }
+html[data-look="colorful"]:is(.pl-dusk, .pl-dawn)::view-transition-old(root), html[data-look="colorful"]:is(.pl-dusk, .pl-dawn)::view-transition-new(root) { --x: var(--pl-x); --y: var(--pl-y); --d: var(--pl-d); animation: none; mix-blend-mode: normal; }
+html[data-look="colorful"].pl-dusk::view-transition-new(root) { mask: var(--flower) no-repeat; animation: pl-arrive 0.8s cubic-bezier(0.4, 0.12, 0.7, 0.8) both; }
+html[data-look="colorful"].pl-dawn::view-transition-old(root) { z-index: 1; mask: var(--flower) no-repeat; animation: pl-arrive 0.8s cubic-bezier(0.4, 0.12, 0.7, 0.8) reverse both; }
+html[data-look="colorful"]:is(.pl-dusk, .pl-dawn) :where(body, body *) { transition: none !important; }
+@keyframes pl-arrive {
+  from { mask-size: 0 0; mask-position: var(--x) var(--y); }
+  to { mask-size: var(--d) var(--d); mask-position: calc(var(--x) - var(--d) / 2) calc(var(--y) - var(--d) / 2); }
+}
+
+@media (max-width: 760px) {
+  html[data-look="colorful"] { --m: 12px; --pad: 18px; }
+  html[data-look="colorful"] .page-banner, html[data-look="colorful"] .page-banner:has(.pl-count) { padding-left: 16px; padding-right: 16px; }
+  html[data-look="colorful"] .nav-links.open { background: var(--look-ground-ink); border: 0; padding: 12px 16px 20px; gap: 6px; }
+  html[data-look="colorful"] .nav-links.open a { height: 52px; font-size: 19px; width: 100%; }
+  html[data-look="colorful"] .hero-inner { display: flex; flex-direction: column; align-items: stretch; padding: calc(64px + 36px) 16px 290px; }
+  html[data-look="colorful"] .hero-title { font-size: 19px; margin-top: 16px; }
+  html[data-look="colorful"] .pl-face { width: 88%; margin: 30px auto 6px; }
+  html[data-look="colorful"] .hero-bio { margin-top: 26px; }
+  html[data-look="colorful"] .hero-bio p { font-size: 17px; }
+  html[data-look="colorful"] .section { padding: 26px 18px 20px; border-radius: 30px; margin-bottom: 40px; }
+  html[data-look="colorful"] .pub-filter:not(.pub-filter-static) { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+  html[data-look="colorful"] .pub-list { margin: 0 -10px; }
+  html[data-look="colorful"] .pub-entry { border-radius: 30px; }
+  html[data-look="colorful"] .pub-citation { min-height: 72px; padding: 12px 34px 12px 74px; font-size: 16.5px; }
+  html[data-look="colorful"] .pub-entry.open .pub-citation { padding: 18px 34px 8px 74px; font-size: 18px; }
+  html[data-look="colorful"] .pub-citation::before { left: 8px; top: 68px; width: 56px; font-size: 14px; text-align: center; }
+  html[data-look="colorful"] .pub-chevron, html[data-look="colorful"] .pub-citation:hover .pub-chevron { right: 8px; top: 20px; width: 20px; height: 20px; }
+  html[data-look="colorful"] .pl-paper-x { transform: translateX(8px); }
+  html[data-look="colorful"] .pl-paper-hole { left: 8px; top: 12px; width: 56px; height: 56px; }
+  html[data-look="colorful"] .pub-detail-pad { padding: 12px 14px 24px; }
+  html[data-look="colorful"] .pub-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  html[data-look="colorful"] .pub-link { padding: 9px 12px 9px 12px; min-height: 62px; }
+  html[data-look="colorful"] .pub-link .pub-link-label { font-size: 15px; line-height: 1.2; }
+  html[data-look="colorful"] .pub-entry:not(:has(.pl-paper)) .pub-citation { padding-left: 62px; }
+  html[data-look="colorful"] .pub-entry:not(:has(.pl-paper)) .pub-citation::before { left: 10px; width: 40px; }
+  html[data-look="colorful"] .pub-entry:not(:has(.pl-paper)) .pub-detail-pad { padding: 8px 16px 22px 62px; }
+  html[data-look="colorful"] .pub-filter-btn { height: 40px; }
+  html[data-look="colorful"] .contact-block { padding: 26px 20px; border-radius: 30px; }
+  html[data-look="colorful"] .social-links { grid-template-columns: 1fr; margin: 0; }
+}
+/* Filter, Shuffle and Search above the comments stand in one row on a phone, with a count in Filter too */
+@media (max-width: 440px) {
+  html[data-look="colorful"] .fb-sort-row .pub-filter-btn { min-width: 44px; padding: 0 11px; justify-content: center; }
+  html[data-look="colorful"] .fb-sort-row .pub-filter-input { text-overflow: ellipsis; }
+}
+@media (max-width: 379.98px) {
+  html[data-look="colorful"] .fb-sort-row { gap: 6px; }
+  html[data-look="colorful"] .fb-sort-row .pub-filter-btn { padding: 0 9px; }
+  html[data-look="colorful"] .fb-sort-row:has(.pub-filter-n) .pub-filter-btn { padding: 0 7px; gap: 5px; }
+  html[data-look="colorful"] .fb-sort-row .pub-filter-n { margin-left: 0; }
+}
+
+/* the narrowest phones: the menu button stays in the window (narrow.py) */
+@media (max-width: 339.98px) { html[data-look="colorful"] .nav { padding: 0 10px; } html[data-look="colorful"] .nav-name { font-size: 16px; } }
