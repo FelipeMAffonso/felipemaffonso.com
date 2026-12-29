@@ -26,11 +26,11 @@ const personLd = {
 
 export default function Home() {
   return (
-    <section className="hero-full">
+    <main className="hero-full">
       <ParticleField variant="hero" />
       <div className="hero-inner">
         <div className="hero-header enter" style={{ "--enter-i": 0 } as CSSProperties}>
-          <h1 className="hero-name">Felipe M. Affonso</h1>
+          <h1 className="hero-name" translate="no">Felipe M. Affonso</h1>
           <p className="hero-title">Assistant Professor of Marketing, Oklahoma State University</p>
         </div>
         <div className="hero-grid enter" style={{ "--enter-i": 2 } as CSSProperties}>
@@ -43,6 +43,6 @@ export default function Home() {
         </div>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
-    </section>
+    </main>
   );
 }

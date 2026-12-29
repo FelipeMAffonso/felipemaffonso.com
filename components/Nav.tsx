@@ -50,7 +50,7 @@ export function Nav() {
     <div className={`nav-bar${scrolled ? " scrolled" : ""}`}>
       <ParticleField variant="nav" />
       <nav className="nav">
-        <Link href="/" className="nav-name" onClick={() => onNavClick("/")}>Felipe M. Affonso</Link>
+        <Link href="/" className="nav-name" translate="no" onClick={() => onNavClick("/")}>Felipe M. Affonso</Link>
         <ul className={`nav-links${menuOpen ? " open" : ""}`}>
           {LINKS.map((l) => {
             const Glyph = NAV_ICONS[l.href];

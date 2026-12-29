@@ -181,7 +181,7 @@ export function PixelPoster({
       className={`pixel-poster ${alwaysDark ? "poster-always-dark " : ""}${className}`.trim()}
     >
       <div className="pixel-poster-grid">
-        <canvas ref={canvasRef} aria-hidden="true" />
+        <canvas ref={canvasRef} style={{ aspectRatio: `${nCols} / ${nRows}` }} aria-hidden="true" />
       </div>
       <figcaption>
         <div className="pixel-poster-title">{title}</div>
