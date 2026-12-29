@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { ParticleField } from "./ParticleField";
 import { ThemeToggle } from "./ThemeToggle";
 import { SoundToggle } from "./SoundToggle";
+import { LookButton } from "./look/LookButton";
+import { OnlyIn } from "./look/LookProvider";
 import { useSound } from "@/lib/sound";
 import { NAV_ICONS } from "./navIcons";
 
@@ -48,7 +50,7 @@ export function Nav() {
 
   return (
     <div className={`nav-bar${scrolled ? " scrolled" : ""}`}>
-      <ParticleField variant="nav" />
+      <OnlyIn look="site"><ParticleField variant="nav" /></OnlyIn>
       <nav className="nav">
         <Link href="/" className="nav-name" translate="no" onClick={() => onNavClick("/")}>Felipe M. Affonso</Link>
         <ul className={`nav-links${menuOpen ? " open" : ""}`}>
@@ -69,6 +71,7 @@ export function Nav() {
           })}
         </ul>
         <div className="nav-right">
+          <LookButton />
           <SoundToggle />
           <ThemeToggle />
           <button

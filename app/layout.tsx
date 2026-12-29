@@ -6,6 +6,9 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Nav } from "@/components/Nav";
 import { FooterLine } from "@/components/FooterLine";
+import { OnlyIn } from "@/components/look/LookProvider";
+import { Dress, LookLayers } from "@/components/look/Dress";
+import { LOOK_SCRIPT } from "@/lib/looks";
 
 const SITE_DESCRIPTION =
   "Felipe M. Affonso. Assistant Professor of Marketing at Oklahoma State University. Research on consumer decision-making, human-technology interactions, and health/environmental policy.";
@@ -32,6 +35,10 @@ const CLARITY_SCRIPT = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* the chosen look (lib/looks.ts), before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }} />
+      </head>
       <body>
         {/* The CV download is prefetched on every page so it opens instantly.
             The /cv/ viewer itself is static images and needs no warming. */}
@@ -41,10 +48,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: CLARITY_SCRIPT }} />
 
         <Providers>
+          <LookLayers />
           <Nav />
           {children}
           <footer className="footer-line">
-            <FooterLine />
+            <OnlyIn look="site"><FooterLine /></OnlyIn>
+            <Dress place="footer" />
           </footer>
         </Providers>
 

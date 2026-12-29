@@ -1,0 +1,8 @@
+/* the small live piece of overprint in the theme window: three tubes lie on each other, and where they do a new color is printed */
+.look-piece-overprint { background: #fffdf6; isolation: isolate; }
+.look-piece-overprint b { left: 12px; top: 10px; z-index: 2; font: 400 28px/1 "Black Han Sans", "Arial Black", sans-serif; color: #16121a; }
+.look-piece-overprint i { width: 27px; height: 82px; top: 9px; mix-blend-mode: multiply; mask: radial-gradient(ellipse 50% 7px at 50% 0, transparent 96%, #000) top / 100% 51% no-repeat, radial-gradient(ellipse 50% 7px at 50% 100%, transparent 96%, #000) bottom / 100% 51% no-repeat; animation: op-piece 5s cubic-bezier(0.5, 0, 0.3, 1) infinite alternate; }
+.look-piece-overprint i:nth-of-type(1) { left: 52px; background: #ff7ada; rotate: -14deg; }
+.look-piece-overprint i:nth-of-type(2) { left: 74px; background: #1264e2; rotate: 9deg; animation-duration: 6.5s; animation-delay: -2s; }
+.look-piece-overprint i:nth-of-type(3) { left: 97px; background: #ff8610; rotate: -5deg; animation-duration: 5.8s; animation-delay: -4s; }
+@keyframes op-piece { from { transform: translateX(-6px) scaleX(0.8); } to { transform: translateX(7px) scaleX(1.25); } }

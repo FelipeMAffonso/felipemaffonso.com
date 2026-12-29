@@ -24,6 +24,7 @@ import { CheckboxGroup, CheckboxItem } from "@/components/ui/checkbox-group";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { SectionTabs } from "@/components/SectionTabs";
+import { useLook } from "@/components/look/LookProvider";
 import { KINDS } from "./data";
 import {
   SHORT, forthcomingCount, moveCloser, nearestStop, stopLabel, stopPositions, stops, venueRows, yearCounts, yearDomain,
@@ -80,6 +81,7 @@ export function FilterMenu({ label, icon: IconC, on, badge, ariaLabel, title, fo
   footer: (close: () => void) => ReactNode; children: ReactNode;
   align?: "start" | "end"; width?: number;
 }) {
+  const { look } = useLook();
   // 460 holds the longest journal name, Journal of Experimental Psychology: General, on one line at 15px
   // in semibold (a checked row's weight), beside the list's scrollbar
   width = width ?? 460;
@@ -124,7 +126,7 @@ export function FilterMenu({ label, icon: IconC, on, badge, ariaLabel, title, fo
     <Popover.Root open={open} onOpenChange={setOpen}>
       {shell(<Popover.Trigger className={cls} aria-label={ariaLabel}>{inner}</Popover.Trigger>)}
       <Popover.Portal>
-        <Popover.Content side="bottom" align={align} sideOffset={8} collisionPadding={16} className="fo-pop-anchor">
+        <Popover.Content side="bottom" align={align} sideOffset={8} collisionPadding={look === "site" ? 16 : { top: 72, right: 16, bottom: 16, left: 16 }} className="fo-pop-anchor">
           <Elevated offset={2} shadowLevel={3} className="fo-pop" style={{ width }}>
             <div className="fo-pop-body">{children}</div>
             <div className="fo-foot">{footer(close)}</div>

@@ -1,5 +1,9 @@
 ﻿# Personal Website of Felipe M. Affonso
 
+> **THE SITE IS MADE IN THE PRIVATE COPY, felipemaffonso-themes** (since Dec 29, 2026, when the themes went live). Do not change this repository by hand: work there, on `main`, and bring the
+> finished site here with `node scripts/themes/to_public.mjs`, which is in that copy with the checks and the guide for a new paper (`docs/themes/UPDATE.md`). Publishing is a step of its own, on
+> Felipe's word: `bash scripts/publish-pages.sh`. GitHub Actions is off.
+
 This is the source for Felipe's personal academic site. It is a Next.js 15
 static export served from GitHub Pages. This document is the full reference for
 how the site is built and the rules that govern changes to it.
@@ -219,8 +223,13 @@ The coral hue is the signature: `#DA7756` in light, `#e08866` in dark, with
 ## Sound
 
 Interaction sounds are cuelume cues, wired in `lib/sound.tsx`. Global on/off is
-persisted in localStorage under `site-sound` and defaults ON. `bind()` wires the
-declarative `data-cuelume-*` attributes once and survives route swaps.
+persisted in localStorage under `site-sound` and defaults ON. The attributes
+`data-cuelume-press` and `data-cuelume-toggle` are heard there, once, for all pages.
+
+One action has one sound (Felipe, Dec 28, 2026: "we can have only 1 sound per action"), and one sound is
+heard at a time (Dec 29: "keep them all as long as no 2 sounds play the same time"): when the next one
+begins, the one before ends, its echo too. Each theme speaks with a voice of its own
+(`components/look/voices.ts`). `python scripts/themes/one_sound.py <address>` checks both rules in every theme.
 
 ### Sound map
 
@@ -229,21 +238,18 @@ declarative `data-cuelume-*` attributes once and survives route swaps.
 | Nav link to a different page | `release` | `Nav.tsx` plays it only when the target differs from the current page; clicking the tab you are already on stays silent |
 | Publication panel open | `bloom` | `PublicationsSections.tsx` on expand |
 | Publication panel close | `whisper` | `PublicationsSections.tsx` on collapse |
-| Panel action buttons (Journal, PDF, Data, ...) | `press` then `release` | `data-cuelume-press` + `data-cuelume-release` on each `.pub-link` |
+| Panel action buttons (Journal, PDF, Data, ...) | `press` | `data-cuelume-press` on each `.pub-link` |
 | Theme toggle (sun/moon) | `toggle` | `data-cuelume-toggle` on the button |
 | Sound toggle | `toggle`, on turn-ON only | `lib/sound.tsx` plays the cue when enabling; turning sound off is silent |
 | CV download button | `success` | `CvDownload.tsx` on click |
 
-Hover sounds are banned. cuelume's bind is pointer-aware and hover-throttled so it
-never gets noisy, but the site wires no hover cues at all; sound is for deliberate
-actions only.
+Hover sounds are banned; sound is for deliberate actions only.
 
-Audio warm-up: the first real cue would otherwise pay a cold-start cost while the
-browser's audio device wakes up. On the first `pointerdown` anywhere, `lib/sound.tsx`
-creates and resumes a silent parallel `AudioContext` (no nodes attached) to open the
-shared audio device up front. cuelume's own context then resumes against an already
-running audio thread, so the first audible cue skips the cold start. This runs once,
-on a real user gesture, which is also what the Web Audio autoplay policy requires.
+The first sound of a visit (2026-12-27): making the first `AudioContext` opens the computer's sound device, and the page
+stands still for 20 to 200 ms meanwhile; every later context is free. So `lib/sound.tsx` keeps the sound of the first press,
+opens the device in the first idle moment after a quarter of a second, when the panel or the page that was pressed has come
+to rest, and then plays the sound, a little late. With the sound off the device is never opened. `python scripts/themes/first_sound_test.py <address>` checks it on the first look
+and in every theme.
 
 ## CV viewer (live PDF.js render, 2026-08-14)
 

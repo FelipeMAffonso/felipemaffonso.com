@@ -1,0 +1,311 @@
+/* Neon (docs/themes/neon/sheet.md). Every rule begins with html[data-look="neon"], so it does nothing in another look.
+   The road behind the page is drawn by components/look/neon/road.ts; here are the panels of dark glass (by day light glass), the letters and the controls. */
+@font-face { font-family: "Michroma"; src: url("michroma.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Red Hat Text"; src: url("red-hat-text.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Red Hat Text"; src: url("red-hat-text-italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@property --nn-d { syntax: "<color>"; inherits: true; initial-value: #0b0620; }
+
+html[data-look="neon"], html[data-look="neon"].dark {
+  --nn-side: 40px;
+  --nn-wide: 900px;
+  --nn-deck: 55svh;
+  --nn-row: 56px;
+  --nn-hold: var(--nn-deck); /* where the row stops when the page is scrolled */
+  --nn-go: cubic-bezier(0.16, 0.84, 0.3, 1);
+  --bg: var(--nn-ground);
+  --text: var(--nn-ink);
+  --radius: 14px; --radius-btn: 10px; --radius-card: 16px; --radius-pill: 999px;
+  --shadow-card: none; --shadow-panel: none; --shadow-cover: none; --shadow-nav: none;
+  --font-geist-sans: "Red Hat Text", "Segoe UI", Arial, sans-serif;
+  /* the three colors of the world on the road (moods.ts). They change at once, as the light of the wave hits the panels: a slow change here would cost a new look at every element in each picture. */
+  --nn-edge: linear-gradient(100deg, color-mix(in srgb, var(--nn-a) 62%, transparent), color-mix(in srgb, var(--nn-c) 40%, transparent) 48%, color-mix(in srgb, var(--nn-b) 62%, transparent));
+  --nn-edge-on: linear-gradient(100deg, var(--nn-a), var(--nn-c) 48%, var(--nn-b));
+  overflow-x: clip;
+  background: var(--nn-ground);
+}
+html[data-look="neon"].nn-open { --nn-deck: 38svh; }
+/* the day: early morning in peach and mint, light glass, the tubes are pale */
+html[data-look="neon"] {
+  --nn-ground: #ffdccd; --nn-ink: #1d1033; --nn-soft: #453a5e;
+  --nn-glass: rgb(255 250 247 / 0.93); --nn-glass-2: #ffffff; --nn-key: #f6e9f0;
+  --nn-a: var(--nn-day-a, #ff3f9e); --nn-b: var(--nn-day-b, #12b5d8); --nn-c: var(--nn-day-c, #a77bff); --nn-top: var(--nn-day-d, #a4e6dc);
+  --nn-pink: color-mix(in srgb, var(--nn-a) 45%, #1d1033); --nn-cyan: color-mix(in srgb, var(--nn-b) 42%, #1d1033);
+  --nn-line: rgb(29 16 51 / 0.16);
+  --surface: #fffaf7; --surface-1: #fffaf7; --surface-2: #f7ecf0; --surface-3: #fffaf7; --surface-4: #f7ecf0; --surface-5: #fffdfb; --surface-6: #f3e6ee; --surface-7: #eddde8; --surface-8: #e6d3e2;
+  --text-secondary: #352a4d; --text-dim: #5c5075;
+  --coral: #c4138c; --coral-dark: #930a67; --coral-text: #a50d75; --coral-text-hover: #7a0656; --coral-ring: #a50d75; --coral-tint: rgb(196 19 140 / 0.1); --coral-tint-strong: rgb(196 19 140 / 0.18); --coral-particle: 196, 19, 140;
+  --primary-foreground: #ffffff;
+  --border: #dcc9d8; --border-light: #eaddE7; --border-strong: #a48fb0;
+  --hover: rgb(29 16 51 / 0.06); --hover-wash: rgb(29 16 51 / 0.04); --active: rgb(29 16 51 / 0.12); --selected: #f1d6e8; --overlay: 0 0 0; --tint: rgb(29 16 51 / 0.2); --tint-hover: rgb(29 16 51 / 0.16);
+  --focus-ring: #5a18d8;
+  --nn-tube: #ffffff;
+  color-scheme: light;
+}
+/* the night */
+html[data-look="neon"].dark {
+  --nn-ground: #07040f; --nn-ink: #f4efff; --nn-soft: #c9bfe0;
+  --nn-glass: rgb(12 7 26 / 0.9); --nn-glass-2: #170d2c; --nn-key: #1c1035;
+  --nn-a: var(--nn-night-a, #ff1fa0); --nn-b: var(--nn-night-b, #12c4ff); --nn-c: var(--nn-night-c, #8a3cff); --nn-top: var(--nn-night-d, #0b0620);
+  --nn-pink: color-mix(in srgb, var(--nn-a) 58%, #fff); --nn-cyan: color-mix(in srgb, var(--nn-b) 52%, #fff);
+  --nn-line: rgb(244 239 255 / 0.16);
+  --surface: #120a24; --surface-1: #120a24; --surface-2: #1b1033; --surface-3: #150c29; --surface-4: #1b1033; --surface-5: #1e1239; --surface-6: #23163f; --surface-7: #291b48; --surface-8: #302152;
+  --text-secondary: #ddd5ee; --text-dim: #b6abcf;
+  --coral: #ff2bd0; --coral-dark: #ff6fdc; --coral-text: #ff85e1; --coral-text-hover: #ffb0ec; --coral-ring: #ff2bd0; --coral-tint: rgb(255 43 208 / 0.14); --coral-tint-strong: rgb(255 43 208 / 0.24); --coral-particle: 255, 43, 208;
+  --primary-foreground: #12061f;
+  --border: #372757; --border-light: #271a40; --border-strong: #6a558f;
+  --hover: rgb(255 255 255 / 0.08); --hover-wash: rgb(255 255 255 / 0.04); --active: rgb(255 255 255 / 0.14); --selected: #45245f; --overlay: 255 255 255; --tint: rgb(255 255 255 / 0.25); --tint-hover: rgb(255 255 255 / 0.2);
+  --focus-ring: #22e4ff;
+  --nn-tube: #ffffff;
+  color-scheme: dark;
+}
+html[data-look="neon"] body { font-family: "Red Hat Text", "Segoe UI", Arial, sans-serif; background: none; color: var(--text); letter-spacing: 0; overflow-x: clip; }
+html[data-look="neon"] ::selection { background: #ff2bd0; color: #fff; }
+html[data-look="neon"] :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; box-shadow: none; }
+html[data-look="neon"] :is(.page-strip, .footer-led, .dither-card) { display: none; }
+/* the sun goes up or down in the sky: the letters of the menu fade with its ground; a panel and all that stands on it change at once, so that every word can be read at every moment */
+html[data-look="neon"] :is(.nav-name, .nav-links a) { transition: color 0.4s 0.35s; }
+html[data-look="neon"] :is(.hero-title, .hero-bio, .hero-bio p, .pub-entry, .pub-citation, .pub-abstract p, .section, .section-title, .pub-filter-seg, .fo-line) { transition: none; }
+
+/* ---------- behind the page ---------- */
+html[data-look="neon"] .look-ground:has(.nn-cut) { display: contents; }
+html[data-look="neon"] .nn-place { position: fixed; inset: 0; z-index: -1; background: var(--nn-ground); }
+html[data-look="neon"] .nn-place, html[data-look="neon"] .nn-road { display: block; width: 100%; height: 100%; }
+/* how high the room of the road is; road.ts reads it */
+html[data-look="neon"] .nn-deck { position: absolute; left: 0; top: 0; width: 0; height: var(--nn-deck); transition: height 0.42s var(--nn-go); }
+
+/* a panel: glass with a thin lit edge */
+html[data-look="neon"] .section:has(> .course-list),
+html[data-look="neon"] :is(.pub-entry, .hero-bio, .hero-title, .contact-block, .cv-intro, .fb-grid > *, .fb-filters) {
+  border: 1px solid transparent; border-radius: 16px; background: linear-gradient(var(--nn-glass), var(--nn-glass)) padding-box, var(--nn-edge) border-box;
+}
+
+/* ---------- the menu ---------- */
+html[data-look="neon"] .nav-bar, html[data-look="neon"] .nav-bar.scrolled { --nn-d: var(--nn-top); transition: --nn-d 0.6s 0.3s; background-image: linear-gradient(color-mix(in srgb, var(--nn-d) 94%, transparent), color-mix(in srgb, var(--nn-d) 74%, transparent) 62%, transparent); border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* once the page is scrolled its words pass below the menu: the ground is closed, and its lower edge is soft */
+html[data-look="neon"] .nav-bar { background-color: transparent; }
+html[data-look="neon"] .nav-bar.scrolled { background-color: var(--nn-d); }
+html[data-look="neon"] .nav-bar.scrolled::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: linear-gradient(var(--nn-d), transparent); pointer-events: none; }
+html[data-look="neon"] .nav { padding: 0 var(--nn-side); }
+html[data-look="neon"] .nav-name { font: 400 14px/1 "Michroma", sans-serif; letter-spacing: 0; color: var(--nn-ink); }
+html[data-look="neon"] .nav-links { gap: 6px; }
+html[data-look="neon"] .nav-links a { height: 44px; padding: 0 14px; font: 400 13px/1 "Michroma", sans-serif; letter-spacing: 0; color: var(--nn-ink); }
+html[data-look="neon"] .nav-glyph { display: none; }
+/* under the open page a short tube burns; under the hand it is there, unlit */
+html[data-look="neon"] .nav-links a::after,
+html[data-look="neon"] .nav-links a:not(.active):hover::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; top: auto; width: auto; height: 3px; border-radius: 2px; border: 0; background: var(--nn-soft); opacity: 0.55; transform: scaleX(0); transition: transform 0.2s var(--nn-go); animation: none; }
+html[data-look="neon"] .nav-links a:not(.active):hover::after { transform: none; }
+html[data-look="neon"] .nav-links a.active::after, html[data-look="neon"] .nav-links:has(a:not(.active):hover) a.active::after { transform: none; opacity: 1; background: #fff; box-shadow: 0 0 0 1px var(--nn-a), 0 0 8px 1px var(--nn-a), 0 0 18px 2px color-mix(in srgb, var(--nn-a) 60%, transparent); animation: nn-start 0.46s linear; }
+@keyframes nn-start { 0%, 11% { opacity: 0.85; } 11.1%, 32% { opacity: 0.1; } 32.1%, 45% { opacity: 0.6; } 45.1%, 71% { opacity: 0.1; } 71.1%, 100% { opacity: 1; } }
+html[data-look="neon"] .icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 0; color: var(--nn-ink); background: none; }
+html[data-look="neon"] .icon-btn:hover { background: var(--hover); color: var(--nn-ink); }
+html[data-look="neon"] .icon-btn .theme-icon-face, html[data-look="neon"] .theme-toggle:hover .theme-icon-face { color: inherit; }
+html[data-look="neon"] .nav-hamburger span { background: var(--nn-ink); }
+html[data-look="neon"] .look-window { border: 1px solid transparent; border-radius: 18px; background: linear-gradient(var(--nn-glass-2), var(--nn-glass-2)) padding-box, var(--nn-edge-on) border-box; }
+
+/* ---------- Home: his name over the road, his portrait at its left, the text at its right ---------- */
+html[data-look="neon"] .hero-full { display: block; min-height: 0; padding: 0; overflow: visible; }
+html[data-look="neon"] .hero-inner {
+  display: grid; box-sizing: border-box; min-height: 100svh; max-width: 1560px; margin: 0 auto; padding: 76px var(--nn-side) 32px; column-gap: 24px;
+  grid-template: "name name name" minmax(190px, 39svh) "him . ." minmax(20px, 1fr) "him . title" auto "him . bio" auto / minmax(0, 27vw) minmax(0, 1fr) minmax(0, 36vw);
+}
+html[data-look="neon"] :is(.hero-header, .hero-grid) { display: contents; }
+html[data-look="neon"] .hero-name { grid-area: name; justify-self: center; width: min(100%, 118svh); height: 100%; margin: 0; font: 400 clamp(34px, 6vw, 92px)/1 "Michroma", sans-serif; letter-spacing: 0; text-align: center; color: var(--nn-ink); }
+html[data-look="neon"].nn-on .hero-name { opacity: 0; }
+html[data-look="neon"] .hero-photo { grid-area: him; align-self: end; justify-self: center; width: clamp(200px, calc((61svh - 190px) * 0.875), 100%); margin-bottom: clamp(40px, 6.2svh, 66px) !important; max-width: none; aspect-ratio: 448 / 512; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html[data-look="neon"] button.hero-photo { appearance: none; padding: 0; cursor: pointer; }
+html[data-look="neon"]:is(:not(.nn-on), .nn-nobot) .hero-photo { background: url("/images/headshot.jpg") 50% 20% / cover; border-radius: 16px; }
+html[data-look="neon"] .hero-title { grid-area: title; margin: 0; padding: 22px 26px 0; border-bottom-width: 0; border-radius: 16px 16px 0 0; font: 400 15px/1.55 "Michroma", sans-serif; letter-spacing: 0; text-align: left; text-wrap: balance; color: var(--nn-ink); }
+html[data-look="neon"] .hero-bio { grid-area: bio; margin: 0; padding: 12px 26px 24px; border-top-width: 0; border-radius: 0 0 16px 16px; text-align: left; }
+html[data-look="neon"] .hero-bio p { max-width: none; font-size: 17px; line-height: 1.55; color: var(--nn-ink); text-wrap: pretty; }
+html[data-look="neon"] .hero-bio em { font-style: italic; color: var(--nn-cyan); }
+
+/* ---------- the title of a page is a sign over the road ---------- */
+html[data-look="neon"] .page-banner { height: 55svh; margin: 0; padding: 0; background: none; border: 0; box-sizing: border-box; }
+html[data-look="neon"] .page-banner-title { max-width: none; margin: 0; padding: 22svh var(--nn-side) 0; border: 0; text-align: center; }
+html[data-look="neon"] .page-banner-title h1 { margin: 0; font: 400 clamp(30px, 6vw, 84px)/1 "Michroma", sans-serif; letter-spacing: 0; text-align: center; color: var(--nn-ink); }
+html[data-look="neon"].nn-on .page-banner-title h1 { opacity: 0; animation: none; }
+
+html[data-look="neon"] .page { max-width: none; margin: 0; padding: 0 var(--nn-side) 90px; }
+html[data-look="neon"] .page > * { max-width: var(--nn-wide); margin-left: auto; margin-right: auto; }
+html[data-look="neon"] .section-title { margin: 0 0 14px; padding: 0 22px; border: 0; font: 400 18px/1.3 "Michroma", sans-serif; letter-spacing: 0; text-transform: none; color: var(--nn-ink); }
+/* a title that stands on the road has its own small plate of glass: a lane mark may lie behind it */
+html[data-look="neon"] .section:not(:has(> .course-list)) > .section-title { width: fit-content; padding: 9px 18px 10px; border: 1px solid transparent; border-radius: 12px; background: linear-gradient(var(--nn-glass), var(--nn-glass)) padding-box, var(--nn-edge) border-box; }
+
+/* the row of filters is the upper edge of the dashboard */
+html[data-look="neon"] .pub-filter { position: sticky; top: var(--nn-hold); z-index: 20; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: var(--nn-row); margin: 0 auto 16px; padding: 4px 8px; border: 1px solid transparent; border-radius: 16px; background: linear-gradient(var(--nn-glass-2), var(--nn-glass-2)) padding-box, var(--nn-edge-on) border-box; transition: top 0.42s var(--nn-go); }
+html[data-look="neon"] .pub-filter::before { display: none; }
+html[data-look="neon"] .pub-filter .pub-filter { position: static; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; }
+html[data-look="neon"] .pub-filter-static { position: static; }
+html[data-look="neon"] .pub-filter-seg { padding: 0; border: 0; background: none; }
+html[data-look="neon"] .pub-filter-btn { height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px; font-weight: 500; color: var(--nn-ink); }
+html[data-look="neon"] .pub-filter-btn:hover, html[data-look="neon"] .pub-filter-btn[aria-expanded="true"] { background: var(--hover); color: var(--nn-ink); }
+html[data-look="neon"] .section-tabs [role="tab"] { min-height: 44px; font-size: 16px; }
+html[data-look="neon"] .fo-pop { border-radius: 16px; }
+
+/* ---------- the papers: one panel for each ---------- */
+html[data-look="neon"] .section { margin: 0 0 40px; }
+html[data-look="neon"] .section:has(.pub-entry):last-child { padding-bottom: max(0px, calc(100svh - var(--nn-deck) - var(--nn-row) - 346px)); } /* the last paper can come up to the row */
+html[data-look="neon"] .pub-list { display: grid; gap: 14px; margin: 0; padding: 0; }
+html[data-look="neon"] .pub-entry { position: relative; margin: 0; padding: 0; scroll-margin-top: calc(var(--nn-deck) + var(--nn-row) + 14px); }
+html[data-look="neon"] .pub-entry[data-nn-now], html[data-look="neon"] .pub-entry.open { background: linear-gradient(var(--nn-glass-2), var(--nn-glass-2)) padding-box, var(--nn-edge-on) border-box; }
+html[data-look="neon"] .pub-entry:hover { background: linear-gradient(var(--nn-glass-2), var(--nn-glass-2)) padding-box, var(--nn-edge-on) border-box; }
+html[data-look="neon"] .nn-sign { position: absolute; left: 14px; top: 14px; width: 108px; height: 84px; pointer-events: none; }
+html[data-look="neon"] .nn-sign svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+html[data-look="neon"] .nn-sign path { stroke: currentColor; }
+html[data-look="neon"] .nn-glow path { stroke-width: 7px; opacity: 0.55; }
+html[data-look="neon"] .nn-core path { stroke-width: 2.2px; stroke: color-mix(in srgb, currentColor 34%, #fff); }
+html[data-look="neon"] .nn-glow .nn-thin { stroke-width: 4px; opacity: 0.4; }
+html[data-look="neon"] .nn-core .nn-thin { stroke-width: 1.4px; }
+html[data-look="neon"] .nn-pink { color: #ff2bd0; } html[data-look="neon"] .nn-cyan { color: #14cdf5; } html[data-look="neon"] .nn-amber { color: #ff9d1f; } html[data-look="neon"] .nn-violet { color: #7d55ff; }
+html[data-look="neon"] .nn-white { color: #b9aef0; } html[data-look="neon"] .nn-mint { color: #1fe08d; } html[data-look="neon"] .nn-red { color: #ff2f4e; }
+/* by day the small signs hang on their own dark boards, as on the road */
+html[data-look="neon"] .nn-sign { border-radius: 10px; background: #120824; }
+html[data-look="neon"] .nn-sign svg { box-sizing: border-box; padding: 5px; }
+/* two pictures take turns, five seconds each */
+html[data-look="neon"] .nn-set-0 { animation: nn-turns 10s linear infinite; }
+html[data-look="neon"] .nn-set-1 { animation: nn-turns 10s linear -5s infinite; }
+@keyframes nn-turns { 0%, 49.9% { visibility: visible; } 50%, 100% { visibility: hidden; } }
+html[data-look="neon"] .pub-citation { box-sizing: border-box; display: flex; align-items: center; min-height: 112px; margin: 0; padding: 14px 58px 14px 142px; border-radius: 16px; background: none; font-size: 17px; line-height: 1.5; color: var(--nn-ink); }
+html[data-look="neon"] .pub-citation::before { display: none; }
+html[data-look="neon"] .pub-citation:hover { background: none; }
+html[data-look="neon"] .pub-citation:focus-visible { outline-offset: -4px; }
+html[data-look="neon"] .pub-citation strong { font-weight: 700; color: var(--nn-ink); }
+html[data-look="neon"] .pub-citation em { color: var(--nn-cyan); }
+html[data-look="neon"] .pub-chevron, html[data-look="neon"] .pub-citation:hover .pub-chevron { top: 44px; right: 20px; width: 24px; height: 24px; stroke: var(--nn-pink); stroke-width: 2.4; opacity: 1; }
+html[data-look="neon"] .pub-entry:not(:has(.nn-sign)) .pub-citation { min-height: 0; padding-left: 22px; }
+html[data-look="neon"] .pub-entry:not(:has(.nn-sign)) .pub-chevron { top: 50%; translate: 0 -50%; }
+html[data-look="neon"] .pub-detail { transition: grid-template-rows 0.3s var(--nn-go); }
+html[data-look="neon"] .pub-detail-pad { margin: 0; padding: 6px 24px 26px; border: 0; background: none; color: var(--nn-ink); }
+html[data-look="neon"] .pub-links { display: flex; gap: 12px; margin: 0 0 20px; }
+html[data-look="neon"] .pub-link { --c: var(--nn-pink); min-height: 54px; padding: 8px 18px 8px 14px; border: 1.5px solid var(--c); border-radius: 12px; background: var(--nn-key); box-shadow: none; color: var(--nn-ink); transition: background-color 0.16s, color 0.16s, transform 0.12s; }
+html[data-look="neon"] .pub-link:nth-child(even) { --c: var(--nn-cyan); }
+@media (hover: hover) { html[data-look="neon"] .pub-link:hover { background: color-mix(in srgb, var(--c) 22%, var(--nn-key)); } }
+html[data-look="neon"] .pub-link:active { transform: scale(0.97); background: color-mix(in srgb, var(--c) 40%, var(--nn-key)); }
+html[data-look="neon"] .pub-link .pub-link-label, html[data-look="neon"] .pub-link:hover .pub-link-label { font-size: 16px; font-weight: 700; line-height: 1.2; color: var(--nn-ink); }
+html[data-look="neon"] .pub-link .pub-link-desc { font-size: 14px; color: var(--nn-soft); }
+html[data-look="neon"] .pub-abstract p { max-width: 720px; font-size: 17px; line-height: 1.6; color: var(--nn-ink); }
+html[data-look="neon"] .pub-abstract a { color: var(--nn-cyan); text-decoration: underline; }
+html[data-look="neon"] :is(.fo-result, .fo-result button) { font-size: 16px; color: var(--nn-ink); }
+html[data-look="neon"] .fo-result button { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+
+/* The list passes between the road and a fixed copy of its upper part. Only the
+   row moves this edge. The fade below it lets presses through to the list. */
+html[data-look="neon"] .nn-cut {
+  position: fixed; z-index: 15; inset: 0 0 auto; overflow: hidden; /* feedback cards at 10, filter row at 20 */
+  height: calc(var(--nn-hold) + var(--nn-row) + 14px); transition: height 0.42s var(--nn-go);
+  background: var(--nn-ground); mask-image: linear-gradient(#000 calc(100% - 36px), transparent);
+}
+html[data-look="neon"] .nn-cut canvas { display: block; width: 100%; height: 75dvh; }
+html[data-look="neon"] .nn-cut::before { content: ""; position: absolute; inset: 0 0 14px; pointer-events: auto; }
+html[data-look="neon"].nn-flat .nn-cut canvas { display: none; }
+html[data-look="neon"].nn-flat .page-banner { position: relative; z-index: 16; }
+
+/* ---------- Teaching: the drive-in. The row stops where the screen can still be read, and the page goes on below it ---------- */
+html[data-look="neon"]:has([aria-label="Show sections"]) { --nn-hold: 38svh; --nn-wide: 1080px; }
+html[data-look="neon"] .page:has([aria-label="Show sections"]) .section { width: 100%; margin: 0 auto 40px; }
+html[data-look="neon"] .section:has(> .course-list) { box-sizing: border-box; padding: 24px 26px 26px; }
+html[data-look="neon"] .section:has(> .course-list) .section-title { padding: 0; }
+html[data-look="neon"] .section:has(.student-feedback) { max-width: 1080px; }
+html[data-look="neon"] .pub-filter .section-tabs { width: auto; }
+html[data-look="neon"] .student-feedback .pub-filter { position: static; justify-content: flex-start; width: auto; height: auto; margin: 0; padding: 0; border: 0; border-radius: 12px; background: none; }
+html[data-look="neon"] .fb-sort-row .pub-filter-btn { background: var(--nn-glass-2); border: 1.5px solid var(--nn-line); border-radius: 12px; }
+html[data-look="neon"] .fb-sort-row .pub-filter-btn:hover, html[data-look="neon"] .fb-sort-row .pub-filter-btn.on { border-color: var(--nn-pink); background: var(--nn-key); box-shadow: none; }
+html[data-look="neon"] .pub-filter-search.open { min-height: 44px; border: 1.5px solid var(--nn-pink); border-radius: 12px; background: var(--nn-glass-2); }
+html[data-look="neon"] .pub-filter-search.open .pub-filter-btn { border: 0; background: none; }
+/* the ring lies inside the box: what stands around it is cut where the road begins, and had cut the ring too */
+html[data-look="neon"] .pub-filter-search.open:has(.pub-filter-input:focus-visible) { outline-offset: -3px; }
+html[data-look="neon"] .pub-filter-input { font-size: 16px; }
+html[data-look="neon"] .fb-filter-label { font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--nn-ink); }
+html[data-look="neon"] .fb-filters .pub-filter-btn { font-size: 15px; }
+/* a long name of a course takes two lines on a phone, and its button grows with it */
+html[data-look="neon"] .fb-filters .pub-filter-btn { height: auto; min-height: 44px; padding-block: 8px; line-height: 1.3; }
+/* a chosen filter lies over the moving lights of the road, so its ground is solid */
+html[data-look="neon"] .fb-chips button { background: var(--nn-glass-2); color: var(--nn-ink); border: 1.5px solid var(--nn-line); }
+html[data-look="neon"] :is(.fb-chips-n, .fb-empty) { font-size: 16px; color: var(--nn-ink); }
+html[data-look="neon"] .fb-grid > * { border: 1px solid transparent; border-radius: 16px; box-shadow: none; }
+html[data-look="neon"] .fb-grid > .fb-click:hover, html[data-look="neon"] .fb-grid > .fb-open, html[data-look="neon"] .fb-grid > .fb-open.fb-click:hover { background: linear-gradient(var(--nn-glass-2), var(--nn-glass-2)) padding-box, var(--nn-edge-on) border-box; box-shadow: none; }
+html[data-look="neon"] .fb-grid[data-open] > :not(.fb-open) { opacity: 1; filter: none; }
+html[data-look="neon"] .fb-mark { color: var(--nn-pink); }
+html[data-look="neon"] .fb-quote { font-size: 16.5px; line-height: 1.5; color: var(--nn-ink); }
+html[data-look="neon"] .fb-open .fb-quote { font-size: 18px; line-height: 1.6; }
+html[data-look="neon"] .fb-by-who { font-size: 15px; font-weight: 600; color: var(--nn-ink); }
+html[data-look="neon"] :is(.fb-by-meta, .fb-context) { font-size: 14px; color: var(--nn-soft); }
+html[data-look="neon"] .fb-more button { min-height: 48px; padding: 0 22px; border: 1.5px solid var(--nn-pink); border-radius: 12px; background: var(--nn-glass-2); color: var(--nn-ink); font-size: 16px; font-weight: 600; }
+
+/* ---------- CV: one drives through a tunnel of sheets while one reads. Contact: the business building at the end of the road ---------- */
+html[data-look="neon"] .subsection-title { font: 400 16px/1.3 "Michroma", sans-serif; color: var(--nn-ink); }
+html[data-look="neon"] .institution-name { color: var(--nn-pink); font-weight: 600; }
+html[data-look="neon"] .course-list li { font-size: 17px; line-height: 1.5; color: var(--nn-ink); }
+html[data-look="neon"] .contact-grid { gap: 18px; }
+html[data-look="neon"] .contact-block { padding: 24px 26px; }
+html[data-look="neon"] .contact-block h3 { font: 400 17px/1.3 "Michroma", sans-serif; letter-spacing: 0; text-transform: none; color: var(--nn-ink); }
+html[data-look="neon"] :is(.contact-block p, .social-links a) { font-size: 17px; line-height: 1.55; color: var(--nn-ink); }
+html[data-look="neon"] .social-icon { fill: var(--nn-ink); }
+html[data-look="neon"] .cv-intro { padding: 20px 24px; font-size: 17px; color: var(--nn-ink); }
+html[data-look="neon"] .cv-download, html[data-look="neon"] .cv-download:hover { min-height: 52px; padding: 0 22px; border: 1.5px solid var(--nn-pink); border-radius: 12px; background: var(--nn-glass-2); color: var(--nn-ink); font-size: 17px; font-weight: 700; box-shadow: none; }
+html[data-look="neon"] .page-wide .cv-intro { width: fit-content; }
+html[data-look="neon"] .footer-line { min-height: 40px; }
+
+/* ---------- a change of page ---------- */
+html[data-look="neon"].nn-out :is(.page:not(:has(.pub-filter)), .page:has(.pub-filter) > *, .hero-title, .hero-bio) { animation: nn-away 0.17s cubic-bezier(0.5, 0, 0.9, 0.5) both; }
+html[data-look="neon"].nn-in :is(.page:not(:has(.pub-filter)), .page:has(.pub-filter) > *, .hero-title, .hero-bio) { animation: nn-come 0.5s var(--nn-go) 0.22s both; }
+@keyframes nn-away { to { transform: translateY(70px); opacity: 0; } }
+@keyframes nn-come { from { transform: translateY(110px); opacity: 0; } to { transform: none; opacity: 1; } }
+html[data-look="neon"] .enter { animation: none; }
+
+/* ---------- the theme arrives: a tube of light at the height of the horizon parts and opens to the road (open.ts) ---------- */
+html[data-look="neon"] .nn-tube { position: fixed; left: 0; right: 0; top: calc(50vh - 46px); height: 92px; z-index: 2147483000; pointer-events: none; }
+html[data-look="neon"] .nn-tube-up { view-transition-name: nn-tube-up; background: linear-gradient(transparent, rgb(255 46 166 / 0.16) 22%, rgb(255 46 166 / 0.6) 43%, #ff4fb4 47%, #fff 48.5% 51.5%, #ff4fb4 53%, rgb(255 46 166 / 0.6) 57%, rgb(255 46 166 / 0.16) 78%, transparent); }
+html[data-look="neon"] .nn-tube-down { view-transition-name: nn-tube-down; background: linear-gradient(transparent, rgb(24 214 255 / 0.16) 22%, rgb(24 214 255 / 0.6) 43%, #22d3ff 47%, #fff 48.5% 51.5%, #22d3ff 53%, rgb(24 214 255 / 0.6) 57%, rgb(24 214 255 / 0.16) 78%, transparent); }
+html.look-changing[data-look="neon"]::view-transition-group(*) { animation: none; }
+html.look-changing[data-look="neon"]::view-transition-old(*), html.look-changing[data-look="neon"]::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+
+/* four buttons of a paper in one row */
+@media (min-width: 980px) {
+  html[data-look="neon"] .pub-links { gap: 8px; }
+  html[data-look="neon"] .pub-link { padding: 8px 10px; }
+}
+
+/* ---------- a tablet, a phone ---------- */
+@media (max-width: 1080px) and (min-width: 769px) {
+  html[data-look="neon"] .hero-inner { grid-template-columns: minmax(0, 34vw) minmax(0, 1fr) minmax(0, 50vw); }
+  html[data-look="neon"] .nav-links a { padding: 0 9px; font-size: 12px; }
+}
+/* a low window (a laptop at 200 percent): less road, more to read, and the last paper stands whole under the row at the end of the page */
+@media (min-width: 769px) and (max-height: 620px) {
+  html[data-look="neon"], html[data-look="neon"].dark { --nn-deck: 44svh; }
+  html[data-look="neon"].nn-open { --nn-deck: 36svh; }
+  html[data-look="neon"] .research-page { padding-bottom: 14px; }
+  html[data-look="neon"] .research-page .section:last-child { margin-bottom: 0; }
+}
+@media (max-width: 768px) {
+  html[data-look="neon"], html[data-look="neon"].dark { --nn-side: 14px; --nn-deck: 44svh; --nn-row: 54px; }
+  html[data-look="neon"]:has([aria-label="Show sections"]) { --nn-hold: 34svh; }
+  html[data-look="neon"].nn-open { --nn-deck: 31svh; }
+  html[data-look="neon"] .nav-name { font-size: 12.5px; }
+  html[data-look="neon"] .nav-links { gap: 2px; padding: 10px 14px 20px; background: var(--nn-glass-2); border-bottom: 1px solid var(--nn-pink); }
+  html[data-look="neon"] .nav-links a { width: 100%; height: 54px; font-size: 18px; }
+  html[data-look="neon"] .nav-links a::after, html[data-look="neon"] .nav-links a:not(.active):hover::after { right: auto; width: 44px; }
+  html[data-look="neon"] .hero-inner { display: flex; flex-direction: column; min-height: 0; padding: 72px var(--nn-side) 40px; }
+  html[data-look="neon"] .hero-name { flex: none; width: 100%; height: 30svh; }
+  html[data-look="neon"] .hero-photo { order: 1; align-self: center; width: min(82vw, 46svh); margin: 4svh 0 40px !important; }
+  html[data-look="neon"] .hero-title { order: 2; padding: 20px 18px 0; font-size: 14px; }
+  html[data-look="neon"] .hero-bio { order: 3; padding: 10px 18px 22px; }
+  html[data-look="neon"] .page-banner { height: 44svh; }
+  html[data-look="neon"] .pub-filter-btn { padding: 0 11px; }
+  html[data-look="neon"] .nn-sign { left: 12px; top: 14px; width: 84px; height: 66px; }
+  html[data-look="neon"] .pub-citation { min-height: 94px; padding: 12px 40px 12px 108px; font-size: 16px; line-height: 1.45; }
+  html[data-look="neon"] .pub-chevron, html[data-look="neon"] .pub-citation:hover .pub-chevron { top: 34px; right: 10px; }
+  html[data-look="neon"] .pub-detail-pad { padding: 4px 16px 22px; }
+  html[data-look="neon"] .pub-link { flex: 1 1 100%; }
+}
+
+/* ---------- less motion: calmer, never still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-look="neon"] .nn-set-0, html[data-look="neon"] .nn-set-1 { animation-duration: 20s !important; animation-iteration-count: infinite !important; }
+  html[data-look="neon"] .nn-set-1 { animation-delay: -10s !important; }
+  html[data-look="neon"] .nav-links a.active::after { animation: none !important; }
+}
+
+/* A computer without WebGL has no road: the page begins under the menu, and the row stops there. */
+html[data-look="neon"][data-look].nn-flat { --nn-deck: 84px; --nn-hold: 72px; }

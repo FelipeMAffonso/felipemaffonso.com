@@ -29,9 +29,11 @@ import "./pub-filter/pub-filter.css";
 import { useSound } from "@/lib/sound";
 import { PageStrip } from "./PageStrip";
 import { PubCover } from "./PubCover";
+import { Dress } from "./look/Dress";
 import {
   JournalIcon, DownloadIcon, PdfIcon, OsfIcon, ResearchBoxIcon, GitHubGlyph, ArxivIcon, PsyArxivIcon, SsrnIcon,
 } from "./icons";
+import { isStuck, rowTop } from "./row-top";
 
 function LinkIcon({ kind }: { kind: PubLink["kind"] }) {
   switch (kind) {
@@ -63,7 +65,7 @@ function ActionButton({ link: given, pressSounds }: { link: PubLink; pressSounds
   const link = useCurrentLink(given);
   const isDownload = link.kind === "download" || link.download;
   const soundAttrs: Record<string, string> = pressSounds
-    ? { "data-cuelume-press": "", "data-cuelume-release": "" }
+    ? { "data-cuelume-press": "" }
     : {};
   const linkAttrs: React.AnchorHTMLAttributes<HTMLAnchorElement> = isDownload
     ? { download: true }
@@ -96,6 +98,7 @@ export function PublicationEntry({
       className={`pub-entry enter${open ? " open" : ""}`}
       style={{ "--enter-i": index } as CSSProperties}
     >
+      <Dress place="paper" id={pub.id} open={open} />
       <div
         className="pub-citation"
         role="button"
@@ -139,7 +142,6 @@ export function PublicationEntry({
    data.ts); the browser tests are scripts/filter-options-*.py.
    ============================================================ */
 const DECIDED: Settings = { place: "left", layer: "journals", forth: "stop", list: "scroll", icons: "book", types: "active" };
-const NAV_H = 64;
 
 export function PublicationsSections() {
   const s = DECIDED;
@@ -154,7 +156,7 @@ export function PublicationsSections() {
   useEffect(() => {
     const onScroll = () => {
       const r = rowRef.current;
-      if (r) setStuck(r.getBoundingClientRect().top <= NAV_H + 0.5);
+      if (r) setStuck(isStuck(r));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -166,7 +168,7 @@ export function PublicationsSections() {
   const setSt = (next: FilterState) => {
     const list = listRef.current, bar = rowRef.current;
     if (list && bar) {
-      const top = list.getBoundingClientRect().top + window.scrollY - NAV_H - bar.offsetHeight - 8;
+      const top = list.getBoundingClientRect().top + window.scrollY - rowTop(bar) - bar.offsetHeight - 8;
       if (window.scrollY > top) window.scrollTo({ top, behavior: "instant" });
     }
     setStRaw(next);

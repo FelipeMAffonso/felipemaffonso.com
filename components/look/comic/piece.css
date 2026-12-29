@@ -1,0 +1,11 @@
+/* the small live piece of the comic in the theme window: three panels whose cuts move, <span class="look-piece look-piece-comic"><b>Aa</b><i/><i/><i/></span> */
+.look-piece-comic { background: #fdf8eb; }
+.look-piece-comic b { left: 11px; top: 10px; z-index: 1; font: 800 24px/1 "Shantell Sans", "Arial Black", Arial, sans-serif; color: #0b0a11; }
+.look-piece-comic i { inset: 5px; border: 0; background: #0b0a11; }
+.look-piece-comic i::after { content: ""; position: absolute; inset: 0; clip-path: inherit; }
+.look-piece-comic i:nth-of-type(1) { background: radial-gradient(circle, #ff8514 34%, transparent 38%) 0 0 / 6px 6px, #ffdb0d; clip-path: polygon(0 0, 55% 0, 47% 100%, 0 100%); animation: cm-piece-a 5s cubic-bezier(0.2, 0.9, 0.2, 1) infinite; }
+.look-piece-comic i:nth-of-type(2) { background: radial-gradient(circle, #ffdb0d 34%, transparent 38%) 0 0 / 6px 6px, #ff3d80; clip-path: polygon(59% 0, 100% 0, 100% 42%, 56% 52%); animation: cm-piece-b 5s cubic-bezier(0.2, 0.9, 0.2, 1) infinite; }
+.look-piece-comic i:nth-of-type(3) { background: radial-gradient(circle, #0b0a11 34%, transparent 38%) 0 0 / 6px 6px, #0faeed; clip-path: polygon(55% 58%, 100% 48%, 100% 100%, 51% 100%); animation: cm-piece-c 5s cubic-bezier(0.2, 0.9, 0.2, 1) infinite; }
+@keyframes cm-piece-a { 0%, 20% { clip-path: polygon(0 0, 55% 0, 47% 100%, 0 100%); } 34%, 60% { clip-path: polygon(0 0, 38% 0, 45% 100%, 0 100%); } 74%, 100% { clip-path: polygon(0 0, 55% 0, 47% 100%, 0 100%); } }
+@keyframes cm-piece-b { 0%, 20% { clip-path: polygon(59% 0, 100% 0, 100% 42%, 56% 52%); } 34%, 60% { clip-path: polygon(42% 0, 100% 0, 100% 72%, 46% 62%); } 74%, 100% { clip-path: polygon(59% 0, 100% 0, 100% 42%, 56% 52%); } }
+@keyframes cm-piece-c { 0%, 20% { clip-path: polygon(55% 58%, 100% 48%, 100% 100%, 51% 100%); } 34%, 60% { clip-path: polygon(47% 68%, 100% 78%, 100% 100%, 49% 100%); } 74%, 100% { clip-path: polygon(55% 58%, 100% 48%, 100% 100%, 51% 100%); } }

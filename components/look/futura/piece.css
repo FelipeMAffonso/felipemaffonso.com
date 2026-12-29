@@ -1,0 +1,8 @@
+/* the small live piece of futura in the theme window: an a whose stem goes round its bowl, <span class="look-piece look-piece-futura"><b>Aa</b><i/><i/><i/></span> */
+.look-piece-futura { background: #e9eae4; }
+.look-piece-futura b { left: 10px; top: 8px; z-index: 1; font: 900 22px/1 Jost, "Century Gothic", Arial, sans-serif; letter-spacing: -0.03em; color: #111; }
+.look-piece-futura i:nth-of-type(1) { left: 46px; top: 14px; width: 64px; height: 64px; border-radius: 50%; border: 17px solid #1fc06a; }
+.look-piece-futura i:nth-of-type(2) { left: 46px; top: 14px; width: 64px; height: 64px; animation: fu-piece-stem 9s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.look-piece-futura i:nth-of-type(2)::before { content: ""; position: absolute; left: 47px; top: -90px; width: 17px; height: 260px; background: #1fc06a; }
+.look-piece-futura i:nth-of-type(3) { display: none; }
+@keyframes fu-piece-stem { 0%, 22% { transform: rotate(45deg); } 33%, 55% { transform: rotate(0); } 66%, 88% { transform: rotate(-45deg); } 100% { transform: rotate(45deg); } }

@@ -18,6 +18,7 @@ import { motion } from "motion/react";
 import { FluidProvider } from "@/lib/fluid-provider";
 import { spring } from "@/lib/springs";
 import { FilterButton, FilterRow } from "@/components/FilterRow";
+import { rowTop } from "@/components/row-top";
 import { FilterSearch } from "@/components/FilterSearch";
 import { CardGroup, Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -350,7 +351,7 @@ export function StudentFeedback() {
     if (!el || !grid) return;
     const top = grid.getBoundingClientRect().top + window.scrollY + el.offsetTop;
     const bar = document.querySelector<HTMLElement>(".pub-filter:not(.pub-filter-static)");
-    const head = 64 + (bar ? bar.offsetHeight : 0) + 12;
+    const head = (bar ? rowTop(bar) + bar.offsetHeight : 64) + 12;
     const y = top - head;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });

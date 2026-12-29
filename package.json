@@ -7,7 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/copy-pdfjs-assets.mjs",
     "build": "next build",
-    "postbuild": "node scripts/preload-font.mjs",
+    "postbuild": "node scripts/themes/look_files.mjs",
     "start": "next start",
     "lint": "next lint",
     "serve": "npx serve@latest out -l 4321"

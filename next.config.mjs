@@ -1,3 +1,5 @@
+import { lookFiles } from './scripts/themes/look_files.mjs';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Static HTML export (GitHub Pages compatible, no server runtime)
@@ -11,6 +13,11 @@ const nextConfig = {
   // The build's moment, written into the pages, so a temporary publication link (lib/publications.tsx,
   // PubLink.temporary) renders the same in the static HTML and in the browser's first render
   env: { SITE_BUILT_AT: String(Date.now()) },
+  // Which files each look needs, for the head of the pages (scripts/themes/look_files.mjs, run by "postbuild")
+  webpack: (config, { isServer, dev }) => {
+    if (!isServer && !dev) config.plugins.push(lookFiles);
+    return config;
+  },
 };
 
 export default nextConfig;

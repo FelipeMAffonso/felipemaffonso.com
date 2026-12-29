@@ -1,0 +1,10 @@
+/* the small live piece of neon in the theme window: <span class="look-piece look-piece-neon"><b>Aa</b><i/><i/><i/></span>
+   A sun cut by slits, the road that leads to it, and two rails in which light runs. */
+.look-piece-neon { background: linear-gradient(#0b0620 0, #3a0f63 34%, #c21f86 57%, #ff7a5c 63%, #12071f 63.5%, #0a0414); }
+.look-piece-neon b { left: 0; right: 0; bottom: 9px; z-index: 2; text-align: center; font: 400 19px/1 "Michroma", "Arial Black", sans-serif; color: #fff; text-shadow: 0 0 5px #ff2bd0, 0 0 14px #ff2bd0; }
+.look-piece-neon i:nth-of-type(1) { left: 50%; top: 12px; width: 48px; height: 46px; margin-left: -24px; border-radius: 24px 24px 0 0; background: linear-gradient(#ffd65c, #ff5a6e 58%, #ff2f9c); mask: linear-gradient(#000 50%, transparent 50%) 0 0 / 100% 7px, linear-gradient(#000 44%, transparent 44%); animation: nn-piece-sun 2.8s linear infinite; }
+.look-piece-neon i:nth-of-type(2), .look-piece-neon i:nth-of-type(3) { top: 58px; width: 3px; height: 60px; border-radius: 2px; background: linear-gradient(transparent, #fff 45%, transparent) 0 0 / 100% 40px, #ff2bd0; box-shadow: 0 0 6px #ff2bd0; transform-origin: 50% 0; animation: nn-piece-run 1.6s linear infinite; }
+.look-piece-neon i:nth-of-type(2) { left: 56px; transform: rotate(52deg); }
+.look-piece-neon i:nth-of-type(3) { right: 56px; background-color: #22e4ff; box-shadow: 0 0 6px #22e4ff; transform: rotate(-52deg); }
+@keyframes nn-piece-sun { to { mask-position: 0 7px, 0 0; } }
+@keyframes nn-piece-run { from { background-position: 0 -40px, 0 0; } to { background-position: 0 60px, 0 0; } }

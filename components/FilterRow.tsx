@@ -6,10 +6,10 @@
 // exactly like Publications. `sticky` keeps it under the nav while the page scrolls; `wrap` lets a
 // long row break onto a second line instead of scrolling sideways, with the thumb following.
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { isStuck } from "./row-top";
 
 export interface FilterItem<K extends string> { key: K; label: string; short?: string; n?: number }
 
-const NAV_H = 64;
 
 export function FilterRow<K extends string>({
   items, value, onPick, ariaLabel, sticky = false, wrap = false,
@@ -43,7 +43,7 @@ export function FilterRow<K extends string>({
     if (!sticky) return;
     const onScroll = () => {
       const r = rowRef.current;
-      if (r) setStuck(r.getBoundingClientRect().top <= NAV_H + 0.5);
+      if (r) setStuck(isStuck(r));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -74,7 +74,6 @@ export function FilterRow<K extends string>({
             tabIndex={value === b.key ? 0 : -1}
             onClick={() => onPick(b.key)}
             data-cuelume-press=""
-            data-cuelume-release=""
           >
             <span className="pub-filter-long">{b.label}</span>
             <span className="pub-filter-short">{b.short ?? b.label}</span>
@@ -104,7 +103,6 @@ export function FilterButton({ onClick, ariaLabel, children, pressed }: {
           aria-expanded={pressed}
           onClick={onClick}
           data-cuelume-press=""
-          data-cuelume-release=""
         >
           {children}
         </button>

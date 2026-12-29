@@ -161,4 +161,4 @@
 .fo-empty p { margin-bottom: 14px; }
 
 /* the row of tabs as it comes, before the script knows that this is a phone: as high as it will be */
-@media (max-width: 640px) { .pub-filter-seg.section-tabs { height: 36px; } }
+@media (max-width: 640px) { html:not([data-look]) .pub-filter-seg.section-tabs { height: 36px; } }

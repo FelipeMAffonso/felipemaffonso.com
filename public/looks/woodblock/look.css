@@ -1,0 +1,218 @@
+/* Woodblock: carved lines run around the title, the panels and one bold sign, and everything turns into the next thing. Every rule begins with
+   html[data-look="woodblock"], so it does nothing in another look. The print is drawn by components/look/woodblock/Ground.tsx, which reads the --wb colors. */
+@font-face { font-family: "Zen Antique"; src: url("zen-antique.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kaisei Tokumin"; src: url("kaisei-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0-2025, U+2027-10FFFF; }
+@font-face { font-family: "Kaisei Tokumin"; src: url("kaisei-700.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0-2025, U+2027-10FFFF; }
+
+/* ---------- colors: paper, indigo, and four inks for the signs; at night the block is printed in reverse ---------- */
+html[data-look="woodblock"] { --wb-press: #b93420; --wb-paper: #f1e7d3; --wb-panel: #fbf5e8; --wb-ink: #1b2d49; --wb-title: #1b2d49; --wb-red: #d23f28; --wb-ochre: #d99a2b; --wb-pine: #2f7461; --wb-plum: #7b3d63; --wb-sun: #d23f28; --wb-words: #a62d1a; --wb-soft: #4b5a73; --wb-on: #fbf5e8; }
+html[data-look="woodblock"].dark { --wb-paper: #0d182c; --wb-panel: #15233c; --wb-ink: #f0e4cb; --wb-title: #f0e4cb; --wb-red: #e0523a; --wb-ochre: #e6ad45; --wb-pine: #4d9e87; --wb-plum: #b46a97; --wb-sun: #f3e6c4; --wb-words: #ff9a85; --wb-soft: #b9c0cd; --wb-on: #0d182c; }
+html[data-look="woodblock"] {
+  --focus-ring: var(--wb-red);
+  --bg: var(--wb-paper); --surface: var(--wb-panel); --surface-1: var(--wb-panel); --surface-2: var(--wb-paper); --surface-3: var(--wb-panel); --surface-4: var(--wb-panel); --surface-5: var(--wb-panel); --surface-6: var(--wb-panel);
+  --text: var(--wb-ink); --text-secondary: var(--wb-ink); --text-dim: var(--wb-soft);
+  --coral: var(--wb-red); --coral-dark: var(--wb-words); --coral-text: var(--wb-words); --coral-text-hover: var(--wb-ink); --coral-tint: transparent; --coral-tint-strong: transparent; --coral-ring: var(--wb-red);
+  --border: var(--wb-ink); --border-light: var(--wb-ink); --border-strong: var(--wb-ink);
+  --shadow-card: none; --shadow-panel: none; --shadow-cover: none; --shadow-nav: none; --hover-wash: transparent;
+  --font-geist-sans: "Kaisei Tokumin", Georgia, serif;
+  --radius-btn: 2px; --radius-card: 3px; --radius-pill: 2px;
+  --wb-cut: cubic-bezier(0.23, 1, 0.32, 1); --wb-side: 48px; --wb-big: clamp(60px, min(10.3vw, 21vh), 210px); --wb-under: calc(64px + 4vh + var(--wb-big) * 1.1); --wb-sign: min(35vw, 62vh, calc(100vh - var(--wb-under) - 34px)); /* under: where the title ends; the large thing begins below it, also in a low window */
+}
+html[data-look="woodblock"] body { font-family: "Kaisei Tokumin", Georgia, serif; background: var(--wb-paper); color: var(--wb-ink); }
+html[data-look="woodblock"] ::selection { background: var(--wb-ochre); color: #1b2d49; }
+html[data-look="woodblock"] :focus-visible { outline: 3px solid var(--wb-red); outline-offset: 4px; box-shadow: none; }
+html[data-look="woodblock"] .wb-ground { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+html[data-look="woodblock"]:not([data-wb-live]) .wb-ground { visibility: hidden; } /* a canvas without a picture is black: until the first print the paper itself is seen (first_seconds.py) */
+html[data-look="woodblock"] :is(.page-strip, .footer-led, .dither-card) { display: none; }
+html[data-look="woodblock"] :is(.nav-name, .hero-name, .page-banner-title h1, .section-title, .subsection-title, .contact-block h3) { font-family: "Zen Antique", Georgia, serif; font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+/* ---------- the menu ---------- */
+html[data-look="woodblock"] .nav-bar, html[data-look="woodblock"] .nav-bar.scrolled { background: var(--wb-panel); backdrop-filter: none; border: 0; border-bottom: 2.5px solid var(--wb-ink); box-shadow: none; }
+html[data-look="woodblock"] .nav { max-width: none; padding: 0 var(--wb-side); }
+html[data-look="woodblock"] .nav-name { font-size: 21px; white-space: nowrap; }
+html[data-look="woodblock"] .nav-links { gap: 8px; }
+html[data-look="woodblock"] .nav-links a { padding: 8px 14px; font-size: 16.5px; font-weight: 700; color: var(--wb-ink); border-radius: 2px; transition: background 0.18s, color 0.18s; }
+html[data-look="woodblock"] .nav-links a::after { display: none; }
+html[data-look="woodblock"] .nav-glyph { display: none; }
+html[data-look="woodblock"] .nav-links a:hover { background: color-mix(in srgb, var(--wb-ink) 12%, transparent); }
+html[data-look="woodblock"] .nav-links a.active { background: var(--wb-ink); color: var(--wb-on); }
+html[data-look="woodblock"] .nav-links a:active { background: var(--wb-press); color: #fbf5e8; }
+html[data-look="woodblock"] .icon-btn { width: 40px; height: 40px; border: 0; border-radius: 2px; background: none; color: var(--wb-ink); }
+html[data-look="woodblock"] .icon-btn:hover { background: color-mix(in srgb, var(--wb-ink) 12%, transparent); }
+html[data-look="woodblock"] .icon-btn .theme-icon-face, html[data-look="woodblock"] .theme-toggle:hover .theme-icon-face { color: inherit; }
+html[data-look="woodblock"] .look-window { border: 2.5px solid var(--wb-ink); border-radius: 3px; background: var(--wb-panel); box-shadow: none; }
+
+/* ---------- the title: printed by the canvas, letter by letter; these words are for the reader and the search ---------- */
+html[data-look="woodblock"] :is(.hero-name, .page-banner-title h1) { margin: 0; font-size: calc(var(--wb-big) * var(--wb-fit, 1)); line-height: 1.1; white-space: nowrap; color: var(--wb-title); }
+html[data-look="woodblock"][data-wb-live] :is(.hero-name, .page-banner-title h1) { color: transparent; animation: none; opacity: 1; }
+html[data-look="woodblock"] .page-banner { margin: 0; padding: calc(64px + 4vh) var(--wb-side) 0; background: none; border: 0; }
+html[data-look="woodblock"] .page-banner-title { max-width: none; margin: 0; padding: 0; z-index: auto; }
+
+/* ---------- a panel: paper with a cut edge, a second thin line inside it ---------- */
+html[data-look="woodblock"] :is(.hero-bio, .pub-entry, .contact-block, .wb-plain) { position: relative; background: var(--wb-panel); border: 2.5px solid var(--wb-ink); border-radius: 3px; }
+html[data-look="woodblock"] :is(.hero-bio, .pub-entry, .contact-block)::after { content: ""; position: absolute; inset: 4px; border: 1px solid var(--wb-ink); border-radius: 1px; pointer-events: none; opacity: 0.55; }
+
+/* ---------- Home ---------- */
+html[data-look="woodblock"] .hero-full { min-height: 100svh; padding: calc(64px + 4vh) var(--wb-side) 48px; display: block; overflow: visible; position: relative; }
+html[data-look="woodblock"] .hero-inner { position: static; z-index: auto; width: 100%; max-width: none; margin: 0; padding: 0; display: block; text-align: left; }
+html[data-look="woodblock"] .hero-header { margin: 0; text-align: left; }
+html[data-look="woodblock"] .hero-title { display: inline-block; margin: 5vh 0 0; padding: 8px 16px; background: var(--wb-ink); color: var(--wb-on); font-size: 17.5px; line-height: 1.35; font-weight: 700; border-radius: 2px; }
+html[data-look="woodblock"] .hero-grid { position: static; display: block; }
+html[data-look="woodblock"] .hero-bio { width: min(620px, 46vw); margin: 22px 0 0; padding: 26px 30px; }
+html[data-look="woodblock"] .hero-bio p { max-width: none; margin: 0; font-size: 18px; line-height: 1.62; font-weight: 400; color: var(--wb-ink); text-align: left; }
+html[data-look="woodblock"] .hero-bio em { color: inherit; }
+html[data-look="woodblock"] .wb-portrait { position: absolute; right: 6vw; bottom: 34px; width: min(40vw, calc(100svh - 64px - 4vh - var(--wb-big) * 1.1 - 60px)); aspect-ratio: 1; height: auto; max-width: none; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; pointer-events: none; }
+html[data-look="woodblock"] .wb-portrait img { width: 100%; height: 100%; opacity: 0; }
+html[data-look="woodblock"][data-wb-flat] .wb-portrait img { opacity: 1; } /* nothing prints him: his photo stands there */
+
+/* ---------- every other page: the sign stands at the right and goes along ---------- */
+html[data-look="woodblock"] .wb-sign { position: fixed; right: 5.5vw; top: max(30vh, calc(var(--wb-under) + 18px)); width: var(--wb-sign); aspect-ratio: 1; pointer-events: none; }
+html[data-look="woodblock"] .page { max-width: none; margin: 0; padding: 5vh calc(var(--wb-sign) + 11vw) 120px var(--wb-side); }
+html[data-look="woodblock"] .section { margin: 0 0 64px; }
+html[data-look="woodblock"] .section-title { display: table; margin: 0 0 26px; padding: 7px 18px 8px; border: 0; background: var(--wb-ink); color: var(--wb-on); font-size: 25px; line-height: 1.2; border-radius: 2px; }
+
+/* ---------- the row of filters: one panel, which stays under the menu ---------- */
+html[data-look="woodblock"] .pub-filter, html[data-look="woodblock"] .pub-filter.stuck { margin: 0 0 30px; padding: 0; background: none; border: 0; top: 76px; pointer-events: none; }
+html[data-look="woodblock"] :is(.pub-filter > *, .fo-line .pub-filter) { pointer-events: auto; }
+html[data-look="woodblock"] .fo-line .pub-filter { margin: 0; }
+html[data-look="woodblock"] .fo-line { width: max-content; max-width: 100%; gap: 6px; padding: 7px; background: var(--wb-panel); border: 2.5px solid var(--wb-ink); border-radius: 3px; pointer-events: auto; }
+/* once it stands under the menu, a board as wide as the list slides out from under the menu behind it, so no line of the list shows around the row */
+html[data-look="woodblock"] .pub-filter:not(.pub-filter-static)::before { content: ""; position: absolute; z-index: -1; inset: -12px -10px -10px; background: var(--wb-panel); border: 2.5px solid var(--wb-ink); border-top: 0; border-radius: 0 0 3px 3px; clip-path: inset(0 0 100% 0); transition: clip-path 0.22s var(--ease-out-quint); }
+html[data-look="woodblock"] .pub-filter.stuck:not(.pub-filter-static)::before { clip-path: inset(0); transition: none; } /* it is there at once: the papers are faster than a board that rolls down */
+html[data-look="woodblock"] .pub-filter.stuck:not(.pub-filter-static) :is(.fo-line, .section-tabs) { border-color: transparent; }
+html[data-look="woodblock"] .pub-filter-seg { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; gap: 6px; }
+html[data-look="woodblock"] .pub-filter-btn { height: 40px; padding: 0 14px; border: 0; border-radius: 2px; background: none; color: var(--wb-ink); font-size: 16px; font-weight: 700; box-shadow: none; }
+html[data-look="woodblock"] .pub-filter-btn:hover, html[data-look="woodblock"] .pub-filter-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--wb-ink) 12%, transparent); color: var(--wb-ink); }
+html[data-look="woodblock"] .pub-filter-btn.on { background: var(--wb-ink); color: var(--wb-on); }
+html[data-look="woodblock"] .pub-filter-btn.on .pub-filter-n { color: inherit; }
+/* a long name of a course takes two lines on a phone, and its button grows with it */
+html[data-look="woodblock"] .fb-filters .pub-filter-seg .pub-filter-btn { height: auto; min-height: 40px; padding-block: 8px; line-height: 1.3; }
+/* Filter with its count, Shuffle and Search in one row down to 360 px */
+@media (max-width: 379.98px) {
+  html[data-look="woodblock"] .fb-sort-row { gap: 6px; }
+  html[data-look="woodblock"] .fb-sort-row .pub-filter-btn { padding: 0 8px; }
+  html[data-look="woodblock"] .fb-sort-row .pub-filter-n { margin-left: 0; }
+}
+html[data-look="woodblock"] .fo-chev { color: inherit; }
+html[data-look="woodblock"] .section-tabs { padding: 0; border: 0; background: none; box-shadow: none; }
+html[data-look="woodblock"] .section-tabs [role="tab"] { min-height: 40px; }
+html[data-look="woodblock"] .section-tabs [role="tab"], html[data-look="woodblock"] .section-tabs [role="tab"] span { font-size: 16px; border-radius: 2px; }
+html[data-look="woodblock"] .section-tabs .bg-active { background: color-mix(in srgb, var(--wb-ink) 14%, transparent); border-radius: 2px; }
+html[data-look="woodblock"] .fo-pop { border: 2.5px solid var(--wb-ink); border-radius: 3px; background: var(--wb-panel); box-shadow: none; }
+html[data-look="woodblock"] :is(.fo-foot, .fo-dialog, .fo-foot button, .fo-pop [data-slot]) { border-radius: 2px; }
+
+/* ---------- one panel for each paper ---------- */
+html[data-look="woodblock"] .pub-list { gap: 26px; }
+html[data-look="woodblock"] .pub-entry { padding: 0; scroll-margin-top: 150px; font-size: 17.5px; line-height: 1.5; transition: border-color 0.2s; }
+html[data-look="woodblock"] .pub-citation { min-height: 116px; margin: 0; padding: 22px max(60px, calc(100% - 998px)) 22px 138px; border-radius: 0; background: none; color: var(--wb-ink); font-size: inherit; font-weight: 400; display: flex; align-items: center; }
+html[data-look="woodblock"] .pub-citation::before { display: none; }
+html[data-look="woodblock"] .pub-citation strong { font-weight: 700; }
+html[data-look="woodblock"] .pub-citation em { font-style: italic; color: inherit; }
+html[data-look="woodblock"] .pub-chevron, html[data-look="woodblock"] .pub-citation:hover .pub-chevron { right: 22px; top: 50%; margin-top: -12px; width: 24px; height: 24px; stroke: var(--wb-ink); stroke-width: 2.6; opacity: 1; }
+/* the spine of the panel: cloth in the color of the paper's sign, and the sign on it as a crest */
+html[data-look="woodblock"] .wb-paper { position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 112px; border-right: 2.5px solid var(--wb-ink); background: var(--wb-red) repeat; pointer-events: none; overflow: hidden; }
+html[data-look="woodblock"] .wb-paper.is-ochre { background-color: var(--wb-ochre); }
+html[data-look="woodblock"] .wb-paper.is-pine { background-color: var(--wb-pine); }
+html[data-look="woodblock"] .wb-paper.is-plum { background-color: var(--wb-plum); }
+html[data-look="woodblock"] .wb-paper b { position: absolute; left: 12px; top: 15px; width: 86px; height: 86px; border-radius: 50%; border: 2.5px solid var(--wb-ink); background: var(--wb-panel); transition: transform 0.55s var(--wb-cut); }
+html[data-look="woodblock"] .pub-entry:hover .wb-paper b, html[data-look="woodblock"] .pub-entry.open .wb-paper b { transform: rotate(-9deg) scale(1.05); }
+html[data-look="woodblock"] .wb-paper i { position: absolute; inset: 13px; background: var(--wb-red); mask-size: 100% 100%; -webkit-mask-size: 100% 100%; }
+html[data-look="woodblock"] .wb-paper .is-ochre { background: var(--wb-ochre); }
+html[data-look="woodblock"] .wb-paper .is-pine { background: var(--wb-pine); }
+html[data-look="woodblock"] .wb-paper .is-plum { background: var(--wb-plum); }
+html[data-look="woodblock"] .pub-citation:active + .wb-paper b, html[data-look="woodblock"] .pub-entry:has(.pub-citation:active) .wb-paper b { transform: scale(0.9); transition-duration: 0.08s; }
+/* an award has a narrow spine and no crest */
+html[data-look="woodblock"] .pub-entry:not([id^="pub-"]) .pub-citation { padding-left: 50px; padding-right: max(60px, calc(100% - 910px)); min-height: 84px; }
+html[data-look="woodblock"] .pub-entry:not([id^="pub-"])::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 18px; background: var(--wb-ochre); border-right: 2.5px solid var(--wb-ink); }
+html[data-look="woodblock"] .pub-entry.open { border-color: var(--wb-red); }
+html[data-look="woodblock"] .pub-detail { transition: grid-template-rows 0.4s var(--wb-cut); }
+/* the words of an opened paper stand beside the cloth, where the citation stands */
+html[data-look="woodblock"] .pub-detail-pad { margin: 0; padding: 4px 34px 30px 138px; border: 0; background: none; }
+html[data-look="woodblock"] .pub-entry:not([id^="pub-"]) .pub-detail-pad { padding-left: 50px; }
+html[data-look="woodblock"] .pub-links { gap: 12px; margin: 0 0 24px; }
+html[data-look="woodblock"] .pub-link { min-height: 62px; padding: 9px 18px; border: 2px solid var(--wb-ink); border-radius: 2px; background: var(--wb-panel); color: var(--wb-ink); box-shadow: none; transition: background 0.16s, color 0.16s, transform 0.1s; }
+html[data-look="woodblock"] .pub-link .pub-link-label { font-size: 16.5px; font-weight: 700; color: inherit; }
+html[data-look="woodblock"] .pub-link .pub-link-desc { font-size: 14px; color: inherit; }
+html[data-look="woodblock"] .pub-link:hover { background: var(--wb-ink); color: var(--wb-on); border-color: var(--wb-ink); }
+html[data-look="woodblock"] .pub-link:active { background: var(--wb-press); border-color: var(--wb-press); color: #fbf5e8; transform: scale(0.97); }
+html[data-look="woodblock"] .pub-cover { display: none; }
+html[data-look="woodblock"] .pub-abstract p { max-width: 42em; margin: 0; font-size: 17px; line-height: 1.62; color: var(--wb-ink); }
+
+/* ---------- Teaching, CV, Contact ---------- */
+/* Contact: the panels in one column, the school large beside them at the lower edge of the window, the sun behind it */
+html[data-look="woodblock"] .contact-grid { display: grid; grid-template-columns: 1fr; gap: 22px; width: min(460px, 34vw); }
+html[data-look="woodblock"] .wb-school { position: fixed; right: 0; bottom: 0; width: min(calc(100vw - min(460px, 34vw) - var(--wb-side) + 14px), 172vh); aspect-ratio: 1600 / 550; pointer-events: none; }
+html[data-look="woodblock"] .wb-sun { position: absolute; left: 32%; top: 0; width: 36%; aspect-ratio: 1; margin-top: -15%; }
+html[data-look="woodblock"] .contact-block { padding: 24px 28px; }
+html[data-look="woodblock"] [data-wb-panel] { position: relative; margin-top: 90px; padding: 44px 32px 30px; background: var(--wb-panel); border: 2.5px solid var(--wb-ink); border-radius: 3px; }
+html[data-look="woodblock"] [data-wb-panel]::after { content: ""; position: absolute; inset: 4px; border: 1px solid var(--wb-ink); border-radius: 1px; pointer-events: none; opacity: 0.55; }
+html[data-look="woodblock"] [data-wb-panel] > .section-title { position: absolute; z-index: 1; left: 24px; top: -26px; margin: 0; }
+html[data-look="woodblock"] .subsection-title { margin: 26px 0 12px; font-size: 23px; line-height: 1.25; color: var(--wb-words); }
+html[data-look="woodblock"] .institution-name { margin: 14px 0 4px; font-size: 17.5px; font-weight: 700; color: var(--wb-ink); }
+html[data-look="woodblock"] .course-list { font-size: 16.5px; line-height: 1.62; color: var(--wb-ink); }
+html[data-look="woodblock"] .contact-block h3 { font-size: 23px; color: var(--wb-words); margin: 0 0 14px; }
+html[data-look="woodblock"] .contact-block :is(p, a, li) { font-size: 17px; line-height: 1.55; }
+html[data-look="woodblock"] .cv-intro { display: table; margin: 0 auto 18px; padding: 8px 18px; background: var(--wb-panel); border: 2.5px solid var(--wb-ink); border-radius: 3px; font-size: 17px; }
+html[data-look="woodblock"] .cv-download { padding: 11px 22px; border: 2.5px solid var(--wb-ink); border-radius: 3px; background: var(--wb-ink); color: var(--wb-on); font-size: 17px; font-weight: 700; box-shadow: none; }
+html[data-look="woodblock"] .cv-download svg { stroke: currentColor; }
+html[data-look="woodblock"] .cv-download:hover { background: var(--wb-press); border-color: var(--wb-press); color: #fbf5e8; }
+html[data-look="woodblock"] .page .section-tabs:not(.fo-line .section-tabs) { width: max-content; padding: 7px; border: 2.5px solid var(--wb-ink); border-radius: 3px; background: var(--wb-panel); }
+
+/* the students' comments: each on paper of its own, and their tools on one board, as the filter */
+html[data-look="woodblock"] .fb-controls { width: max-content; max-width: 100%; margin-bottom: 20px; padding: 7px; background: var(--wb-panel); border: 2.5px solid var(--wb-ink); border-radius: 3px; }
+html[data-look="woodblock"] .fb-controls :is(.pub-filter, .pub-filter-static, .fb-sort-row) { margin: 0; }
+html[data-look="woodblock"] .fb-grid { gap: 18px; }
+html[data-look="woodblock"] .fb-grid [data-slot="card"] { background: var(--wb-panel); border: 2.5px solid var(--wb-ink); border-radius: 3px; box-shadow: none; transition: border-color 0.18s; }
+html[data-look="woodblock"] .fb-grid [data-slot="card"]:hover, html[data-look="woodblock"] .fb-grid .fb-open { border-color: var(--wb-red); }
+html[data-look="woodblock"] .fb-quote { font-size: 17px; line-height: 1.55; color: var(--wb-ink); }
+html[data-look="woodblock"] .fb-by-who { font-size: 15.5px; color: var(--wb-ink); }
+html[data-look="woodblock"] :is(.fb-by-meta, .fb-context, .fb-chips-n) { font-size: 14.5px; line-height: 1.4; color: var(--wb-soft); }
+html[data-look="woodblock"] .fb-mark { color: var(--wb-red); }
+html[data-look="woodblock"] .fb-more button { height: 44px; padding: 0 22px; border: 2.5px solid var(--wb-ink); border-radius: 3px; background: var(--wb-ink); color: var(--wb-on); font-size: 16.5px; font-weight: 700; }
+html[data-look="woodblock"] .fb-more button :is(span) { color: inherit; font: inherit; }
+
+/* a window with less room: the cloth ends where the opened part begins, so that the words have the whole width */
+@media (max-width: 1300px) {
+  html[data-look="woodblock"] .pub-detail { position: relative; z-index: 2; background: var(--wb-panel); }
+  html[data-look="woodblock"] .pub-entry.open .pub-detail { border-top: 2.5px solid var(--wb-ink); }
+  html[data-look="woodblock"] .pub-detail-pad, html[data-look="woodblock"] .pub-entry:not([id^="pub-"]) .pub-detail-pad { padding: 22px 28px 28px; }
+  html[data-look="woodblock"] .fb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px) { html[data-look="woodblock"] .fb-grid { grid-template-columns: minmax(0, 1fr) !important; } }
+
+/* ---------- a page goes: the panels close, and those of the next page open ---------- */
+html[data-look="woodblock"] .wb-go { opacity: 0; transition: opacity 0.14s; }
+
+/* ---------- day and night: the carved lines run out of the button, and back into it (components/look/woodblock/night.ts moves them) ---------- */
+html[data-look="woodblock"] .wb-plate { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; background: var(--wb-red); view-transition-name: wb-plate; }
+html[data-look="woodblock"]:is(.wb-dusk, .wb-dawn, .look-changing)::view-transition-group(*) { animation: none; }
+html[data-look="woodblock"]:is(.wb-dusk, .wb-dawn, .look-changing)::view-transition-old(*), html[data-look="woodblock"]:is(.wb-dusk, .wb-dawn, .look-changing)::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+html[data-look="woodblock"].wb-dawn::view-transition-old(root) { z-index: 1; }
+
+@media (max-width: 1000px) {
+  html[data-look="woodblock"] { --wb-side: 20px; --wb-big: 10.6vw; --wb-sign: min(72vw, 420px); }
+  html[data-look="woodblock"] .page-banner { padding-top: 92px; }
+  html[data-look="woodblock"] .wb-school { position: relative; width: calc(100% + 2 * var(--wb-side)); margin: calc(40px + 15vw) calc(-1 * var(--wb-side)) -42px; }
+  html[data-look="woodblock"] .contact-grid { width: 100%; }
+  html[data-look="woodblock"] .wb-sign { position: relative; right: auto; top: auto; display: block; margin: 40px auto 34px; }
+  html[data-look="woodblock"] .page { padding: 0 var(--wb-side) 90px; }
+  html[data-look="woodblock"] .hero-full { padding: 92px var(--wb-side) 40px; }
+  html[data-look="woodblock"] .hero-title { margin-top: 26px; font-size: 16px; }
+  html[data-look="woodblock"] .hero-grid { display: flex; flex-direction: column; }
+  html[data-look="woodblock"] .wb-portrait { position: relative; right: auto; bottom: auto; width: min(78vw, 460px); margin: 64px auto 38px; }
+  html[data-look="woodblock"] .hero-bio { width: 100%; margin: 0; padding: 22px; }
+  html[data-look="woodblock"] .hero-bio p { font-size: 17px; }
+  html[data-look="woodblock"] .pub-list { gap: 20px; }
+  html[data-look="woodblock"] .pub-entry { font-size: 16.5px; }
+  html[data-look="woodblock"] .pub-citation { padding: 18px 48px 18px 84px; }
+  html[data-look="woodblock"] .pub-chevron, html[data-look="woodblock"] .pub-citation:hover .pub-chevron { right: 14px; width: 22px; height: 22px; margin-top: -11px; }
+  html[data-look="woodblock"] .wb-paper { width: 66px; }
+  html[data-look="woodblock"] .wb-paper b { left: 6px; top: 14px; width: 52px; height: 52px; border-width: 2px; }
+  html[data-look="woodblock"] .wb-paper i { inset: 8px; }
+  html[data-look="woodblock"] .pub-entry:not([id^="pub-"]) .pub-citation { padding-left: 38px; min-height: 0; }
+  html[data-look="woodblock"] .pub-detail-pad, html[data-look="woodblock"] .pub-entry:not([id^="pub-"]) .pub-detail-pad { padding: 20px 20px 24px; }
+}
+
+/* the name leaves room for the menu button on narrow phones */
+@media (max-width: 379.98px) { html[data-look="woodblock"] .nav-name { font-size: 19px; } }
+@media (max-width: 345px) { html[data-look="woodblock"] .nav-name { font-size: 15px; } }

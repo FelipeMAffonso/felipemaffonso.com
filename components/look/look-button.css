@@ -1,0 +1,149 @@
+/* The theme button and its small window. It stands in every look, so it takes the look's own colors. */
+.look-switch { display: contents; }
+/* after its call (here.ts) the button keeps an orange light until somebody presses it */
+.look-button[data-glows] svg { filter: drop-shadow(0 0 3px #ff7a2f) drop-shadow(0 0 7px rgb(255 122 47 / 0.75)); }
+html:not([data-look]) .look-button[data-glows] { color: #c4501c; }
+html:not([data-look]).dark .look-button[data-glows] { color: #ffa066; }
+.look-window {
+  position: fixed;
+  inset: 72px max(16px, calc((100vw - 1400px) / 2)) auto auto;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.16);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.18s, transform 0.24s var(--ease-out-quint), display 0.24s allow-discrete, overlay 0.24s allow-discrete;
+}
+.look-window:popover-open { opacity: 1; transform: none; }
+/* a browser without popovers (Safari before 17) sees a plain box, which was there unseen, over the page, and took its presses */
+@supports not selector(:popover-open) { .look-window { display: none; } .look-window.is-open { display: block; z-index: 940; opacity: 1; transform: none; } }
+@starting-style { .look-window:popover-open { opacity: 0; transform: translateY(-6px) scale(0.97); } }
+.look-window fieldset { border: 0; margin: 0; padding: 0; }
+.look-window legend { padding: 0 2px 12px; font-size: 15px; font-weight: 600; }
+.look-choices { display: grid; grid-template-columns: repeat(4, 128px); gap: 16px 14px; }
+.look-choice { position: relative; display: block; cursor: pointer; text-align: center; }
+.look-choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.look-name { display: block; padding-top: 7px; font-size: 14px; color: var(--text-secondary); }
+.look-choice input:checked ~ .look-name { color: var(--text); font-weight: 600; }
+
+.look-piece {
+  position: relative;
+  display: block;
+  width: 128px;
+  height: 92px;
+  overflow: hidden;
+  border-radius: 12px;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s, transform 0.3s var(--ease-out-quint);
+}
+.look-choice:hover .look-piece { transform: scale(1.03); }
+.look-choice input:checked ~ .look-piece { outline-color: var(--text); }
+.look-choice input:focus-visible ~ .look-piece { outline-color: #5b9bff; outline-width: 3px; }
+/* a look that is on its way: a line runs along the foot of its piece, only when it takes longer than a fifth of a second */
+.look-choice input[aria-busy] ~ .look-piece::after { content: ""; position: absolute; left: 0; bottom: 0; width: 40%; height: 4px; border-radius: 2px; background: #5b9bff; opacity: 0; animation: look-comes 1.1s 0.2s ease-in-out infinite; }
+@keyframes look-comes { from { opacity: 1; transform: translateX(-100%); } to { opacity: 1; transform: translateX(250%); } }
+.look-piece b { position: absolute; left: 14px; top: 12px; font-size: 30px; line-height: 1; color: #1a1a1a; }
+.look-piece i { position: absolute; }
+
+.look-piece-site { background: #f8f9fa; box-shadow: inset 0 0 0 1px #e5e7ea; }
+.look-piece-site b { font: 500 30px/1 GeistSans, "GeistSans Fallback", sans-serif; } /* by name: a look gives --font-geist-sans its own letters */
+.look-piece-site i { width: 6px; height: 6px; border-radius: 50%; background: #da7756; animation: look-drift 5s ease-in-out infinite alternate; }
+.look-piece-site i:nth-of-type(1) { left: 74px; top: 24px; }
+.look-piece-site i:nth-of-type(2) { left: 104px; top: 58px; animation-duration: 7s; }
+.look-piece-site i:nth-of-type(3) { left: 46px; top: 70px; animation-duration: 6s; }
+
+/* the pieces of the other looks are in components/look/<id>/piece.css; these two movements are for all of them */
+@keyframes look-drift { to { transform: translate(-8px, 6px); } }
+@keyframes look-turn { 0%, 30% { transform: none; } 60%, 100% { transform: rotate(180deg); } }
+
+/* --coral is a look's color for surfaces, --coral-text its color for words. Under the pointer the Original colors words with the first; a look takes the
+   second. It is said on the link itself, so that a card with its own --coral-text gives its own (scripts/themes/hover_contrast.py reads them all). */
+:where(html[data-look]) :where(a, button) { --under-pointer: var(--coral-text); }
+
+/* a page opened directly in a look: it waits under the ground color until the look is whole (lib/looks.ts, Dress.tsx), and its own entrance begins then */
+html.look-wait body { opacity: 0; }
+html.look-wait body :where(*, ::before, ::after) { animation-play-state: paused !important; }
+
+/* a change of look: the new one grows as a circle out of the button */
+.look-changing::view-transition-old(root) { animation: none; }
+.look-changing::view-transition-new(root) { animation: look-open 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both; mix-blend-mode: normal; }
+/* who asked for less motion sees the new look fade in, without the circle (a rule for "every element" does not reach this picture, which the browser makes itself) */
+@media (prefers-reduced-motion: reduce) { .look-changing::view-transition-new(root) { animation: look-fade 0.3s ease-out both !important; } }
+@keyframes look-fade { from { opacity: 0; } }
+/* the new look stands in its own colors at once, without the site's own fades from the old ones */
+html.look-changing :where(body, body *):not(.look-switch, .look-switch *) { transition: none !important; }
+@keyframes look-open {
+  from { clip-path: circle(0 at var(--look-x) var(--look-y)); }
+  to { clip-path: circle(var(--look-r) at var(--look-x) var(--look-y)); }
+}
+
+/* what a look draws behind and over the page (Dress.tsx, LookLayers) */
+.look-ground { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.look-over { position: fixed; inset: 0; z-index: 900; overflow: hidden; pointer-events: none; }
+
+@media (max-width: 640px) {
+  /* three beside each other, so that all of them are seen at once; a sample is drawn for 128 by 92 and is made smaller as a whole */
+  .look-window { inset: 72px 12px auto 12px; width: auto; max-height: calc(100dvh - 90px); overflow: auto; }
+  .look-choices { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 14px 8px; }
+  .look-piece { zoom: 0.83; }
+}
+@media (max-width: 385px) { .look-piece { zoom: 0.75; } }
+@media (max-width: 345px) { .look-piece { zoom: 0.66; } }
+
+/* The top bar on narrow phones: a theme's letters of the name are larger than the Original's, and the menu button had left the window (narrow.py). */
+@media (max-width: 379.98px) {
+  html[data-look] .nav { padding: 0 14px; }
+  html[data-look] .nav-right { gap: 4px; }
+}
+
+/* The smallest phones (320 px), the Original too: with the fourth button its name had broken into two lines, and in three themes it touched the first button. */
+@media (max-width: 339.98px) {
+  .nav { padding: 0 12px; }
+  .nav-right, html[data-look] .nav-right { gap: 3px; }
+  .nav-name { white-space: nowrap; }
+}
+
+/* An iPad that is held upright, and every window between the phone's menu and 960 px: the name, five links and three buttons stand in one line. The little signs
+   before the links go, and so does some of the room between them (scripts/themes/menu_widths.py reads twenty widths in every look). */
+html[data-look] .nav-name { white-space: nowrap; }
+@media (min-width: 769px) and (max-width: 960px) {
+  html[data-look] .nav.nav { padding-inline: 20px; gap: 10px; }
+  html[data-look] .nav .nav-links { gap: 2px; }
+  html[data-look] .nav .nav-links a { padding-inline: 9px; }
+  html[data-look] .nav .nav-links .nav-glyph { display: none; }
+  html[data-look] .nav .nav-right { gap: 2px; }
+}
+
+/* Four buttons of an opened paper stand two by two, never three and one (buttons_check.py). A theme in which all four fit in one row says so itself. */
+@media (min-width: 600px) { html[data-look] :where(.pub-links:has(.pub-link:nth-child(4):last-child)) { display: grid; grid-template-columns: repeat(2, max-content); } }
+
+/* The search field of the students' comments: the box around it has the ring, not the field in it. Every look says how a focused thing is marked, and that
+   rule had also reached the field, where the box cut the ring into two brackets (scripts/themes/search_field.py). A look may give the box a ring of its own. */
+html[data-look] .pub-filter-input:focus-visible { outline: 0; box-shadow: none; }
+html[data-look] :where(.pub-filter-search.open:has(.pub-filter-input:focus-visible)) { outline: 3px solid var(--focus-ring, var(--text)); outline-offset: 2px; }
+
+/* The ring of a button in the filter row and of a student's comment lies inside it: the row can scroll sideways and the card is cut at its edge, so what stands
+   out of them is cut away, and a ring outside was not seen at all (scripts/themes/ring_check.py). A look whose row cuts nothing may move it out again. */
+html[data-look] .pub-filter-seg :focus-visible { outline-offset: -3px; }
+html[data-look] .fb-click > :focus-visible { outline-offset: -5px; }
+/* the tabs' own thin ring: every look rings the pressed tab itself, and the two lay beside each other */
+html[data-look] .section-tabs .pointer-events-none.z-20.border { display: none; }
+
+/* The journal covers belong to the Original (Felipe, Dec 27, 2026:"the original journal covers can go away in the non original themes"). Hidden and lazy, they are not fetched. */
+html[data-look] .pub-cover { display: none !important; }
+
+/* No text ends with one lone word, and "382-400" is not broken over two lines when the line above has room to give */
+:where(html[data-look]) :where(.pub-citation, .pub-citation *, .pub-abstract p, .hero-bio p, .fb-quote, .contact-block p, .award-text p) { text-wrap: pretty; }
+
+/* An empty box of a list is only its edge, so in every theme the edge has the color of the words, a little lighter (scripts/themes/box_edges.py asks for 3 to 1). */
+html[data-look] [role="checkbox"][aria-checked="false"] .border-solid { border-color: color-mix(in srgb, var(--text) 62%, transparent); }
+html[data-look] [role="checkbox"][aria-checked="false"]:hover .border-solid { border-color: var(--text); }
+
+/* in high contrast there is no theme (LookProvider.tsx), so there is nothing to choose */
+@media (forced-colors: active) { .look-switch { display: none; } }

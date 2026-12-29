@@ -13,14 +13,13 @@ import { Fragment, useState, type ReactNode } from "react";
 import { Award, Layers, MessageSquareQuote, Presentation } from "lucide-react";
 import { SectionTabs } from "@/components/SectionTabs";
 import { StudentFeedback } from "@/components/StudentFeedback";
+import { rowTop } from "@/components/row-top";
 
 /* the icon for each section: a stack for All, a ribbon for Awards, a presentation board for Courses,
    a speech bubble with a quote for Comments */
 const ICONS: Record<string, typeof Layers> = { all: Layers, awards: Award, courses: Presentation, feedback: MessageSquareQuote };
 
 export interface TeachingSection { key: string; label: string; short?: string; n?: number; content: ReactNode; feedback?: boolean }
-
-const NAV_H = 64;
 
 export function TeachingSections({ sections }: { sections: TeachingSection[] }) {
   const [section, setSection] = useState("all");
@@ -34,7 +33,7 @@ export function TeachingSections({ sections }: { sections: TeachingSection[] }) 
     const bar = document.querySelector<HTMLElement>(".pub-filter:not(.pub-filter-static)");
     const first = bar?.nextElementSibling as HTMLElement | null;
     if (bar && first) {
-      const top = first.getBoundingClientRect().top + window.scrollY - NAV_H - bar.offsetHeight - 8;
+      const top = first.getBoundingClientRect().top + window.scrollY - rowTop(bar) - bar.offsetHeight - 8;
       // "instant", not "auto": the site sets scroll-behavior smooth, which turned "auto" into a
       // long glide that the section switch landed in the middle of
       if (window.scrollY > top) window.scrollTo({ top, behavior: "instant" });

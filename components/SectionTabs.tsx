@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { Tabs, TabsItem } from "@/components/ui/tabs";
 import { FluidProvider } from "@/lib/fluid-provider";
+import { isStuck } from "./row-top";
 
 export type SectionTab<K extends string> = {
   key: K;
@@ -19,7 +20,6 @@ export type SectionTab<K extends string> = {
   n?: number;
 };
 
-const NAV_H = 64;
 
 /* On a phone (640px and narrower) the tabs take Fluid's compact size and the chosen tab its short name,
    so the Publications row (Journal, Year and these tabs) fits one line (Felipe 2026-11-15: "how do we
@@ -46,7 +46,7 @@ export function SectionTabs<K extends string>({ items, value, onPick, ariaLabel,
     if (!sticky) return;
     const onScroll = () => {
       const r = rowRef.current;
-      if (r) setStuck(r.getBoundingClientRect().top <= NAV_H + 0.5);
+      if (r) setStuck(isStuck(r));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

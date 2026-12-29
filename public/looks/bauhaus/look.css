@@ -1,0 +1,311 @@
+/* Bauhaus: a stage with eleven flat players, few and small words beside it. Every rule begins with html[data-look="bauhaus"], so it does nothing in
+   another look. The stage is drawn by components/look/bauhaus/Ground.tsx, which reads the --bh colors of this sheet. */
+@font-face { font-family: "Zirkel"; src: url("zirkel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("worksans.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("worksans-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@property --bh-hand { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* ---------- colors: cream, black and the three; at night the stage is black and the black players are cream ---------- */
+html[data-look="bauhaus"] { --bh-paper: #f0e9d8; --bh-tile: #e4dbc4; --bh-ink: #151311; --bh-red: #cf2a1c; --bh-blue: #1f4a9e; --bh-yellow: #f2b51d; --bh-words: #a81f13; --bh-soft: #57503f; --bh-on: #fffaf0; --bh-lit: #fffaf0; --bh-g-ink: #151311; --bh-g-red: #cf2a1c; --bh-g-blue: #1f4a9e; --bh-g-yellow: #f2b51d; --bh-g-dark: #151311; --bh-g-light: #fffaf0; }
+html[data-look="bauhaus"].dark { --bh-paper: #11100e; --bh-tile: #211f1b; --bh-ink: #f0e9d8; --bh-red: #d43122; --bh-blue: #3266cf; --bh-yellow: #f5bd2b; --bh-words: #ff8a78; --bh-soft: #b5ab95; --bh-lit: #000; --bh-g-ink: #fff1d6; --bh-g-red: #ff3d28; --bh-g-blue: #2f6bff; --bh-g-yellow: #ffc423; --bh-g-dark: #3d372e; --bh-g-light: #fff1d6; }
+html[data-look="bauhaus"] {
+  --focus-ring: var(--bh-red);
+  --bg: var(--bh-paper); --surface: var(--bh-paper); --surface-1: var(--bh-paper); --surface-2: var(--bh-tile); --surface-3: var(--bh-paper); --surface-4: var(--bh-paper);
+  --surface-5: var(--bh-paper); --surface-6: var(--bh-paper);
+  --text: var(--bh-ink); --text-secondary: var(--bh-ink); --text-dim: var(--bh-soft);
+  --coral: var(--bh-red); --coral-dark: var(--bh-words); --coral-text: var(--bh-words); --coral-text-hover: var(--bh-ink);
+  --coral-tint: transparent; --coral-tint-strong: transparent; --coral-ring: var(--bh-red);
+  --border: var(--bh-ink); --border-light: var(--bh-tile); --border-strong: var(--bh-ink);
+  --shadow-card: none; --shadow-panel: none; --shadow-cover: none; --shadow-nav: none; --hover-wash: transparent;
+  --font-geist-sans: "Work Sans", Arial, sans-serif;
+  --radius-btn: 0px; --radius-card: 0px; --radius-pill: 0px;
+  --bh-step: cubic-bezier(0.8, 0, 0.2, 1);
+  --bh-side: min(38vw, 100vh - 112px);
+  --bh-wait: 0s;
+}
+html[data-look="bauhaus"][data-bh-turn] { --bh-wait: 0.02s; }
+html[data-look="bauhaus"] body { font-family: "Work Sans", Arial, sans-serif; background: var(--bh-paper); color: var(--bh-ink); }
+html[data-look="bauhaus"] ::selection { background: var(--bh-yellow); color: #151311; }
+html[data-look="bauhaus"] :focus-visible { outline: 3px solid var(--bh-red); outline-offset: 4px; border-radius: 0; box-shadow: none; }
+html[data-look="bauhaus"] .bh-ground { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+html[data-look="bauhaus"] .page-strip, html[data-look="bauhaus"] .footer-led { display: none; }
+html[data-look="bauhaus"] :is(.nav-name, .nav-links a, .hero-name, .page-banner-title h1, .section-title, .subsection-title, .contact-block h3, .pub-link-label, .cv-download) { font-family: "Zirkel", "Work Sans", Arial, sans-serif; font-weight: 700; letter-spacing: 0; }
+
+/* ---------- the menu: words, a black board under the open page ---------- */
+html[data-look="bauhaus"] .nav-bar, html[data-look="bauhaus"] .nav-bar.scrolled { background: var(--bh-paper); backdrop-filter: none; border: 0; box-shadow: none; }
+html[data-look="bauhaus"] .nav { padding: 0 40px; }
+html[data-look="bauhaus"] .nav-name { white-space: nowrap; font-size: 20px; }
+html[data-look="bauhaus"] .nav-links { gap: 30px; }
+html[data-look="bauhaus"] .nav-links a { position: relative; padding: 12px 0; font-size: 17px; color: var(--bh-ink); }
+html[data-look="bauhaus"] .nav-glyph { display: none; }
+html[data-look="bauhaus"] .nav-links a::after { content: ""; display: block; position: absolute; left: 0; right: 0; bottom: 3px; height: 6px; width: auto; border-radius: 0; background: var(--bh-red); animation: none; opacity: 1; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.22s var(--bh-step); }
+html[data-look="bauhaus"] .nav-links a:hover::after { transform: scaleX(1); }
+html[data-look="bauhaus"] .nav-links a.active::after, html[data-look="bauhaus"] .nav-links:hover a.active::after { background: var(--bh-ink); transform: scaleX(1); }
+html[data-look="bauhaus"] .nav-links a:active::after { border-radius: 6px; }
+html[data-look="bauhaus"] .icon-btn { width: 40px; height: 40px; border: 0; border-radius: 0; background: none; color: var(--bh-ink); transition: border-radius 0.22s var(--bh-step), background 0.2s; }
+html[data-look="bauhaus"] .icon-btn:hover { background: var(--bh-yellow); color: #151311; border-radius: 0 20px 20px 0; }
+html[data-look="bauhaus"] .icon-btn:active { border-radius: 20px; }
+html[data-look="bauhaus"] .icon-btn .theme-icon-face, html[data-look="bauhaus"] .theme-toggle:hover .theme-icon-face { color: inherit; }
+html[data-look="bauhaus"] .look-window { border: 0; border-radius: 0; background: var(--bh-paper); box-shadow: 0 0 0 4px var(--bh-ink); }
+html[data-look="bauhaus"] .look-piece { border-radius: 0; }
+
+/* ---------- Home: the stage on the left, the words on the right ---------- */
+html[data-look="bauhaus"] .hero-full { min-height: 100svh; padding: 64px 0 0; display: flex; align-items: center; overflow: visible; }
+html[data-look="bauhaus"] .hero-inner { z-index: auto; width: 100%; max-width: none; margin: 0; padding: 20px 40px 40px calc(54vw + 12px); display: block; text-align: left; }
+html[data-look="bauhaus"] .hero-header { margin: 0; text-align: left; }
+html[data-look="bauhaus"] .hero-name { margin: 0 0 0 -3px; max-width: 6em; font-size: clamp(52px, 6.4vw, 104px); line-height: 0.98; color: var(--bh-ink); }
+html[data-look="bauhaus"] .hero-title { margin: 26px 0 0; font-size: 18px; line-height: 1.35; font-weight: 600; color: var(--bh-ink); }
+html[data-look="bauhaus"] .hero-grid { display: block; }
+html[data-look="bauhaus"] .hero-bio { margin-top: 20px; }
+html[data-look="bauhaus"] .hero-bio p { max-width: 560px; font-size: 17px; line-height: 1.55; font-weight: 400; color: var(--bh-ink); text-align: left; }
+html[data-look="bauhaus"] .bh-portrait { position: absolute; left: 28px; top: 92px; width: 50vw; max-width: none; height: calc(100svh - 140px); margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; pointer-events: none; }
+html[data-look="bauhaus"] .bh-portrait img { width: 100%; height: 100%; opacity: 0; }
+
+/* ---------- every other page: the words on the left, the stage on the right ---------- */
+html[data-look="bauhaus"] .bh-stage { display: none; }
+html[data-look="bauhaus"] .page-banner { margin: 0; padding: calc(64px + 7vh) calc(var(--bh-side) + 80px) 0 40px; }
+html[data-look="bauhaus"] .page-banner-title { max-width: none; margin: 0; padding: 0; z-index: auto; }
+html[data-look="bauhaus"] .page-banner-title h1 { margin: 0 0 0 -3px; font-size: clamp(46px, 5.4vw, 88px); line-height: 1.04; color: var(--bh-ink); }
+html[data-look="bauhaus"] .page { max-width: none; margin: 0; padding: 26px calc(var(--bh-side) + 80px) 110px 40px; }
+html[data-look="bauhaus"] .section { margin: 0 0 72px; }
+html[data-look="bauhaus"] .section-title { margin: 0 0 26px; padding: 0 0 0 40px; border: 0; position: relative; font-size: 30px; line-height: 1.1; text-transform: none; color: var(--bh-ink); }
+html[data-look="bauhaus"] .section-title::before { content: ""; position: absolute; left: 0; top: 2px; width: 27px; height: 27px; background: var(--bh-red); }
+html[data-look="bauhaus"] .section:nth-of-type(3n + 2) .section-title::before { border-radius: 50%; background: var(--bh-blue); }
+html[data-look="bauhaus"] .section:nth-of-type(3n) .section-title::before { background: var(--bh-yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* ---------- the row of filters ---------- */
+html[data-look="bauhaus"] .pub-filter { margin: 0 -10px 20px; padding: 10px; background: var(--bh-paper); border: 0; }
+html[data-look="bauhaus"] .pub-filter-static { padding: 0; margin: 0; position: static; }
+html[data-look="bauhaus"] .fo-line { gap: 12px; }
+html[data-look="bauhaus"] .pub-filter-seg { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; gap: 12px; }
+html[data-look="bauhaus"] .pub-filter-btn { height: 44px; padding: 0 14px; border: 0; border-radius: 0; background: var(--bh-tile); color: var(--bh-ink); font-size: 16px; font-weight: 500; transition: border-radius 0.22s var(--bh-step); }
+html[data-look="bauhaus"] .pub-filter-btn:hover, html[data-look="bauhaus"] .pub-filter-btn[aria-expanded="true"] { background: var(--bh-tile); border-radius: 0 22px 22px 0; color: var(--bh-ink); }
+html[data-look="bauhaus"] .pub-filter-btn.on { background: var(--bh-ink); color: var(--bh-paper); }
+html[data-look="bauhaus"] .pub-filter-btn.on .pub-filter-n { color: inherit; }
+/* a chosen filter is a black tile, as the opened Filter is; the frame that slides behind it is not needed */
+html[data-look="bauhaus"] .fb-filters .pub-filter-btn[aria-pressed="true"] { background: var(--bh-ink); color: var(--bh-paper); }
+html[data-look="bauhaus"] .fb-filters .pub-filter-btn[aria-pressed="true"] .pub-filter-n { color: inherit; }
+html[data-look="bauhaus"] .fb-filters .pub-filter-thumb { display: none; }
+/* a long name of a course takes two lines on a phone, and its button grows with it */
+html[data-look="bauhaus"] .fb-filters .pub-filter-btn { height: auto; min-height: 44px; padding-block: 8px; line-height: 1.3; }
+html[data-look="bauhaus"] .pub-filter-btn:active { border-radius: 22px; }
+html[data-look="bauhaus"] .fo-chev { color: inherit; }
+html[data-look="bauhaus"] .section-tabs [role="tab"] { min-height: 44px; }
+html[data-look="bauhaus"] .section-tabs [role="tab"], html[data-look="bauhaus"] .section-tabs [role="tab"] span { font-size: 16px; border-radius: 0; }
+html[data-look="bauhaus"] .section-tabs .bg-active { background: var(--bh-tile); border-radius: 0; }
+html[data-look="bauhaus"] [role="tab"]:focus-visible { outline-offset: -3px; }
+html[data-look="bauhaus"] .fo-pop { border-radius: 0; background: var(--bh-paper); box-shadow: 0 0 0 4px var(--bh-ink); }
+html[data-look="bauhaus"] .fo-foot { border-top: 0; }
+html[data-look="bauhaus"] .fo-dialog, html[data-look="bauhaus"] .fo-foot button, html[data-look="bauhaus"] .fo-pop [data-slot] { border-radius: 0; }
+
+/* ---------- a list of papers: a small composition, a number, the citation ---------- */
+html[data-look="bauhaus"] .pub-list { gap: 28px; --pw: 128px; }
+html[data-look="bauhaus"] .pub-entry { position: relative; scroll-margin-top: 146px; font-size: 16.5px; line-height: 1.5; }
+html[data-look="bauhaus"] .pub-citation { min-height: var(--pw); margin: 0; padding: 0 40px 0 calc(var(--pw) + 24px); border-radius: 0; background: none; color: var(--bh-ink); font-weight: 400; }
+html[data-look="bauhaus"] .pub-citation::before { content: counter(pub); display: block; margin: 0 0 4px; font: 700 22px/1.1 "Zirkel", "Work Sans", sans-serif; color: var(--bh-ink); }
+html[data-look="bauhaus"] .pub-entry.open .pub-citation::before { color: var(--bh-words); }
+html[data-look="bauhaus"] .pub-citation strong { font-weight: 700; }
+html[data-look="bauhaus"] .pub-citation em, html[data-look="bauhaus"] .hero-bio em { font-style: italic; color: inherit; }
+html[data-look="bauhaus"] .pub-chevron, html[data-look="bauhaus"] .pub-citation:hover .pub-chevron { right: 2px; top: 2px; width: 24px; height: 24px; stroke: var(--bh-ink); stroke-width: 3; stroke-linecap: butt; stroke-linejoin: miter; opacity: 1; transition: transform 0.3s var(--bh-step); }
+html[data-look="bauhaus"] .pub-entry:not(:has(.bh-paper)) .pub-citation { min-height: 0; padding-left: 0; }
+html[data-look="bauhaus"] .bh-paper { position: absolute; z-index: 1; left: 0; top: 0; width: var(--pw); height: var(--pw); background: var(--bh-tile); pointer-events: none; transition: background 0.3s; }
+html[data-look="bauhaus"] .bh-paper svg { display: block; width: 100%; height: 100%; }
+html[data-look="bauhaus"] .bh-paper.is-open { background: var(--bh-lit); }
+html[data-look="bauhaus"] .bh-red { fill: var(--bh-g-red); }
+html[data-look="bauhaus"] .bh-blue { fill: var(--bh-g-blue); }
+html[data-look="bauhaus"] .bh-yellow { fill: var(--bh-g-yellow); }
+html[data-look="bauhaus"] .bh-black { fill: var(--bh-g-ink); }
+html[data-look="bauhaus"] .bh-dark { fill: var(--bh-g-dark); }
+html[data-look="bauhaus"].dark .bh-dark { stroke: var(--bh-g-ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+html[data-look="bauhaus"] .bh-light { fill: var(--bh-g-light); }
+html[data-look="bauhaus"] .bh-white { fill: var(--bh-tile); }
+html[data-look="bauhaus"] .is-open .bh-white { fill: var(--bh-lit); }
+/* two pictures that take turns in a narrow window */
+html[data-look="bauhaus"] .bh-paper path { transition: transform 0.9s var(--bh-step), fill 0.3s 0.3s; }
+
+/* the open paper: its links are colored boards, uncovered one after another on a straight line */
+html[data-look="bauhaus"] .pub-detail { transition: grid-template-rows 0.24s var(--bh-step); }
+html[data-look="bauhaus"] .pub-entry.open .pub-detail { transition-duration: 0.45s; }
+html[data-look="bauhaus"] .pub-detail-pad { margin: 0; padding: 22px 0 26px; border: 0; background: none; }
+html[data-look="bauhaus"] .pub-links { gap: 10px; margin: 0 0 24px; }
+html[data-look="bauhaus"] .pub-link { --c: #cf2a1c; --o: var(--bh-on); min-height: 64px; padding: 9px 26px 9px 16px; border: 0; border-radius: 0; background: var(--c); color: var(--o); box-shadow: none; transition: border-radius 0.22s var(--bh-step); }
+html[data-look="bauhaus"] .pub-link:nth-child(4n + 2) { --c: var(--bh-blue); }
+html[data-look="bauhaus"] .pub-link:nth-child(4n + 3) { --c: var(--bh-yellow); --o: #151311; }
+html[data-look="bauhaus"] .pub-link:nth-child(4n) { --c: var(--bh-ink); --o: var(--bh-paper); }
+html[data-look="bauhaus"] .pub-link-icon, html[data-look="bauhaus"] .pub-link > svg, html[data-look="bauhaus"] .pub-link > img { display: none; }
+html[data-look="bauhaus"] .pub-link .pub-link-label { font-size: 19px; line-height: 1.15; color: var(--o); }
+html[data-look="bauhaus"] .pub-link .pub-link-desc { font-size: 14px; color: var(--o); }
+html[data-look="bauhaus"] .pub-link:hover { background: var(--c); border-radius: 0 32px 32px 0; }
+html[data-look="bauhaus"] .pub-link:active { transform: none; border-radius: 32px; }
+html[data-look="bauhaus"] .pub-entry.open .pub-link { animation: bh-uncover 0.4s var(--bh-step) backwards; }
+html[data-look="bauhaus"] .pub-entry.open .pub-link:nth-child(2) { animation-delay: 0.08s; }
+html[data-look="bauhaus"] .pub-entry.open .pub-link:nth-child(3) { animation-delay: 0.16s; }
+html[data-look="bauhaus"] .pub-entry.open .pub-link:nth-child(4) { animation-delay: 0.24s; }
+html[data-look="bauhaus"] .pub-cover { border: 0; border-radius: 0; width: 128px; margin-right: 24px; }
+html[data-look="bauhaus"] .pub-abstract p { max-width: 38em; font-size: 16.5px; line-height: 1.58; color: var(--bh-ink); }
+
+/* ---------- Teaching, CV, Contact: the scenes are on the stage (scenes.ts) ---------- */
+html[data-look="bauhaus"] .dither-card { display: none; }
+html[data-look="bauhaus"] .bh-spears { appearance: none; display: block; width: min(100% - 80px, 1900px); margin: 0 auto; aspect-ratio: 3.1; padding: 0; border: 0; background: none; cursor: pointer; }
+html[data-look="bauhaus"] .bh-spears:focus-visible { outline-offset: -6px; }
+html[data-look="bauhaus"] .subsection-title { font-size: 21px; }
+html[data-look="bauhaus"] .institution-name { font-size: 17px; font-weight: 700; }
+html[data-look="bauhaus"] .course-list li { font-size: 16.5px; }
+html[data-look="bauhaus"] .course-list li::before { border-radius: 0; background: var(--bh-ink); }
+/* the students' comments: flat boards; two quarters are the quotation mark */
+html[data-look="bauhaus"] .fb-grid { gap: 14px; }
+html[data-look="bauhaus"] .fb-grid > * { border: 0; border-radius: 0; box-shadow: none; }
+html[data-look="bauhaus"] .fb-grid > .fb-click { --c: var(--bh-red); background: var(--bh-tile); }
+html[data-look="bauhaus"] .fb-grid > .fb-click:nth-child(3n) { --c: var(--bh-blue); }
+html[data-look="bauhaus"] .fb-grid > .fb-click:nth-child(3n + 1) { --c: var(--bh-yellow); }
+html[data-look="bauhaus"] .fb-grid > .fb-click.fb-open { background: var(--bh-lit); }
+html[data-look="bauhaus"].dark .fb-grid > .fb-click.fb-open { background: var(--bh-tile); }
+@media (hover: hover) { html[data-look="bauhaus"] .fb-grid > .fb-click:not(.fb-open):hover { background: color-mix(in srgb, var(--bh-ink) 9%, var(--bh-tile)); } }
+html[data-look="bauhaus"] .fb-mark { display: flex; gap: 5px; height: 20px; margin: 4px 0 8px; font-size: 0; }
+html[data-look="bauhaus"] .fb-mark::before, html[data-look="bauhaus"] .fb-mark::after { content: ""; width: 20px; height: 20px; border-radius: 20px 0 0 0; background: var(--c); }
+html[data-look="bauhaus"] :is(.fb-by-who, .fb-by-meta, .fb-context) { font-size: 14px; }
+html[data-look="bauhaus"] :is(.fb-photo-avatar, .fb-photo-avatar::after, .fb-photo-avatar img, .fb-card-photo, .fb-hit) { border-radius: 0; box-shadow: none; }
+html[data-look="bauhaus"] .fb-filters { border: 0; border-radius: 0; background: none; padding: 6px 0; }
+html[data-look="bauhaus"] .fb-filter-label { font: 700 17px/1.2 "Zirkel", "Work Sans", sans-serif; letter-spacing: 0; text-transform: none; color: var(--bh-ink); }
+html[data-look="bauhaus"] :is(.fb-more, .fb-chips, .fb-filter-clear) button { border-radius: 0; }
+html[data-look="bauhaus"] .cv-intro { text-align: left; font-size: 17px; }
+html[data-look="bauhaus"] .cv-download-link { text-align: left; }
+html[data-look="bauhaus"] .cv-download { min-height: 56px; padding: 0 30px 0 18px; border: 0; border-radius: 0; background: var(--bh-red); color: var(--bh-on); font-size: 20px; transition: border-radius 0.22s var(--bh-step); }
+html[data-look="bauhaus"] .cv-download:hover { background: var(--bh-red); border-radius: 0 28px 28px 0; }
+html[data-look="bauhaus"] .cv-download:active { border-radius: 28px; }
+html[data-look="bauhaus"] .cv-download svg { display: none; }
+html[data-look="bauhaus"] .contact-block h3 { font-size: 26px; text-transform: none; color: var(--bh-ink); }
+html[data-look="bauhaus"] .contact-block p, html[data-look="bauhaus"] .social-links a { font-size: 16.5px; line-height: 1.55; }
+html[data-look="bauhaus"] .contact-block p { max-width: 66ch; }
+html[data-look="bauhaus"] :is(.contact-block, .social-links) a:hover { color: var(--bh-words); border-bottom-color: currentColor; }
+html[data-look="bauhaus"] .social-links a { min-height: 44px; }
+
+/* ---------- the foot: the players in a row on black ---------- */
+html[data-look="bauhaus"] .footer-line { position: relative; padding: 0; overflow: hidden; background: none; }
+html[data-look="bauhaus"] .bh-foot { height: 150px; overflow: hidden; background: #11100e; --bh-blue: #3266cf; }
+html[data-look="bauhaus"] .bh-foot div { display: flex; width: max-content; animation: bh-march 16s infinite; }
+html[data-look="bauhaus"] .bh-foot i { flex: none; width: 110px; height: 110px; margin: 20px; background: var(--bh-red); }
+html[data-look="bauhaus"] .bh-foot .bh-blue { background: var(--bh-blue); }
+html[data-look="bauhaus"] .bh-foot .bh-yellow { background: var(--bh-yellow); }
+html[data-look="bauhaus"] .bh-foot .bh-f-disc { border-radius: 50%; }
+html[data-look="bauhaus"] .bh-foot .bh-f-half { height: 55px; margin-top: 75px; border-radius: 110px 110px 0 0; }
+html[data-look="bauhaus"] .bh-foot .bh-f-quarter { border-radius: 0 110px 0 0; }
+html[data-look="bauhaus"] .bh-foot .bh-f-tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+html[data-look="bauhaus"] .bh-foot .bh-f-board { width: 36px; }
+@keyframes bh-march { 0%, 8% { transform: none; animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1); } 17%, 33% { transform: translateX(-6.25%); animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1); } 42%, 58% { transform: translateX(-12.5%); animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1); } 67%, 83% { transform: translateX(-18.75%); animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1); } 92%, 100% { transform: translateX(-25%); } }
+
+/* ---------- a page goes and the next one comes: the words are covered and uncovered on a straight line ---------- */
+html[data-look="bauhaus"] .bh-go.bh-go { animation: bh-cover 0.16s cubic-bezier(0.1, 0.8, 0.3, 1) both; }
+@keyframes bh-cover { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 100% 0 0); } }
+html[data-look="bauhaus"][data-bh-turn="right"] .bh-go.bh-go { animation-name: bh-push; }
+@keyframes bh-push { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
+html[data-look="bauhaus"] .enter { animation: bh-uncover 0.36s cubic-bezier(0.3, 0.6, 0.2, 1) backwards; animation-delay: calc(var(--bh-wait) + min(var(--enter-i, 0), 6) * 0.04s); }
+html[data-look="bauhaus"] :is(.hero-header, .hero-grid).enter { animation-name: bh-reveal; }
+@keyframes bh-reveal { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes bh-uncover { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* day and night: one lamp. For the night its round light draws in on the stage and goes home into the button; for the day it comes out of the button (index.tsx) */
+html[data-look="bauhaus"].bh-lamp::view-transition-group(root) { animation: none; }
+html[data-look="bauhaus"].bh-lamp::view-transition-old(root), html[data-look="bauhaus"].bh-lamp::view-transition-new(root) { animation: none; mix-blend-mode: normal; opacity: 1; }
+html[data-look="bauhaus"].bh-lamp[data-to="night"]::view-transition-old(root) { z-index: 2; }
+
+/* the theme arrives as the hand of a clock that goes round once */
+html.look-changing[data-look="bauhaus"]::view-transition-new(root) { -webkit-mask-image: conic-gradient(#000 var(--bh-hand), transparent 0); mask-image: conic-gradient(#000 var(--bh-hand), transparent 0); animation: bh-clock 0.9s cubic-bezier(0.6, 0, 0.3, 1) both; }
+@keyframes bh-clock { from { --bh-hand: 0deg; } to { --bh-hand: 360deg; } }
+
+/* while the CV's own pages are still on their way the foot stays below the window */
+html[data-look="bauhaus"] .page-wide { min-height: 100svh; }
+
+/* ---------- smaller windows ---------- */
+@media (max-width: 1080px) {
+  html[data-look="bauhaus"] .nav { padding: 0 24px; }
+  html[data-look="bauhaus"] .nav-links { gap: 18px; }
+  html[data-look="bauhaus"] .nav-links a { font-size: 15px; }
+  html[data-look="bauhaus"] .pub-list { --pw: 96px; }
+}
+html[data-look="bauhaus"] { --bh-u: 1px; }
+@media (max-width: 1000px) {
+  html[data-look="bauhaus"] .nav { padding: 0 18px; }
+  html[data-look="bauhaus"] .nav-right { gap: 2px; }
+  html[data-look="bauhaus"] .nav-links.open { padding: 12px 18px 24px; gap: 0; background: var(--bh-paper); border: 0; box-shadow: 0 6px 0 var(--bh-ink); }
+  html[data-look="bauhaus"] .nav-links.open a { width: max-content; padding: 10px 0; font-size: 30px; line-height: 1.1; }
+  html[data-look="bauhaus"] .hero-full { min-height: 0; display: block; }
+  html[data-look="bauhaus"] .hero-inner { display: flex; flex-direction: column; align-items: stretch; padding: 28px calc(18 * var(--bh-u)) 56px; }
+  html[data-look="bauhaus"] .hero-name { font-size: 15.6vw; }
+  html[data-look="bauhaus"] .hero-title { margin-top: 16px; font-size: 17px; }
+  html[data-look="bauhaus"] .bh-portrait { position: relative; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 1; margin: 26px 0 0; }
+  html[data-look="bauhaus"] .hero-bio { margin-top: 34px; }
+  html[data-look="bauhaus"] .page-banner { padding: calc(64px + 290 * var(--bh-u)) calc(18 * var(--bh-u)) 0; }
+  html[data-look="bauhaus"] .bh-stage { display: block; position: absolute; right: calc(18 * var(--bh-u)); top: calc(64px + 18 * var(--bh-u)); width: calc(250 * var(--bh-u)); height: calc(250 * var(--bh-u)); pointer-events: none; }
+  html[data-look="bauhaus"] .page-banner-title h1 { font-size: 12.6vw; }
+  html[data-look="bauhaus"] .page { padding: 14px calc(18 * var(--bh-u)) 70px; }
+  html[data-look="bauhaus"] .fo-line { gap: 8px; }
+  html[data-look="bauhaus"] .pub-filter-btn { padding: 0 11px; }
+  html[data-look="bauhaus"] .section-title { font-size: 26px; }
+  html[data-look="bauhaus"] .pub-list { --pw: 96px; gap: 26px; }
+  html[data-look="bauhaus"] .pub-entry { font-size: 16px; line-height: 1.45; --open: calc(100vw - 36px); }
+  html[data-look="bauhaus"] .pub-citation { padding-left: calc(var(--pw) + 14px); padding-right: 28px; transition: padding-left 0.16s var(--bh-step), padding-top 0.18s var(--bh-step) 0.1s; }
+  html[data-look="bauhaus"] .bh-paper { transition: width 0.24s var(--bh-step), height 0.24s var(--bh-step), background 0.24s; }
+  html[data-look="bauhaus"] .pub-entry.open .bh-paper { width: var(--open); height: var(--open); transition: width 0.42s var(--bh-step) 0.1s, height 0.42s var(--bh-step) 0.1s, background 0.24s; }
+  html[data-look="bauhaus"] .pub-entry.open:has(.bh-paper) .pub-citation { padding-top: calc(var(--open) + 18px); padding-left: 0; transition: padding-top 0.36s var(--bh-step), padding-left 0.2s var(--bh-step) 0.32s; }
+  html[data-look="bauhaus"] .pub-chevron { transition: transform 0.3s var(--bh-step), top 0.24s var(--bh-step); }
+  html[data-look="bauhaus"] .pub-entry.open:has(.bh-paper) .pub-chevron { top: calc(var(--open) + 18px); }
+  html[data-look="bauhaus"] .pub-cover { width: 96px; }
+  html[data-look="bauhaus"] .bh-spears { width: 100%; aspect-ratio: 2.5; }
+  html[data-look="bauhaus"] .bh-foot { height: 100px; }
+  html[data-look="bauhaus"] .bh-foot i { width: 70px; height: 70px; margin: 15px; }
+  html[data-look="bauhaus"] .bh-foot .bh-f-half { height: 35px; margin-top: 50px; }
+}
+/* an upright tablet: the same layout with larger parts */
+@media (min-width: 761px) and (max-width: 1000px) {
+  html[data-look="bauhaus"] { --bh-u: min(0.19vw, 1.8px); }
+  html[data-look="bauhaus"] .hero-title { font-size: 24px; }
+  html[data-look="bauhaus"] .hero-grid { max-width: none; }
+  html[data-look="bauhaus"] .bh-portrait { width: min(100%, max(440px, 100svh - 410px)); margin-left: auto; }
+  html[data-look="bauhaus"] .hero-bio p { max-width: 34em; font-size: 21px; }
+  html[data-look="bauhaus"] .section-title { font-size: 34px; }
+  html[data-look="bauhaus"] .pub-list { --pw: 128px; gap: 34px; }
+  html[data-look="bauhaus"] .pub-entry { font-size: 19px; line-height: 1.5; --open: calc(100vw - 36 * var(--bh-u)); --high: 54vw; }
+  html[data-look="bauhaus"] .pub-citation { padding-left: calc(var(--pw) + 26px); padding-right: 44px; }
+  html[data-look="bauhaus"] .pub-entry.open .bh-paper { height: var(--high); }
+  html[data-look="bauhaus"] .pub-entry.open:has(.bh-paper) .pub-citation { padding-top: calc(var(--high) + 22px); }
+  html[data-look="bauhaus"] .pub-entry.open:has(.bh-paper) .pub-chevron { top: calc(var(--high) + 22px); }
+  html[data-look="bauhaus"] .pub-cover { width: 128px; }
+  html[data-look="bauhaus"] .pub-abstract p { font-size: 18.5px; }
+  html[data-look="bauhaus"] .fb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 1001px) and (max-width: 1200px) {
+  html[data-look="bauhaus"] .fb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+/* a phone that is held sideways, and any narrow window that is low: the title stands beside the stage, and both get their size from the height */
+@media (max-width: 1000px) and (max-height: 520px) {
+  html[data-look="bauhaus"] { --bh-u: 0.2svh; }
+  html[data-look="bauhaus"] .hero-inner { display: block; padding: 20px calc(min(42vw, 76svh) + 48px) 40px 24px; }
+  html[data-look="bauhaus"] .hero-name { font-size: min(8.4vw, 20svh); }
+  html[data-look="bauhaus"] .hero-title { font-size: 17px; }
+  html[data-look="bauhaus"] .bh-portrait { position: absolute; left: auto; right: 24px; top: 78px; width: min(42vw, 76svh); margin: 0; }
+  html[data-look="bauhaus"] .hero-bio { margin-top: 18px; }
+  html[data-look="bauhaus"] .hero-bio p { font-size: 17px; }
+  html[data-look="bauhaus"] .page-banner { display: flex; align-items: flex-end; box-sizing: border-box; min-height: calc(64px + 250 * var(--bh-u) + 30px); padding: 64px calc(250 * var(--bh-u) + 44px) 12px 24px; }
+  html[data-look="bauhaus"] .bh-stage { right: 24px; top: 78px; }
+  html[data-look="bauhaus"] .page-banner-title h1 { font-size: min(10.4vw, 28svh); }
+  html[data-look="bauhaus"] .page { padding-left: 24px; padding-right: 24px; }
+  html[data-look="bauhaus"] .pub-list { --pw: 96px; gap: 24px; }
+  html[data-look="bauhaus"] .pub-entry { font-size: 16.5px; }
+  html[data-look="bauhaus"] .pub-citation { padding-left: calc(var(--pw) + 18px); }
+  html[data-look="bauhaus"] .pub-entry.open .bh-paper { width: var(--pw); height: var(--pw); }
+  html[data-look="bauhaus"] .pub-entry.open:has(.bh-paper) .pub-citation { padding-top: 0; padding-left: calc(var(--pw) + 18px); }
+  html[data-look="bauhaus"] .pub-entry.open:has(.bh-paper) .pub-chevron { top: 0; }
+}
+/* a low window of a computer: the row of shapes at the foot leaves the last paper in sight */
+@media (max-height: 620px) { html[data-look="bauhaus"] .page { padding-bottom: 28px; } html[data-look="bauhaus"] .bh-foot { height: 100px; } html[data-look="bauhaus"] .bh-foot i { width: 70px; height: 70px; margin: 15px; } html[data-look="bauhaus"] .bh-foot .bh-f-half { height: 35px; margin-top: 50px; } }
+
+/* the computer asks for less motion: everything goes on, slower */
+@media (prefers-reduced-motion: reduce) {
+  html[data-look="bauhaus"] .bh-foot div { animation-duration: 40s !important; animation-iteration-count: infinite !important; }
+  html[data-look="bauhaus"] .bh-go.bh-go { animation-duration: 0.16s !important; }
+  html[data-look="bauhaus"] .bh-paper, html[data-look="bauhaus"] .pub-citation, html[data-look="bauhaus"] .pub-detail { transition-duration: 0.7s !important; transition-delay: 0s !important; }
+}
+
+/* the name leaves room for the menu button on narrow phones */
+@media (max-width: 345px) { html[data-look="bauhaus"] .nav-name { font-size: 18.5px; } html[data-look="bauhaus"] .nav { padding: 0 12px; } html[data-look="bauhaus"] .nav .icon-btn { width: 36px; } }

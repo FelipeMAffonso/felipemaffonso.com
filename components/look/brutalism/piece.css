@@ -1,0 +1,8 @@
+/* the small live piece of brutalism in the theme window: <span class="look-piece look-piece-brutalism"><b>Aa</b><i/><i/><i/></span>
+   A tower of trays with two windows that switch, on black, between brackets. */
+.look-piece-brutalism { background: repeating-radial-gradient(circle at 104px 60px, #0b0b0a 0 11px, #2b2b29 12px 13px); }
+.look-piece-brutalism b { left: 10px; top: 12px; padding: 4px 9px; font: 900 27px/1 "Tektur Black", Impact, "Arial Black", sans-serif; color: #f3f1ec; border: 3px solid #ff6a13; border-top-width: 0; border-bottom-width: 0; }
+.look-piece-brutalism i:nth-of-type(1) { right: 10px; bottom: 0; width: 38px; height: 78px; background: repeating-linear-gradient(#b9b6ae 0 7px, #55534e 7px 9px, #151514 9px 15px); clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%); }
+.look-piece-brutalism i:nth-of-type(2) { right: 26px; bottom: 49px; width: 7px; height: 5px; background: #ff6a13; animation: look-piece-lamp 3.4s steps(1) infinite; }
+.look-piece-brutalism i:nth-of-type(3) { right: 20px; bottom: 34px; width: 7px; height: 5px; background: #ff6a13; animation: look-piece-lamp 2.6s steps(1) -1.2s infinite reverse; }
+@keyframes look-piece-lamp { 0%, 100% { opacity: 1; } 45% { opacity: 0; } 70% { opacity: 1; } 76% { opacity: 0; } 82% { opacity: 1; } }

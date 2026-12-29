@@ -1,0 +1,9 @@
+/* cartoon in the theme window: soft rays turn slowly, the black circle closes and opens on two pie-cut eyes that blink */
+.look-piece-cartoon { background: repeating-conic-gradient(from 0deg at 62% 60%, #6fa39b 0 15deg, #86b5a9 15deg 30deg); }
+.look-piece-cartoon b { z-index: 1; font: 400 34px/1 "Ranchers", "Arial Black", sans-serif; color: #fdf0cd; -webkit-text-stroke: 6px #1c130d; paint-order: stroke fill; text-shadow: 2px 3px 0 #1c130d; }
+.look-piece-cartoon i { width: 19px; height: 32px; top: 42px; border: 2.5px solid #1c130d; border-radius: 50%; background: conic-gradient(from 285deg, #fdf6e2 0 55deg, #1c130d 55deg) 50% 78% / 11px 19px no-repeat, #fdf6e2; animation: ct-blink 3.4s steps(1) infinite; }
+.look-piece-cartoon i:nth-of-type(1) { left: 58px; }
+.look-piece-cartoon i:nth-of-type(2) { left: 80px; }
+.look-piece-cartoon i:nth-of-type(3) { inset: 0; width: auto; height: auto; border: 0; border-radius: 0; background: radial-gradient(circle at 62% 62%, transparent 53px, #0b0806 54px); animation: ct-close 6.8s ease-in-out infinite; transform-origin: 62% 62%; }
+@keyframes ct-blink { 0% { transform: none; } 88% { transform: scaleY(0.5); } 91% { transform: scaleY(0.08); } 95% { transform: scaleY(0.6); } 98% { transform: none; } }
+@keyframes ct-close { 0%, 62% { transform: scale(2.6); } 74%, 86% { transform: scale(1); } 100% { transform: scale(2.6); } }

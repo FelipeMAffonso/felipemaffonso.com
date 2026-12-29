@@ -1,0 +1,23 @@
+{
+  "about": "Who stands in the room of each page. big: on a computer, in a field of 690 by 900 units; small: on a phone, in a row of 390 units (high: how high). [x of the foot, y of the foot, height of the strip]. looks: to whom he looks; his sheet says where he was painted to look, and he is mirrored when that is not the same. far: somebody small in the distance, who is behind nobody. front: a group that sits in front of the others; so much of its height is taken while it sits. like: the sheet whose strip has the given height; his other sheets are shown at its scale. asks: the sheet in which he holds something out to the other, who is not touched. needs: his movement is only used when this sheet of the other one is painted too (one telephone has one receiver). as: what it is beside him, so that its size is true: chest (a mailbox), hand (a cup), door, or character, who may have any size; body: how much of the height of its strip the thing itself takes. rooms_check.mjs refuses a turned back and a gap under half a figure.",
+  "high": { "teaching": 324, "contact": 410 },
+  "publications": [
+    { "key": "he", "rest": "prof-read", "looks": "right", "big": [128, 22, 262] },
+    { "key": "cast-publications", "as": "character", "rest": "cast-publications", "big": [358, 22, 145], "small": [102, 8, 158] },
+    { "key": "page-publications", "main": true, "looks": "left", "big": [588, 22, 250], "small": [301, 8, 176] }
+  ],
+  "teaching": [
+    { "key": "page-teaching", "main": true, "looks": "left", "big": [508, 330, 324], "small": [320, 192, 126] },
+    { "key": "he", "rest": "prof-teach", "looks": "right", "big": [150, 326, 335], "small": [64, 190, 124] },
+    { "key": "cast-teaching", "as": "character", "rest": "cast-teaching", "front": 0.8, "big": [440, 8, 391], "small": [226, 4, 216] }
+  ],
+  "cv": [
+    { "key": "page-cv", "main": true, "looks": "right", "big": [166, 58, 420], "small": [96, 10, 206] },
+    { "key": "he", "rest": "prof-cv", "looks": "left", "big": [548, 48, 350], "small": [286, 10, 186] },
+    { "key": "cast-cv", "as": "character", "rest": "cast-cv", "big": [362, 590, 230] }
+  ],
+  "contact": [
+    { "key": "he", "rest": "prof-phone", "like": "prof-rest", "needs": "listen-page-contact", "looks": "left", "big": [534, 58, 418], "small": [288, 8, 197] },
+    { "key": "page-contact", "rest": "listen-page-contact", "like": "rest-page-contact", "asks": "greet-page-contact", "needs": "prof-phone", "main": true, "looks": "right", "big": [147, 58, 286], "small": [92, 8, 138] }
+  ]
+}

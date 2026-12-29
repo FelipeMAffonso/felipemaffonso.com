@@ -1,0 +1,6 @@
+/* the small live piece of colorful in the theme window: <span class="look-piece look-piece-colorful"><b>Aa</b><i/><i/><i/></span> */
+.look-piece-colorful { background: #f5efe8; }
+.look-piece-colorful b { font: 600 32px/1 "Google Sans", GeistSans, "GeistSans Fallback", sans-serif; letter-spacing: -0.04em; color: #222325; }
+.look-piece-colorful i:nth-of-type(1) { right: -14px; top: -14px; width: 62px; height: 62px; border-radius: 50%; background: #ff7f63; animation: look-drift 4s ease-in-out infinite alternate; }
+.look-piece-colorful i:nth-of-type(2) { left: 14px; bottom: 12px; width: 30px; height: 30px; border-radius: 10px; background: #5b9bff; animation: look-turn 6s ease-in-out infinite; }
+.look-piece-colorful i:nth-of-type(3) { right: 16px; bottom: 12px; width: 30px; height: 30px; border-radius: 50% 50% 8px 8px; background: #4ce3a0; animation: look-turn 7s ease-in-out infinite reverse; }

@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import { ParticleField } from "@/components/ParticleField";
 import { PixelPortrait } from "@/components/PixelPortrait";
-import { PageStrip } from "@/components/PageStrip";
+import { Dress, DressPortrait } from "@/components/look/Dress";
+import { OnlyIn } from "@/components/look/LookProvider";
 
 const personLd = {
   "@context": "https://schema.org",
@@ -27,20 +28,21 @@ const personLd = {
 export default function Home() {
   return (
     <main className="hero-full">
-      <ParticleField variant="hero" />
+      <OnlyIn look="site"><ParticleField variant="hero" /></OnlyIn>
       <div className="hero-inner">
         <div className="hero-header enter" style={{ "--enter-i": 0 } as CSSProperties}>
           <h1 className="hero-name" translate="no">Felipe M. Affonso</h1>
           <p className="hero-title">Assistant Professor of Marketing, Oklahoma State University</p>
         </div>
         <div className="hero-grid enter" style={{ "--enter-i": 2 } as CSSProperties}>
-          <PixelPortrait />
+          <DressPortrait><PixelPortrait /></DressPortrait>
           <div className="hero-bio">
             <p>
               Felipe M. Affonso is an Assistant Professor of Marketing at Oklahoma State University. He received his Ph.D. in Marketing from the University of Florida. His research focuses on consumer judgment and decision-making, consumer inference-making, human-AI interaction and technology, and health, environment, and policy. His work has been published in leading academic journals, including <em>Trends in Cognitive Sciences</em>, <em>Journal of Consumer Research</em>, <em>Journal of Marketing Research</em>, <em>Journal of Marketing</em>, and <em>Research Policy</em>.
             </p>
           </div>
         </div>
+        <Dress place="home" />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
     </main>

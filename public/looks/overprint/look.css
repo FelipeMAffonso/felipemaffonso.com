@@ -1,0 +1,287 @@
+/* Overprint: words as large as the window, laid from fat tubes of ink; where two letters lie on each other, a new color is printed. Every rule begins with
+   html[data-look="overprint"], so it does nothing in another look. The words are drawn by components/look/overprint/Ground.tsx; the sizes that both need
+   (the title, the wall at 60 per cent, the strip of the phone, 900 px) stand there too. */
+@font-face { font-family: "Black Han Sans"; src: url("black-han-sans.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Bricolage Overprint"; src: url("bricolage-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Bricolage Overprint"; src: url("bricolage-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+/* ---------- colors: ink on paper; at night the same inks as light ---------- */
+html[data-look="overprint"] { --op-paper: #fffdf6; --op-ink: #16121a; --op-pane: #f3eddf; --op-soft: #554e5b; --op-o: #ff8c1c; --op-p: #ff84dc; --op-y: #ffd21c; --op-g: #62b832; --op-link: #0f55c4; --op-on: #16121a; --op-button: #16121a; --op-press: #0f4fb8; --op-light: #fff8ea; }
+html[data-look="overprint"].dark { --op-paper: #0d0a13; --op-ink: #fff8ea; --op-pane: #1d1727; --op-soft: #c4bccb; --op-o: #fa7a06; --op-p: #ec5cc2; --op-y: #e6b40e; --op-g: #46a838; --op-link: #ffd21c; --op-on: #16121a; --op-button: #16121a; --op-press: #0f4fb8; --op-light: #fff8ea; }
+html[data-look="overprint"] {
+  --bg: var(--op-paper); --surface: var(--op-pane); --surface-1: var(--op-pane); --surface-2: var(--op-pane); --surface-3: var(--op-pane); --surface-4: var(--op-pane); --surface-5: var(--op-pane); --surface-6: var(--op-pane);
+  --text: var(--op-ink); --text-secondary: var(--op-ink); --text-dim: var(--op-soft);
+  --coral: var(--op-o); --coral-dark: var(--op-o); --coral-text: var(--op-link); --coral-text-hover: var(--op-ink); --coral-tint: transparent; --coral-tint-strong: transparent; --coral-ring: var(--op-ink);
+  --border: transparent; --border-light: transparent; --border-strong: var(--op-ink);
+  --shadow-card: none; --shadow-panel: none; --shadow-cover: none; --shadow-nav: none; --hover-wash: transparent;
+  --font-geist-sans: "Bricolage Overprint", Arial, sans-serif; --op-title: "Black Han Sans", "Arial Black", sans-serif;
+  --radius-btn: 0px; --radius-card: 0px; --radius-pill: 0px;
+  --op-side: 2.8vw; --op-col: 60vw; --op-in: 7vw; --op-strip: 0px; --op-high: 46svh;
+  --op-out: cubic-bezier(0.23, 1, 0.32, 1); --op-back: cubic-bezier(0.3, 1.25, 0.4, 1);
+  /* the end of a tube: bitten at the right */
+  --op-bite: radial-gradient(ellipse 10px 52% at 100% 50%, transparent 96%, #000);
+  --op-deep: radial-gradient(ellipse 24px 50% at 100% 50%, transparent 97%, #000);
+}
+html[data-look="overprint"] body { font-family: "Bricolage Overprint", Arial, sans-serif; font-weight: 500; background: var(--op-paper); color: var(--op-ink); overflow-x: clip; }
+html[data-look="overprint"] ::selection { background: var(--op-y); color: var(--op-on); }
+html[data-look="overprint"] :focus-visible { outline: 3px solid var(--op-ink); outline-offset: 3px; box-shadow: none; }
+html[data-look="overprint"] .op-ground { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+html[data-look="overprint"] :is(.page-strip, .footer-led, .dither-card) { display: none; }
+html[data-look="overprint"] .footer-line { padding: 0; height: 24px; }
+
+/* ---------- the menu: each word on its own tube ---------- */
+html[data-look="overprint"] .nav-bar, html[data-look="overprint"] .nav-bar.scrolled { background: var(--op-paper); backdrop-filter: none; border: 0; box-shadow: none; }
+html[data-look="overprint"] .nav { padding: 0 var(--op-side); max-width: none; }
+html[data-look="overprint"] .nav-name { font: 400 23px/1 var(--op-title); letter-spacing: 0.01em; white-space: nowrap; }
+html[data-look="overprint"] .nav-links { gap: 4px; }
+html[data-look="overprint"] .nav-links a { height: 44px; padding: 0 22px 0 14px; font: 400 20px/1 var(--op-title); letter-spacing: 0.01em; color: var(--op-ink); isolation: isolate; }
+html[data-look="overprint"] .nav-links a::after { display: none; }
+html[data-look="overprint"] .nav-links a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--op-pane); mask: var(--op-bite); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.28s var(--op-back), background 0.2s; }
+html[data-look="overprint"] .nav-links a:hover::before { transform: none; }
+html[data-look="overprint"] .nav-links a.active { color: var(--op-paper); }
+html[data-look="overprint"] .nav-links a.active::before { transform: none; background: var(--op-ink); }
+html[data-look="overprint"] .nav-links a:active::before { transform: scaleX(0.94); transition-duration: 0.06s; }
+html[data-look="overprint"] .nav-glyph { display: none; }
+html[data-look="overprint"] .nav-right { gap: 4px; }
+html[data-look="overprint"] .icon-btn { width: 44px; height: 44px; border: 0; background: none; color: var(--op-ink); isolation: isolate; }
+html[data-look="overprint"] .icon-btn::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--op-pane); mask: var(--op-bite); opacity: 0; transition: opacity 0.18s; }
+html[data-look="overprint"] .icon-btn:hover { color: var(--op-ink); }
+html[data-look="overprint"] .icon-btn:hover::before { opacity: 1; }
+html[data-look="overprint"] .icon-btn .theme-icon-face, html[data-look="overprint"] .theme-toggle:hover .theme-icon-face { color: inherit; }
+html[data-look="overprint"] .look-window { border: 0; border-radius: 0; background: var(--op-pane); box-shadow: 0 0 0 3px var(--op-ink); padding: 18px; }
+html[data-look="overprint"] .look-window legend { font: 400 22px/1 var(--op-title); }
+
+/* ---------- the titles: printed by the canvas; these words are for the reader and the search ---------- */
+html[data-look="overprint"] :is(.hero-name, .page-banner-title h1) { margin: 0; font: 400 clamp(54px, 11vw, 220px)/1 var(--op-title); letter-spacing: 0; color: var(--op-ink); }
+html[data-look="overprint"][data-op-live] :is(.hero-name, .page-banner-title h1) { color: transparent; animation: none; opacity: 1; }
+html[data-look="overprint"] .page-banner { margin: 0; height: calc(92px + var(--op-high) + 4svh); padding: 80px var(--op-side) 0; background: none; border: 0; overflow: hidden; }
+html[data-look="overprint"] .page-banner-title { max-width: none; margin: 0; padding: 0; }
+html[data-look="overprint"] .op-box { display: none; }
+
+/* ---------- Home ---------- */
+html[data-look="overprint"] .hero-full { display: block; min-height: max(100svh, 640px); padding: 0; overflow: visible; }
+html[data-look="overprint"] .hero-inner { display: grid; grid-template-columns: 15vw 38.5vw; column-gap: 2vw; align-content: start; align-items: start; max-width: none; width: auto; min-height: max(100svh, 640px); margin: 0; padding: 0 var(--op-side) 36px; text-align: left; }
+html[data-look="overprint"] :is(.hero-header, .hero-grid) { display: contents; }
+html[data-look="overprint"] .hero-name { grid-column: 1 / -1; height: calc(92px + 65svh); padding-top: 92px; overflow: hidden; }
+html[data-look="overprint"] .hero-title { margin: 0; text-align: left; font: 400 clamp(19px, 1.62vw, 40px)/1.12 var(--op-title); color: var(--op-ink); }
+html[data-look="overprint"] .hero-bio { margin: 0; }
+html[data-look="overprint"] .hero-bio p { margin: 0; max-width: none; font-size: clamp(16px, 1.18vw, 28px); line-height: 1.47; font-weight: 500; color: var(--op-ink); text-align: left; }
+html[data-look="overprint"] .hero-bio em { color: inherit; }
+html[data-look="overprint"] .op-portrait { position: absolute; right: 1.6vw; bottom: 0; width: min(38vw, 64svh); height: auto; aspect-ratio: 1; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; pointer-events: none; }
+html[data-look="overprint"] .op-portrait img { width: 100%; height: 100%; }
+html[data-look="overprint"][data-op-live] .op-portrait img { opacity: 0; }
+
+/* ---------- a page: the text at the left, the wall of words at the right ---------- */
+html[data-look="overprint"] .page { max-width: none; width: var(--op-col); margin: 0; padding: 0 0 72px; }
+html[data-look="overprint"] .section { margin: 0 0 84px; }
+html[data-look="overprint"] .section-title { margin: 0; padding: 0 0 20px var(--op-side); border: 0; font: 400 clamp(28px, 2.5vw, 62px)/1.08 var(--op-title); letter-spacing: 0; text-transform: none; color: var(--op-ink); }
+
+/* ---------- the row of filters: tubes, which stay under the menu ---------- */
+html[data-look="overprint"] .pub-filter { margin: 0 0 26px; padding: calc(var(--op-strip) + 8px) var(--op-side) 8px; background: var(--op-paper); border: 0; }
+html[data-look="overprint"] .pub-filter:not(.pub-filter-static) { width: var(--op-col); } /* as wide as the tubes: a narrower row lets their ends go up beside it */
+html[data-look="overprint"] .pub-filter-static { padding: 8px 0; background: none; position: static; }
+html[data-look="overprint"] .fo-line .pub-filter-static { margin: 0; padding: 0; }
+html[data-look="overprint"] .fo-line { gap: 8px; }
+html[data-look="overprint"] .pub-filter-btn, html[data-look="overprint"] .pub-filter-btn[data-state="open"], html[data-look="overprint"] .pub-filter-btn[aria-expanded="true"] { position: relative; height: 44px; padding: 0 20px 0 14px; display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; box-shadow: none; color: var(--op-ink); font-size: 16px; font-weight: 500; isolation: isolate; }
+html[data-look="overprint"] .pub-filter-btn::before, html[data-look="overprint"] .section-tabs::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--op-pane); mask: var(--op-bite); transition: background 0.2s, transform 0.25s var(--op-back); transform-origin: 0 50%; }
+html[data-look="overprint"] .pub-filter-btn:hover::before { transform: scaleX(1.05); }
+html[data-look="overprint"] .pub-filter-btn:active::before { transform: scaleX(0.95); transition-duration: 0.06s; }
+html[data-look="overprint"] .pub-filter-btn:is(.on, [aria-pressed="true"], [aria-expanded="true"]) { color: var(--op-on); }
+html[data-look="overprint"] .pub-filter-btn:is(.on, [aria-pressed="true"], [aria-expanded="true"])::before { background: var(--op-y); }
+html[data-look="overprint"] .pub-filter-btn :is(.fo-chev, .pub-filter-n) { color: inherit; }
+html[data-look="overprint"] .pub-filter-seg { position: relative; padding: 0; gap: 0; border: 0; border-radius: 0; background: none; box-shadow: none; isolation: isolate; }
+html[data-look="overprint"] .pub-filter-thumb { display: none; }
+html[data-look="overprint"] .pub-filter-search.open { height: 44px; }
+html[data-look="overprint"] .pub-filter-search.open::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--op-pane); mask: var(--op-bite); }
+html[data-look="overprint"] .pub-filter-search.open .pub-filter-btn::before { display: none; }
+html[data-look="overprint"] .pub-filter-input { font-size: 16px; color: var(--op-ink); }
+html[data-look="overprint"] .pub-filter-input:focus-visible { outline: 0; }
+html[data-look="overprint"] .pub-filter-search:has(.pub-filter-input:focus-visible) { outline: 3px solid var(--op-ink); outline-offset: 3px; }
+html[data-look="overprint"] .fb-filters { border: 0; border-radius: 0; background: none; box-shadow: none; padding: 6px 0; }
+html[data-look="overprint"] .fb-filter-label { font-size: 15px; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--op-ink); }
+html[data-look="overprint"] .pub-filter-wrap { gap: 6px; }
+/* a long name of a course takes two lines on a phone, and its button grows with it */
+html[data-look="overprint"] .fb-filters .pub-filter-btn { display: inline-block; height: auto; min-height: 44px; padding-block: 8px; line-height: 1.3; }
+html[data-look="overprint"] .fb-filters .pub-filter-n { margin-left: 12px; }
+html[data-look="overprint"] .section-tabs { padding-right: 12px; }
+html[data-look="overprint"] .section-tabs [role="tab"] { min-height: 44px; padding-left: 14px; padding-right: 14px; }
+html[data-look="overprint"] .section-tabs [role="tab"], html[data-look="overprint"] .section-tabs [role="tab"] span { font-size: 16px; font-weight: 500; border-radius: 0; color: var(--op-ink); }
+html[data-look="overprint"] .section-tabs [role="tab"][aria-selected="true"], html[data-look="overprint"] .section-tabs [role="tab"][aria-selected="true"] :is(span, svg) { color: var(--op-on); }
+html[data-look="overprint"] .section-tabs .bg-active { background: var(--op-g); border-radius: 0; box-shadow: none; mask: radial-gradient(ellipse 5px 52% at 100% 50%, transparent 94%, #000); }
+html[data-look="overprint"] .section-tabs [role="tab"] .inline-grid > span:last-child::after { color: inherit; font-weight: 500; }
+html[data-look="overprint"] .fo-pop { border: 0; border-radius: 0; background: var(--op-paper); box-shadow: 0 0 0 3px var(--op-ink); }
+html[data-look="overprint"] :is(.fo-foot, .fo-dialog, .fo-foot button, .fo-pop [data-slot], .fo-label) { border-radius: 0; }
+html[data-look="overprint"] .fo-rs { height: 44px; }
+html[data-look="overprint"] .fo-rs-track { height: 18px; border-radius: 0; background: var(--op-pane); }
+html[data-look="overprint"] .fo-rs-range { border-radius: 0; background-color: var(--op-o); }
+html[data-look="overprint"] .fo-rs-thumb { width: 26px; height: 40px; border: 0; border-radius: 0; background: var(--op-ink); box-shadow: none; mask: radial-gradient(ellipse 50% 7px at 50% 0, transparent 96%, #000) top / 100% 51% no-repeat, radial-gradient(ellipse 50% 7px at 50% 100%, transparent 96%, #000) bottom / 100% 51% no-repeat; }
+html[data-look="overprint"] .fo-rs-thumb:focus-visible { background: var(--op-link); }
+html[data-look="overprint"] .fo-dot { border-radius: 0; box-shadow: none; }
+html[data-look="overprint"] .fo-label { font-size: 13px; opacity: 1; }
+html[data-look="overprint"] .fo-label.hover { background: var(--op-y); color: var(--op-on); }
+html[data-look="overprint"] .fo-badge { background: var(--op-o); color: var(--op-on); box-shadow: none; }
+html[data-look="overprint"] .fo-result { margin: 0 0 20px; padding-left: var(--op-side); font-size: 15px; }
+
+/* ---------- a row is a tube from the left edge; the one that is read has its ink ---------- */
+html[data-look="overprint"] .pub-list { gap: 14px; }
+html[data-look="overprint"] :is(.pub-entry, .course-list li, .fb-grid > *) { position: relative; isolation: isolate; --c: var(--op-o); }
+html[data-look="overprint"] :is(.pub-entry, .course-list li, .fb-grid > *):nth-child(4n + 2) { --c: var(--op-p); }
+html[data-look="overprint"] :is(.pub-entry, .course-list li, .fb-grid > *):nth-child(4n + 3) { --c: var(--op-y); }
+html[data-look="overprint"] :is(.pub-entry, .course-list li, .fb-grid > *):nth-child(4n) { --c: var(--op-g); }
+html[data-look="overprint"] :is(.pub-entry, .course-list li)::before, html[data-look="overprint"] :is(.pub-entry, .course-list li)::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; opacity: 1; mask: var(--op-deep); pointer-events: none; }
+html[data-look="overprint"] :is(.pub-entry, .course-list li)::before { z-index: -2; background: var(--op-pane); }
+html[data-look="overprint"] :is(.pub-entry, .course-list li)::after { z-index: -1; background: var(--c); transform: translateX(-102%); transition: transform 0.45s var(--op-out); }
+html[data-look="overprint"] :is(.pub-entry, .course-list li)[data-now]::after { transform: none; transition: transform 0.5s var(--op-back); }
+html[data-look="overprint"] :is(.pub-entry, .course-list li)[data-now] { color: var(--op-on); --op-ink: var(--op-on); --text: var(--op-on); --text-secondary: var(--op-on); --text-dim: var(--op-on); --coral-text: var(--op-on); --coral-text-hover: var(--op-on); }
+html[data-look="overprint"] .pub-entry { scroll-margin-top: 146px; font-size: clamp(16.5px, 1.2vw, 28px); line-height: 1.42; }
+html[data-look="overprint"] .pub-citation { min-height: 112px; margin: 0; padding: 18px var(--op-in) 18px var(--op-side); display: flex; align-items: center; background: none; font-size: inherit; color: var(--op-ink); transition: padding 0.4s var(--op-back); }
+html[data-look="overprint"] .pub-citation::before { display: none; }
+html[data-look="overprint"] .pub-citation:hover { background: none; padding-left: calc(var(--op-side) + 14px); padding-right: calc(var(--op-in) - 14px); }
+html[data-look="overprint"] .pub-citation:active { padding-left: calc(var(--op-side) + 4px); padding-right: calc(var(--op-in) - 4px); transition-duration: 0.07s; }
+html[data-look="overprint"] .pub-citation:focus-visible { outline-offset: -7px; }
+html[data-look="overprint"] .pub-citation strong { font-weight: 800; }
+html[data-look="overprint"] .pub-citation em { color: inherit; }
+html[data-look="overprint"] .pub-chevron, html[data-look="overprint"] .pub-citation:hover .pub-chevron { right: calc(var(--op-in) - 46px); top: 50%; margin-top: -13px; width: 26px; height: 26px; stroke: var(--op-ink); stroke-width: 3.4; stroke-linecap: butt; stroke-linejoin: miter; opacity: 1; transition: transform 0.35s var(--op-back); }
+html[data-look="overprint"] .pub-citation:hover .pub-chevron { transform: translateX(5px); }
+html[data-look="overprint"] .pub-entry.open .pub-chevron { transform: rotate(90deg); stroke: var(--op-ink); }
+html[data-look="overprint"] .pub-detail { transition: grid-template-rows 0.42s var(--op-out); }
+html[data-look="overprint"] .pub-detail-pad { margin: 0; padding: 2px var(--op-in) 32px var(--op-side); background: none; border: 0; box-shadow: none; }
+/* four buttons stand in one row, as in the Original; they reach a little into the room of the arrow */
+html[data-look="overprint"] .pub-links { display: flex; gap: 8px; margin: 0 calc(var(--op-in) * -0.5) 22px 0; }
+html[data-look="overprint"] .pub-link { position: relative; min-height: 60px; padding: 9px 18px 9px 10px; gap: 8px; border: 0; background: none; color: var(--op-light); isolation: isolate; transform-origin: 0 50%; }
+html[data-look="overprint"] .pub-link::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--op-button); mask: var(--op-bite); transform-origin: 0 50%; transition: transform 0.25s var(--op-back), background 0.2s; }
+html[data-look="overprint"] .pub-link:hover { background: none; }
+html[data-look="overprint"] .pub-link:hover::before { transform: scaleX(1.04); background: var(--op-press); }
+html[data-look="overprint"] .pub-link:active::before { transform: scaleX(0.96); transition-duration: 0.06s; }
+html[data-look="overprint"] .pub-link :is(.pub-link-label, .pub-link-desc) { color: var(--op-light); }
+html[data-look="overprint"] .pub-link .pub-link-label { font-size: clamp(14px, 1.04vw, 20px); font-weight: 800; }
+html[data-look="overprint"] .pub-link .pub-link-desc { font-size: clamp(12.5px, 0.89vw, 17px); }
+html[data-look="overprint"] .pub-link .pub-link-icon { width: 18px; height: 18px; margin: 0; }
+html[data-look="overprint"] .pub-link svg.pub-link-icon:not(.pub-link-icon-fill) { stroke: var(--op-light); }
+html[data-look="overprint"] .pub-link .pub-link-icon-fill { fill: var(--op-light); }
+html[data-look="overprint"] .pub-link img.pub-link-icon { background: var(--op-light); padding: 2px; box-sizing: content-box; }
+html[data-look="overprint"] .pub-abstract p { max-width: 41em; font-size: clamp(16px, 1.14vw, 26px); line-height: 1.55; color: inherit; }
+html[data-look="overprint"] .pub-abstract p strong { color: inherit; font-weight: 800; }
+
+/* ---------- Teaching ---------- */
+html[data-look="overprint"] .subsection-title { margin: 44px 0 14px; padding-left: var(--op-side); font: 400 clamp(22px, 1.75vw, 44px)/1.1 var(--op-title); color: var(--op-ink); letter-spacing: 0; }
+html[data-look="overprint"] .institution-name { margin: 22px 0 10px; padding: 0 var(--op-in) 0 var(--op-side); font-size: clamp(16px, 1.14vw, 26px); font-weight: 800; color: var(--op-ink); }
+html[data-look="overprint"] .course-list { display: grid; gap: 8px; }
+html[data-look="overprint"] .course-list li { padding: 15px var(--op-in) 15px var(--op-side); font-size: clamp(16.5px, 1.2vw, 28px); line-height: 1.4; color: var(--op-ink); }
+html[data-look="overprint"] .student-feedback { padding: 0 1.4vw 0 var(--op-side); }
+html[data-look="overprint"] .fb-grid { gap: 14px; }
+html[data-look="overprint"] .fb-grid > * { border: 0; border-radius: 0; background: var(--op-pane); box-shadow: none; --border: transparent; transition: background 0.35s; }
+html[data-look="overprint"] .fb-grid > :is([data-now], .fb-open, .fb-open.fb-click:hover) { background: var(--c); color: var(--op-on); --op-ink: var(--op-on); --op-soft: var(--op-on); --text: var(--op-on); --text-secondary: var(--op-on); --text-dim: var(--op-on); }
+html[data-look="overprint"] .fb-mark { font-family: var(--op-title); color: var(--op-ink); }
+html[data-look="overprint"] .fb-quote { font-size: 16.5px; line-height: 1.5; color: var(--op-ink); }
+html[data-look="overprint"] .fb-by-who { font-weight: 800; color: var(--op-ink); }
+html[data-look="overprint"] .fb-by-meta { color: var(--op-ink); }
+
+/* ---------- CV ---------- */
+html[data-look="overprint"] .cv-intro { margin: 0 0 14px; padding-left: var(--op-side); font-size: 19px; color: var(--op-ink); text-align: left; }
+html[data-look="overprint"] .cv-download-link { margin: 0 0 34px; padding-left: var(--op-side); text-align: left; }
+html[data-look="overprint"] .cv-download { position: relative; height: 60px; padding: 0 34px 0 20px; gap: 12px; border: 0; background: none; color: var(--op-light); font-size: 18px; font-weight: 800; isolation: isolate; }
+html[data-look="overprint"] .cv-download::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--op-press); mask: var(--op-bite); transform-origin: 0 50%; transition: transform 0.25s var(--op-back); }
+html[data-look="overprint"] .cv-download:hover { background: none; color: var(--op-light); }
+html[data-look="overprint"] .cv-download:hover::before { transform: scaleX(1.05); }
+html[data-look="overprint"] .cv-download svg { stroke: currentColor; }
+html[data-look="overprint"] .cv-pages { align-items: flex-start; width: auto; margin: 0 1.6vw 32px var(--op-side); gap: 26px; }
+
+/* ---------- Contact ---------- */
+html[data-look="overprint"] .contact-grid { grid-template-columns: 1fr 1fr; gap: 54px 3vw; margin: 0; padding: 0 3vw 0 var(--op-side); }
+html[data-look="overprint"] .contact-block h3 { margin: 0 0 14px; font: 400 clamp(26px, 2.2vw, 56px)/1.08 var(--op-title); letter-spacing: 0; text-transform: none; color: var(--op-ink); }
+html[data-look="overprint"] .contact-block p { margin-bottom: 10px; font-size: clamp(16.5px, 1.16vw, 27px); line-height: 1.5; color: var(--op-ink); }
+html[data-look="overprint"] .contact-block a { border: 0; font-weight: 800; color: var(--op-link); }
+html[data-look="overprint"] .contact-block p a { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+html[data-look="overprint"] .contact-block a:hover { color: var(--op-ink); }
+html[data-look="overprint"] .social-links { gap: 6px; }
+html[data-look="overprint"] .social-links a { position: relative; min-height: 46px; padding: 0 26px 0 14px; color: var(--op-ink); font-size: 17px; font-weight: 500; isolation: isolate; }
+html[data-look="overprint"] .social-links a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--op-pane); mask: var(--op-bite); transition: transform 0.25s var(--op-back), background 0.2s; transform-origin: 0 50%; }
+html[data-look="overprint"] .social-links a:hover { color: var(--op-on); }
+html[data-look="overprint"] .social-links a:hover::before { background: var(--op-y); transform: scaleX(1.05); }
+html[data-look="overprint"] .social-links a :is(.social-icon, svg), html[data-look="overprint"] .social-links a:hover .social-icon { fill: currentColor; }
+
+/* ---------- motion: rows roll in from the left edge and out again ---------- */
+@keyframes op-roll { from { transform: translateX(-100%); } }
+@keyframes op-rise { from { opacity: 0; transform: translateY(18px); } }
+html[data-look="overprint"] .enter { animation: op-rise 0.32s var(--op-out) both; animation-delay: calc(min(var(--enter-i, 0), 6) * 0.035s); }
+html[data-look="overprint"] .pub-entry.enter { animation: op-roll 0.42s var(--op-out) backwards; animation-delay: calc(min(var(--enter-i, 0), 8) * 0.03s); }
+html[data-look="overprint"] .course-list li { animation: op-roll 0.42s var(--op-out) backwards; }
+html[data-look="overprint"] .pub-filter.enter { animation: op-rise 0.3s var(--op-out) backwards; }
+html[data-look="overprint"] .pub-entry.open .pub-detail-pad > * { animation: op-rise 0.34s var(--op-out) both; }
+html[data-look="overprint"] .op-go { transform: translateX(-24vw); opacity: 0; transition: transform 0.15s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.15s linear; }
+
+/* the theme arrives: a broad tube rolls over the window from the left */
+@keyframes op-over { from { clip-path: polygon(-60% 0, -30% 0, -50% 100%, -60% 100%); } to { clip-path: polygon(-60% 0, 150% 0, 120% 100%, -60% 100%); } }
+html.look-changing[data-look="overprint"]::view-transition-new(root) { animation: op-over 0.62s cubic-bezier(0.4, 0.1, 0.2, 1) both; }
+/* the night is printed in three bands from the left, the day in three from the right */
+@keyframes op-night { from { clip-path: polygon(-80% 0, -5% 0, -12% 34%, -40% 34%, -33% 67%, -20% 67%, -27% 100%, -80% 100%); } 45% { clip-path: polygon(-80% 0, 66% 0, 59% 34%, 22% 34%, 29% 67%, 47% 67%, 40% 100%, -80% 100%); } to { clip-path: polygon(-80% 0, 125% 0, 118% 34%, 102% 34%, 109% 67%, 118% 67%, 111% 100%, -80% 100%); } }
+@keyframes op-day { from { clip-path: polygon(180% 0, 105% 0, 112% 34%, 140% 34%, 133% 67%, 120% 67%, 127% 100%, 180% 100%); } 45% { clip-path: polygon(180% 0, 34% 0, 41% 34%, 78% 34%, 71% 67%, 53% 67%, 60% 100%, 180% 100%); } to { clip-path: polygon(180% 0, -25% 0, -18% 34%, -2% 34%, -9% 67%, -18% 67%, -11% 100%, 180% 100%); } }
+html[data-look="overprint"]:is(.op-dusk, .op-dawn)::view-transition-group(root) { animation: none; }
+html[data-look="overprint"]:is(.op-dusk, .op-dawn)::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+html[data-look="overprint"]:is(.op-dusk, .op-dawn)::view-transition-new(root) { mix-blend-mode: normal; animation: op-night 0.64s cubic-bezier(0.45, 0.1, 0.3, 1) both; }
+html[data-look="overprint"].op-dawn::view-transition-new(root) { animation-name: op-day; }
+
+@media (min-width: 900px) and (max-width: 1240px) { html[data-look="overprint"] .fb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } } /* the wall takes half of the window: three columns had 16 letters in a line */
+@media (min-width: 900px) and (max-width: 1340px) {
+  html[data-look="overprint"] .pub-links { display: grid; grid-template-columns: repeat(2, max-content); }
+}
+@media (max-width: 1240px) {
+  html[data-look="overprint"] .nav-links a { font-size: 17px; padding: 0 16px 0 10px; }
+  html[data-look="overprint"] .contact-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- a phone and a narrow window: the wall is a strip under the bar, and the list goes by under it ---------- */
+@media (max-width: 899px) {
+  html[data-look="overprint"] { --op-side: 16px; --op-in: 44px; --op-col: 100vw; --op-high: 19svh; --op-strip: 20svh; }
+  html[data-look="overprint"] .look-ground { z-index: 30; }
+  html[data-look="overprint"] .nav { padding: 0 6px 0 16px; }
+  html[data-look="overprint"] .nav-name { font-size: 20px; }
+  html[data-look="overprint"] .nav-right { gap: 0; }
+  html[data-look="overprint"] .nav-hamburger { padding: 13px 12px; }
+  html[data-look="overprint"] .page-banner { height: calc(92px + var(--op-high) + 10px); padding: 92px 14px 0; }
+  html[data-look="overprint"] .page-banner:has(.op-box) { height: auto; }
+  html[data-look="overprint"] .page-banner:has(.op-box) .page-banner-title { height: 19svh; }
+  /* the letters of Curriculum Vitae are higher than those of Contact (layout in Ground.tsx), so what stands under them begins lower */
+  html[data-look="overprint"] .page-banner:has(.op-cv) .page-banner-title { height: 25svh; }
+  html[data-look="overprint"] .op-box { display: block; height: 38svh; margin: 14px 0 24px; }
+  html[data-look="overprint"] .page { padding-bottom: 48px; }
+  html[data-look="overprint"] .page-banner:has(.op-box) ~ .page { padding-bottom: 40px; }
+  html[data-look="overprint"] .pub-filter:not(.pub-filter-static) { width: auto; padding: calc(var(--op-strip) + 8px) 16px 8px; margin-bottom: 18px; }
+  html[data-look="overprint"] .pub-filter-btn.fo-icon-only { width: 44px; min-width: 44px; padding: 0 8px 0 0; }
+  html[data-look="overprint"] .section-tabs [role="tab"] { padding-left: 9px; padding-right: 9px; }
+  html[data-look="overprint"] .section-tabs { padding: 0 8px 0 0; }
+  html[data-look="overprint"] .fb-sort-row { gap: 6px; }
+  html[data-look="overprint"] .fb-sort-row:has(.pub-filter-n) .pub-filter-btn { min-width: 44px; padding: 0 14px 0 9px; gap: 5px; }
+  html[data-look="overprint"] .fb-sort-row .pub-filter-n { margin-left: 0; }
+  html[data-look="overprint"] .hero-inner { display: block; padding: 0 16px 48px; }
+  html[data-look="overprint"] .hero-name { height: calc(92px + 39svh + 18px); }
+  html[data-look="overprint"] .hero-grid { display: flex; flex-direction: column; }
+  html[data-look="overprint"] .hero-title { font-size: 23px; }
+  html[data-look="overprint"] .op-portrait { position: relative; right: auto; bottom: auto; width: min(88vw, 460px); margin: 14px auto 0; }
+  html[data-look="overprint"] .hero-bio { margin-top: 22px; }
+  html[data-look="overprint"] .hero-bio p { font-size: 17px; }
+  html[data-look="overprint"] .section-title { font-size: 28px; padding-right: 16px; }
+  html[data-look="overprint"] .pub-list, html[data-look="overprint"] .course-list { width: calc(100vw - 12px); }
+  html[data-look="overprint"] .pub-entry { font-size: 16.5px; scroll-margin-top: calc(64px + var(--op-strip) + 60px + 14px); }
+  html[data-look="overprint"] .pub-citation { min-height: 84px; padding: 15px 44px 15px 16px; }
+  html[data-look="overprint"] .pub-citation:hover { padding: 15px 44px 15px 16px; }
+  html[data-look="overprint"] .pub-chevron, html[data-look="overprint"] .pub-citation:hover .pub-chevron { right: 20px; width: 20px; height: 20px; margin-top: -10px; }
+  html[data-look="overprint"] .pub-detail-pad { padding: 2px 32px 26px 16px; }
+  html[data-look="overprint"] .pub-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-right: 0; }
+  html[data-look="overprint"] .pub-link { padding: 8px 16px 8px 11px; }
+  html[data-look="overprint"] .pub-link .pub-link-label { font-size: 15px; }
+  html[data-look="overprint"] .student-feedback { padding: 0 16px; }
+  html[data-look="overprint"] .cv-pages { margin: 0 16px 32px; }
+  html[data-look="overprint"] .contact-grid { gap: 44px; padding: 0 16px; }
+}
+@media (min-width: 769px) and (max-width: 960px) { html[data-look="overprint"] .nav.nav .nav-links { gap: 0; } html[data-look="overprint"] .nav.nav .nav-links a { padding: 0 17px 0 8px; } } /* the round bite of the black strip needs its room */
+@media (min-width: 769px) and (max-width: 860px) { html[data-look="overprint"] .nav-name { font-size: 18px; } html[data-look="overprint"] .nav.nav .nav-links a { font-size: 15px; padding: 0 15px 0 6px; } }
+@media (max-width: 760px) {
+  html[data-look="overprint"] .nav-links.open { background: var(--op-paper); border: 0; box-shadow: none; padding: 10px 16px 22px; gap: 4px; }
+  html[data-look="overprint"] .nav-links.open a { height: 56px; width: 100%; font-size: 28px; }
+}
+
+/* the name leaves room for the menu button on narrow phones */
+@media (max-width: 379.98px) { html[data-look="overprint"] .nav-name { font-size: 16.5px; } }
+@media (max-width: 345px) { html[data-look="overprint"] .nav-name { font-size: 14px; } html[data-look="overprint"] .nav { padding: 0 4px 0 12px; } html[data-look="overprint"] .nav .icon-btn { width: 36px; } }

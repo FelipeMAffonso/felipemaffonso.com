@@ -50,13 +50,13 @@ export function FilterSearch({ value, onChange, placeholder, shortPlaceholder }:
               onKeyDown={(e) => { if (e.key === "Escape") close(); }}
             />
             <button type="button" className="pub-filter-btn pub-filter-action" aria-label="Close the search" onClick={close}
-              data-cuelume-press="" data-cuelume-release="">
+              data-cuelume-press="">
               <X className="size-3.5" aria-hidden="true" />
             </button>
           </>
         ) : (
           <button type="button" className="pub-filter-btn pub-filter-action" onClick={() => setOpen(true)}
-            data-cuelume-press="" data-cuelume-release="">
+            data-cuelume-press="">
             <Search className="size-3.5" aria-hidden="true" />
             Search
           </button>

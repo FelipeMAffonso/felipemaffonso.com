@@ -2,6 +2,8 @@
 
 import { ThemeProvider } from "next-themes";
 import { SoundProvider } from "@/lib/sound";
+import { LookProvider } from "./look/LookProvider";
+import "./bad-line";
 import type { ReactNode } from "react";
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -13,7 +15,7 @@ export function Providers({ children }: { children: ReactNode }) {
       enableSystem={true}       /* resolves to light or dark; the nav toggle stays */
       enableColorScheme={false}
     >
-      <SoundProvider>{children}</SoundProvider>
+      <SoundProvider><LookProvider>{children}</LookProvider></SoundProvider>
     </ThemeProvider>
   );
 }
