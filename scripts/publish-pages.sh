@@ -67,7 +67,7 @@ fi
 [ -f "$src/out/index.html" ] && [ -f "$src/out/CNAME" ] || { echo "REFUSED: the build has no out/index.html or out/CNAME."; exit 1; }
 # the build id names a folder under out/_next/static/ and is printed inside every built page
 build_id="$(cat "$src/.next/BUILD_ID")"
-grep -q -F "$build_id" "$src/out/index.html" || { echo "REFUSED: the build id $build_id is not in out/index.html."; exit 1; }
+grep -q -F -e "$build_id" "$src/out/index.html" || { echo "REFUSED: the build id $build_id is not in out/index.html."; exit 1; }
 
 echo "Committing the build to gh-pages ..."
 if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
@@ -95,7 +95,7 @@ fi
 echo "Waiting for $SITE to serve build $build_id ..."
 for i in $(seq 1 60); do
   # never the silent flag: the office computer (SSB) does not allow it
-  if curl "$SITE/?publish=$sha-$i" 2>/dev/null | grep -q -F "$build_id"; then
+  if curl "$SITE/?publish=$sha-$i" 2>/dev/null | grep -q -F -e "$build_id"; then
     echo "LIVE: $SITE serves master $sha."
     exit 0
   fi
